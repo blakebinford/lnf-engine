@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => {
     publicDir: web ? 'web' : false,
     plugins: [
       viteSingleFile(),
+      { name: 'strip-pages-redirect', transformIndexHtml: (html) => html.replace(/\s*<!-- On GitHub Pages[^\n]*\n\s*<script data-pages-redirect>[\s\S]*?<\/script>/, '') },
       web && {
         name: 'web-head',
         transformIndexHtml: (html) => html.replace('</head>', `  <link rel="manifest" href="manifest.webmanifest" />
