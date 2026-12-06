@@ -14,6 +14,9 @@ import { createDiagnoseMode } from './ui/diagnoseMode.js';
 import { createQuizMode } from './ui/quizMode.js';
 import { setupScanOverlay } from './render/scan.js';
 import WIRING from './data/generated/wiring.json';
+import { SYSTEMS } from './data/systems.js';
+
+const SYSTEM_NAMES = Object.fromEntries(SYSTEMS.map((s) => [s.id, s.name]));
 
 const host = document.getElementById('canvas-host');
 const left = document.getElementById('left');
@@ -112,6 +115,38 @@ ctx.renderer.domElement.addEventListener('pointerup', (e) => {
   if (mode.onPick) mode.onPick(id);
   else app.select(id);
 });
+// ---- Hover labels: name of whatever is under the mouse.
+const tip = document.getElementById('hover-tip');
+let hoverQueued = null;
+ctx.renderer.domElement.addEventListener('pointermove', (e) => {
+  if (e.buttons) { tip.hidden = true; return; }
+  hoverQueued = e;
+});
+ctx.renderer.domElement.addEventListener('pointerleave', () => { hoverQueued = null; tip.hidden = true; view.hover(null); });
+ctx.onTick(() => {
+  if (!hoverQueued) return;
+  const e = hoverQueued;
+  hoverQueued = null;
+  const id = pickAt(e);
+  const r = ctx.renderer.domElement.getBoundingClientRect();
+  let text = null, sys = null;
+  if (id && id.startsWith('circuit:')) {
+    const c = WIRING.circuits.find((x) => x.id === id.slice(8));
+    text = c?.name; sys = c ? `circuit ${c.segments[0]?.circuit ?? ''} ${c.segments[0]?.color ?? ''}` : null;
+    view.hover(null);
+  } else if (id) {
+    const p = app.partById(id);
+    text = p?.name; sys = p ? (SYSTEM_NAMES[p.system] ?? '') : null;
+    view.hover(id);
+  } else view.hover(null);
+  if (!text) { tip.hidden = true; return; }
+  tip.innerHTML = '';
+  tip.append(text);
+  if (sys) { const s = document.createElement('span'); s.className = 'sys'; s.textContent = sys; tip.append(s); }
+  tip.style.left = `${e.clientX - r.left}px`;
+  tip.style.top = `${e.clientY - r.top}px`;
+  tip.hidden = false;
+});
 ctx.renderer.domElement.addEventListener('dblclick', (e) => {
   const id = pickAt(e);
   if (id && partIndex.has(id)) app.focusPart(id);
@@ -177,9 +212,33 @@ setupScanOverlay(app, document.getElementById('scan-toggle'));
 setupSearch(app);
 app.setMode('explore');
 
-// Keyboard: Escape clears selection.
+// ---- Collapsible side panels (buttons on the viewport edges, [ ] and \\ keys).
+const appEl = document.getElementById('app');
+const readPanels = () => { try { return JSON.parse(localStorage.getItem('lnf-panels') ?? '{}'); } catch { return {}; } };
+const savePanels = () => { try { localStorage.setItem('lnf-panels', JSON.stringify({ left: appEl.classList.contains('left-collapsed'), right: appEl.classList.contains('right-collapsed') })); } catch { /* storage unavailable */ } };
+function setPanel(side, collapsed) {
+  tip.hidden = true;
+  appEl.classList.toggle(`${side}-collapsed`, collapsed);
+  document.getElementById(`toggle-${side}`).innerHTML = (side === 'left') === collapsed ? '&rsaquo;' : '&lsaquo;';
+  savePanels();
+}
+const togglePanel = (side) => setPanel(side, !appEl.classList.contains(`${side}-collapsed`));
+document.getElementById('toggle-left').addEventListener('click', () => togglePanel('left'));
+document.getElementById('toggle-right').addEventListener('click', () => togglePanel('right'));
+document.getElementById('toggle-both').addEventListener('click', () => {
+  const both = appEl.classList.contains('left-collapsed') && appEl.classList.contains('right-collapsed');
+  setPanel('left', !both); setPanel('right', !both);
+});
+{ const s = readPanels(); setPanel('left', !!s.left); setPanel('right', !!s.right); }
+
+// Keyboard: Escape clears selection; [ ] \ toggle panels.
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && document.activeElement?.tagName !== 'INPUT') app.select(null);
+  const typing = ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName);
+  if (e.key === 'Escape' && !typing) app.select(null);
+  if (typing) return;
+  if (e.key === '[') togglePanel('left');
+  if (e.key === ']') togglePanel('right');
+  if (e.key === '\\') document.getElementById('toggle-both').click();
 });
 
 window.__app = { ctx, view, app, THREE, ENGINE_CENTER };

@@ -36,8 +36,12 @@
         <button data-view="left">Left</button>
         <button data-view="right">Right</button>
         <button data-view="reset" title="Reset view">Reset</button>
+        <button id="toggle-both" title="Hide or show both side panels ( \ )">Full view</button>
       </div>
       <div id="axis-legend" class="mono"></div>
+      <button id="toggle-left" class="edge-toggle left" title="Hide or show the left panel ( [ )" aria-label="Toggle left panel">&lsaquo;</button>
+      <button id="toggle-right" class="edge-toggle right" title="Hide or show the right panel ( ] )" aria-label="Toggle right panel">&rsaquo;</button>
+      <div id="hover-tip" hidden></div>
       <div id="toast" hidden></div>
     </main>
     <aside id="right"></aside>

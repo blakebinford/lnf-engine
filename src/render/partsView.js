@@ -1,9 +1,29 @@
 import * as THREE from 'three';
-import { build } from './shapes.js';
+import { build, setMainColor } from './shapes.js';
 import { SYSTEM_BY_ID } from '../data/systems.js';
 
 const D2R = Math.PI / 180;
 const HIGHLIGHT = new THREE.Color('#2563eb');
+
+// Small procedural textures (grayscale, multiplied with the vertex colors).
+const TEX = {};
+function texture(name, repeat) {
+  if (!TEX[name]) {
+    const c = document.createElement('canvas');
+    const g = c.getContext('2d');
+    if (name === 'loom') {
+      // Corrugated split-loom conduit: light and dark rings along the tube.
+      c.width = 16; c.height = 4;
+      for (let x = 0; x < 16; x++) { const v = 150 + 105 * Math.max(0, Math.sin((x / 16) * Math.PI * 2)); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, 0, 1, 4); }
+    }
+    TEX[name] = c;
+  }
+  const tex = new THREE.CanvasTexture(TEX[name]);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(...(repeat ?? [1, 1]));
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
 
 function eulerQuat(rot) {
   return new THREE.Quaternion().setFromEuler(new THREE.Euler((rot?.[0] ?? 0) * D2R, (rot?.[1] ?? 0) * D2R, (rot?.[2] ?? 0) * D2R, 'XYZ'));
@@ -46,10 +66,12 @@ export class PartsView {
 
   add(p) {
     const sys = SYSTEM_BY_ID[p.system];
-    const color = new THREE.Color(p.color ?? sys?.color ?? '#999999');
+    setMainColor(p.color ?? sys?.color ?? '#999999');
+    const color = new THREE.Color(0xffffff);
     const ghost = !!p.ghost;
     const mat = new THREE.MeshStandardMaterial({
-      color, roughness: p.roughness ?? 0.62, metalness: p.metalness ?? 0.12,
+      color, vertexColors: true, map: p.texture ? texture(p.texture, p.texRepeat) : null,
+      roughness: p.roughness ?? 0.58, metalness: p.metalness ?? 0.12,
       transparent: ghost || p.opacity != null, opacity: ghost ? (p.opacity ?? 0.14) : (p.opacity ?? 1),
       depthWrite: !ghost, side: p.doubleSide ? THREE.DoubleSide : THREE.FrontSide,
     });
@@ -150,6 +172,16 @@ export class PartsView {
   }
 
   select(id) { this.selected = id; this.refreshMaterials(); }
+
+  // Faint highlight under the mouse (does not change selection).
+  hover(id) {
+    if (id === this.hovered) return;
+    const prev = this.entries.get(this.hovered);
+    if (prev && this.hovered !== this.selected) { prev.mat.emissive.set(0x000000); prev.mat.emissiveIntensity = 0; }
+    this.hovered = id;
+    const e = this.entries.get(id);
+    if (e && id !== this.selected) { e.mat.emissive.set(0x2563eb); e.mat.emissiveIntensity = 0.22; }
+  }
 
   // Keep only `ids` bright; everything else fades. Pass null to clear.
   focus(ids) { this.dimmed = ids ? new Set(ids) : null; this.refreshMaterials(); }

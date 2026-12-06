@@ -8,11 +8,41 @@ import { ENGINE, CYL_Z, PIN_PHASE } from '../data/engine.js';
 const D2R = Math.PI / 180;
 const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 
+// ---- Tones: each piece of a part carries a vertex color. 'main' is the part's system color;
+// the rest are neutral materials so details read as metal, rubber, plastic or ceramic.
+const TONES = {
+  metal: '#c6cbd1', steel: '#8b939c', dark: '#3b4046', black: '#1f2226', rubber: '#26292d',
+  ceramic: '#f1eee6', copper: '#b8733a', brass: '#c9a24a', red: '#c62f2b', yellow: '#e8c21c',
+  white: '#f7f7f5', orange: '#e2741d', blue: '#2f6fd6', glass: '#d6e6ec',
+};
+let MAIN = new THREE.Color('#9aa3ad');
+export function setMainColor(c) { MAIN = new THREE.Color(c); }
+function toneColor(t) {
+  if (!t || t === 'main') return MAIN;
+  if (t === 'mainDark') return MAIN.clone().multiplyScalar(0.6);
+  if (t === 'mainLight') return MAIN.clone().lerp(new THREE.Color(1, 1, 1), 0.4);
+  if (t.startsWith('#')) return new THREE.Color(t);
+  return new THREE.Color(TONES[t] ?? '#ff00ff');
+}
+// Paint a geometry with one tone (vertex colors).
+export function T(g, tone) {
+  const c = toneColor(tone);
+  const n = g.attributes.position.count;
+  const arr = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { arr[i * 3] = c.r; arr[i * 3 + 1] = c.g; arr[i * 3 + 2] = c.b; }
+  g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
+  return g;
+}
+// Merge pieces; unpainted pieces get the main tone.
+function M(...pieces) {
+  return mergeGeometries(pieces.flat().filter(Boolean).map((g) => clean(g.attributes.color ? g : T(g, 'main'))));
+}
+
 function clean(g) {
   let out = g.index ? g.toNonIndexed() : g;
   out.clearGroups();
   for (const k of Object.keys(out.attributes)) {
-    if (!['position', 'normal', 'uv'].includes(k)) out.deleteAttribute(k);
+    if (!['position', 'normal', 'uv', 'color'].includes(k)) out.deleteAttribute(k);
   }
   if (!out.attributes.uv) {
     const n = out.attributes.position.count;
@@ -55,14 +85,15 @@ B.lathe = (s) => {
   const pts = s.pts.map((p) => new THREE.Vector2(p[0], p[1]));
   return axisRotate(new THREE.LatheGeometry(pts, s.seg ?? 24), s.axis ?? 'y');
 };
-B.tube = (s) => {
+B.tube = (s, tone) => {
   const pts = s.pts.map(V);
   const curve = new THREE.CatmullRomCurve3(pts, !!s.closed, 'centripetal', s.tension ?? 0.5);
   const n = s.segs ?? Math.max(12, Math.round(curve.getLength() / 12));
-  return new THREE.TubeGeometry(curve, n, s.r, s.rseg ?? 10, !!s.closed);
+  const g = new THREE.TubeGeometry(curve, n, s.r, s.rseg ?? 10, !!s.closed);
+  return s.clamps ? M(T(g, s.tone ?? tone ?? 'main'), clampsFor(curve, s.r)) : g;
 };
 // Polyline tube with gentle corner rounding (for pipes that should run straight).
-B.pipe = (s) => {
+B.pipe = (s, tone) => {
   const path = new THREE.CurvePath();
   const pts = s.pts.map(V);
   const rad = s.bend ?? 30;
@@ -84,7 +115,8 @@ B.pipe = (s) => {
     path.add(new THREE.LineCurve3(prev, pts[pts.length - 1]));
   }
   const n = s.segs ?? Math.max(16, Math.round(path.getLength() / 10));
-  return new THREE.TubeGeometry(path, n, s.r, s.rseg ?? 12, false);
+  const g = new THREE.TubeGeometry(path, n, s.r, s.rseg ?? 12, false);
+  return s.clamps ? M(T(g, s.tone ?? tone ?? 'main'), clampsFor(path, s.r)) : g;
 };
 // Extrude a 2D outline (in the shape's local XY) along +Z by depth, then orient.
 B.extrude = (s) => {
@@ -115,7 +147,7 @@ B.sprocket = (s) => {
     t.rotateY((i / n) * Math.PI * 2);
     parts.push(t);
   }
-  const g = mergeGeometries(parts.map(clean));
+  const g = M(parts);
   return axisRotate(g, s.axis ?? 'z');
 };
 // Helical coil spring along Y.
@@ -190,13 +222,13 @@ B.crankshaft = () => {
       const cw = B.cyl({ r: 62, h: 12, axis: 'z', seg: 24 });
       const cwMask = cw; // half disc approximated by full disc offset
       cwMask.translate(0, -26, 0);
-      const both = mergeGeometries([clean(web), clean(cwMask)]);
+      const both = M(web, cwMask);
       both.rotateZ(phase);
       both.translate(0, 0, CYL_Z[i] + dz);
       g.push(both);
     }
   }
-  return mergeGeometries(g.map(clean));
+  return M(g);
 };
 
 // Piston: local origin at the piston pin center, crown up (+Y). Pin axis along Z.
@@ -209,7 +241,7 @@ B.piston = () => {
   });
   const rings = [ch - 6, ch - 10, ch - 14].map((y) => place(B.torus({ R: r, r: 0.9, axis: 'y', seg: 32, seg2: 4 }), [0, y, 0]));
   const pin = B.cyl({ r: 11.5, h: r * 2 - 10, axis: 'z' });
-  return mergeGeometries([body, ...rings, pin].map(clean));
+  return M(body, rings.map((r) => T(r, 'steel')), T(pin, 'metal'));
 };
 
 // Connecting rod: local origin at the small-end center; big end at -rodLength on Y. Eye axes along Z.
@@ -219,7 +251,7 @@ B.conrod = () => {
   const big = place(B.cyl({ r: 33, h: 22, axis: 'z' }), [0, -L, 0]);
   const beam = place(new THREE.BoxGeometry(18, L - 40, 14), [0, -L / 2, 0]);
   const cap = place(new THREE.BoxGeometry(80, 12, 22), [0, -L - 22, 0]);
-  return mergeGeometries([small, big, beam, cap].map(clean));
+  return M(small, big, beam, T(cap, 'mainDark'));
 };
 
 // Cam lobe profile (2D) with base radius rb and lift h; nose along +Y at angle 0.
@@ -273,7 +305,7 @@ B.camshaft = (s) => {
     });
     g.push(...wheel);
   }
-  return mergeGeometries(g.map(clean));
+  return M(g);
 };
 
 // Valve along local -Y from the tip (origin) to the head. Instanced with tilt.
@@ -287,31 +319,477 @@ B.follower = (s) => {
   const span = s.span ?? 34;
   const arm = place(new THREE.BoxGeometry(span + 8, 6, 12), [span / 2, 0, 0]);
   const roller = place(B.cyl({ r: 8.5, h: 10, axis: 'z', seg: 16 }), [span / 2, 7, 0]);
-  return mergeGeometries([arm, roller].map(clean));
+  return M(arm, T(roller, 'metal'));
 };
 
-// Coil-on-plug ignition coil: tall body with a connector head and a boot below.
+// ===================== Detailed part builders =====================
+// Small helpers ---------------------------------------------------------
+const cylY = (r, h, seg = 20, r2) => new THREE.CylinderGeometry(r2 ?? r, r, h, seg);
+const at = (g, x, y, z) => { g.translate(x, y, z); return g; };
+const boxAt = (w, h, d, x, y, z) => at(new THREE.BoxGeometry(w, h, d), x, y, z);
+const rboxAt = (w, h, d, r, x, y, z) => at(new RoundedBoxGeometry(w, h, d, 2, r), x, y, z);
+const hexY = (r, h) => cylY(r, h, 6);
+// Orient a +Y-built geometry so +Y points along dir ('x','-x','y','-y','z','-z').
+function orientY(g, dir) {
+  const m = { x: [0, 0, -90], '-x': [0, 0, 90], y: [0, 0, 0], '-y': [180, 0, 0], z: [90, 0, 0], '-z': [-90, 0, 0] }[dir ?? 'y'];
+  return place(g, null, m);
+}
+// Lathe helper along +Y.
+const latheY = (pts, seg = 24) => new THREE.LatheGeometry(pts.map((p) => new THREE.Vector2(p[0], p[1])), seg);
+// Ring of evenly spaced bolt heads on a circle in the XY plane at z.
+function boltCircle(n, R, r, h, z = 0, tone = 'metal') {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const g = hexY(r, h); g.rotateX(Math.PI / 2); g.translate(R * Math.cos(a), R * Math.sin(a), z);
+    out.push(T(g, tone));
+  }
+  return out;
+}
+// Thread profile (zigzag) for a lathe, from y0 to y1.
+function threadPts(r, y0, y1, pitch = 1.3, depth = 0.6) {
+  const pts = [];
+  for (let y = y0; y <= y1 + 1e-6; y += pitch / 2) pts.push([((Math.round((y - y0) / (pitch / 2))) % 2 ? r - depth : r), y]);
+  return pts;
+}
+
+// Electrical connector housing with latch and wires leaving the back.
+// Built with the mating face toward -Y and wires leaving toward +Y, then turned to `wireDir`.
+B.plug = (s) => {
+  const w = s.w ?? 20, h = s.h ?? 16, d = s.d ?? 24;
+  const parts = [
+    T(rboxAt(w, h, d, 2.5, 0, 0, 0), 'black'),
+    T(boxAt(w + 2.4, 3, d + 2.4, 0, -h / 2 + 1.5, 0), 'dark'),             // mating collar
+    T(boxAt(w * 0.45, h * 0.55, 3, 0, h * 0.05, d / 2 + 1.5), 'dark'),     // latch
+    T(boxAt(w * 0.3, 2, 5, 0, h * 0.32, d / 2 + 3), 'dark'),               // latch tab
+  ];
+  const n = s.wires ?? 3;
+  const len = s.wireLen ?? 34;
+  for (let i = 0; i < n; i++) {
+    const x = (i - (n - 1) / 2) * Math.min(4.2, (w - 6) / Math.max(1, n - 1));
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(x, h / 2 - 1, 0), new THREE.Vector3(x * 0.8, h / 2 + len * 0.45, 0), new THREE.Vector3(x * 0.4, h / 2 + len * 0.8, len * 0.25),
+      new THREE.Vector3(0, h / 2 + len, len * 0.55),
+    ]);
+    parts.push(T(new THREE.TubeGeometry(curve, 10, s.wireR ?? 1.3, 5, false), i % 3 === 1 ? 'dark' : 'black'));
+  }
+  parts.push(T(at(cylY(3.4, 6, 10), 0, h / 2 + 2, 0), 'rubber')); // wire seal boot
+  return orientY(M(parts), s.wireDir ?? 'y');
+};
+
+// Coil-on-plug ignition coil. Origin as before: head at y 12..48, boot bottom at y -140. Connector at -X.
 B.coil = () => {
-  const head = place(new THREE.BoxGeometry(46, 40, 40), [0, 30, 0]);
-  const conn = place(new THREE.BoxGeometry(16, 18, 24), [-30, 34, 0]);
-  const body = place(B.cyl({ r: 13, h: 100, seg: 16 }), [0, -40, 0]);
-  const boot = place(B.cyl({ r: 9, h: 50, seg: 12 }), [0, -115, 0]);
-  return mergeGeometries([head, conn, body, boot].map(clean));
+  const p = [];
+  p.push(T(rboxAt(44, 36, 40, 5, 0, 30, 0), 'main'));
+  p.push(T(rboxAt(40, 6, 36, 2, 0, 50, 0), 'mainDark'));
+  p.push(T(boxAt(14, 6, 24, 25, 18, 0), 'main'));                         // mounting ear
+  p.push(T(at(hexY(5.5, 6), 27, 23, 0), 'metal'));                        // bolt head
+  // Connector receptacle (mating face toward -X) with latch ramp
+  p.push(T(rboxAt(18, 20, 26, 2, -30, 32, 0), 'black'));
+  p.push(T(boxAt(2, 14, 20, -39.5, 32, 0), 'rubber'));                    // dark opening
+  p.push(T(boxAt(10, 3, 10, -30, 43.5, 0), 'dark'));                      // latch ramp
+  for (let i = 0; i < 4; i++) p.push(T(boxAt(1, 2, 1.2, -39.8, 30, -6 + i * 4), 'brass')); // pins
+  // Body tube with ribs, then rubber boot
+  p.push(T(at(cylY(12.5, 100, 20), 0, -40, 0), 'mainDark'));
+  for (const y of [-6, -22, -38]) p.push(T(at(cylY(13.6, 2, 20), 0, y, 0), 'main'));
+  p.push(T(at(cylY(9.6, 44, 16), 0, -112, 0), 'rubber'));
+  p.push(T(at(cylY(9.6, 8, 16, 7.5), 0, -138, 0), 'rubber'));
+  return M(p);
 };
 
-B.sparkplug = () => mergeGeometries([
-  B.cyl({ r: 5, h: 28, seg: 12 }),
-  place(B.cyl({ r: 8, h: 14, seg: 6 }), [0, -18, 0]),
-  place(B.cyl({ r: 6, h: 20, seg: 12 }), [0, -34, 0]),
-].map(clean));
+// Spark plug: tip (electrodes) at y -44, terminal nut at the top (about y 39).
+B.sparkplug = () => {
+  const p = [];
+  p.push(T(at(cylY(1.1, 4.5, 8), 0, -42, 0), 'metal'));                  // center electrode
+  p.push(T(boxAt(2.2, 6, 2.2, 0, -43.5, 4.6), 'steel'));                  // ground electrode (side)
+  p.push(T(boxAt(2.2, 1.6, 6, 0, -46, 2.3), 'steel'));                    // ground electrode (bent under)
+  p.push(T(latheY([[0, -40], ...threadPts(7, -40, -21, 1.25, 0.7), [7, -21], [0, -21]], 20), 'metal')); // threads
+  p.push(T(at(cylY(8.8, 1.6, 20), 0, -20.2, 0), 'steel'));                // gasket
+  p.push(T(at(hexY(9.6, 11), 0, -13.6, 0), 'steel'));                     // hex (16 mm socket)
+  p.push(T(latheY([[0, -8], [8.6, -8], [8.6, -6], [6.4, -3.5], [0, -3.5]], 20), 'metal')); // crimp
+  // Ribbed white insulator
+  const ins = [[0, -4], [5.4, -4]];
+  for (let y = -2; y < 26; y += 5) ins.push([5.4, y], [6.3, y + 0.8], [6.3, y + 2.4], [5.4, y + 3.2]);
+  ins.push([5.0, 28], [4.2, 31], [0, 31]);
+  p.push(T(latheY(ins, 20), 'ceramic'));
+  p.push(T(at(cylY(2.6, 6, 10), 0, 33.5, 0), 'metal'));                 // terminal post
+  p.push(T(at(cylY(3.6, 3.2, 12), 0, 37.8, 0), 'metal'));               // terminal nut
+  return M(p);
+};
+
+// Direct injector along X: tip toward +X, connector at the back (-X) with wires going up.
+B.injector = () => {
+  const p = [];
+  p.push(T(at(cylY(8, 56, 18), 0, 0, 0).rotateZ(-Math.PI / 2), 'main'));
+  p.push(T(new THREE.TorusGeometry(8.4, 1.5, 6, 18).rotateY(Math.PI / 2).translate(-24, 0, 0), 'rubber')); // upper O-ring
+  p.push(T(at(cylY(9.8, 4, 18), 0, 0, 0).rotateZ(-Math.PI / 2).translate(-18, 0, 0), 'metal'));
+  p.push(T(at(cylY(6, 16, 16), 0, 0, 0).rotateZ(-Math.PI / 2).translate(34, 0, 0), 'metal'));
+  p.push(T(new THREE.TorusGeometry(6.2, 1.1, 6, 16).rotateY(Math.PI / 2).translate(42, 0, 0), 'dark')); // combustion seal
+  p.push(T(at(cylY(3.4, 14, 12, 2.6), 0, 0, 0).rotateZ(-Math.PI / 2).translate(50, 0, 0), 'metal'));  // nozzle
+  p.push(B.plug({ w: 16, h: 14, d: 20, wires: 2, wireDir: 'y', wireLen: 26 }).translate(-36, 8, 0));
+  return M(p);
+};
+
+// Cylindrical position sensor (cam or crank). Sensing tip toward -Z, connector toward +Z, flange with bolt.
+B.sensorCyl = (s) => {
+  const p = [];
+  p.push(T(at(cylY(9, 14, 16), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -12), 'main'));
+  p.push(T(new THREE.TorusGeometry(9.3, 1.4, 6, 16).translate(0, 0, -6), 'rubber'));
+  p.push(T(rboxAt(44, 22, 6, 3, 8, 0, -2), 'main'));                       // mounting flange
+  p.push(T(at(hexY(5, 7), 0, 0, 0).rotateX(Math.PI / 2).translate(22, 0, 2), 'metal')); // bolt
+  p.push(T(at(cylY(11, 12, 16), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, 6), 'mainDark'));
+  p.push(B.plug({ w: 22, h: 14, d: 18, wires: 3, wireDir: s.wireDir ?? 'y', wireLen: s.wireLen ?? 30 }).translate(0, 4, 20));
+  return M(p);
+};
+
+// Knock sensor: donut bolted to the block (axis along X, face toward -X), with a short pigtail and plug.
+B.knockSensor = () => {
+  const p = [];
+  p.push(T(latheY([[6, -6], [15, -6], [15, 6], [6, 6]], 20).rotateZ(-Math.PI / 2), 'main'));
+  p.push(T(at(hexY(8, 6), 0, 0, 0).rotateZ(-Math.PI / 2).translate(-9, 0, 0), 'metal'));
+  p.push(T(at(cylY(4, 6, 10), 0, 0, 0).rotateZ(-Math.PI / 2).translate(10, 0, 0), 'metal'));
+  p.push(T(boxAt(10, 10, 12, 0, 0, 16), 'mainDark'));
+  const c = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 20), new THREE.Vector3(-4, 10, 34), new THREE.Vector3(-8, 26, 40)]);
+  p.push(T(new THREE.TubeGeometry(c, 10, 2.6, 6, false), 'black'));
+  p.push(B.plug({ w: 16, h: 12, d: 18, wires: 2, wireDir: 'y', wireLen: 18 }).translate(-8, 34, 40));
+  return M(p);
+};
+
+// Pressure sensor (MAP, boost/IAT2): body, mounting ear with bolt, nozzle down, plug at the side.
+B.mapSensor = (s) => {
+  const p = [];
+  p.push(T(rboxAt(34, 14, 26, 3, 0, 8, 0), 'main'));
+  p.push(T(boxAt(12, 4, 14, 22, 3, 0), 'main'));
+  p.push(T(at(hexY(4.5, 5), 24, 7, 0), 'metal'));
+  p.push(T(at(cylY(5, 10, 12), 0, -2, 0), 'dark'));
+  p.push(T(new THREE.TorusGeometry(5.2, 1.2, 6, 14).rotateX(Math.PI / 2).translate(0, -3, 0), 'rubber'));
+  p.push(B.plug({ w: 18, h: 12, d: 16, wires: s?.wires ?? 3, wireDir: 'x', wireLen: 24 }).translate(-24, 10, 0));
+  return M(p);
+};
+
+// Threaded sensor (coolant temperature, oil pressure): brass/steel hex and thread, connector body on top (+Y).
+B.threadSensor = (s) => {
+  const p = [];
+  p.push(T(latheY([[0, -18], ...threadPts(6.5, -18, -6, 1.4, 0.6), [6.5, -6], [0, -6]], 16), s.brass ? 'brass' : 'metal'));
+  p.push(T(at(hexY(10, 8), 0, -2, 0), s.brass ? 'brass' : 'steel'));
+  p.push(T(at(cylY(9, 10, 16), 0, 7, 0), 'main'));
+  p.push(B.plug({ w: 18, h: 14, d: 14, wires: s.wires ?? 2, wireDir: 'y', wireLen: 24 }).translate(0, 18, 0));
+  return M(p);
+};
+
+// Heated oxygen sensor along +Y (tip toward -Y): perforated shield, threads, hex, body, cable to a plug.
+B.o2sensor = (s) => {
+  const p = [];
+  p.push(T(at(cylY(6, 14, 14), 0, -22, 0), 'steel'));
+  for (let i = 0; i < 3; i++) p.push(T(at(cylY(6.4, 1.5, 14), 0, -26 + i * 4, 0), 'dark'));
+  p.push(T(latheY([[0, -15], ...threadPts(8.5, -15, -4, 1.5, 0.7), [8.5, -4], [0, -4]], 16), 'metal'));
+  p.push(T(at(hexY(11.5, 9), 0, 1, 0), 'steel'));
+  p.push(T(at(cylY(7, 18, 14), 0, 14, 0), 'metal'));
+  p.push(T(at(cylY(5, 10, 12), 0, 27, 0), 'rubber'));
+  const len = s.cable ?? 90;
+  const c = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 30, 0), new THREE.Vector3(6, 30 + len * 0.4, 10), new THREE.Vector3(-4, 30 + len * 0.8, 30), new THREE.Vector3(0, 30 + len, 46)]);
+  p.push(T(new THREE.TubeGeometry(c, 16, 2.6, 6, false), 'black'));
+  p.push(B.plug({ w: 22, h: 16, d: 20, wires: s.wires ?? 4, wireDir: 'z', wireLen: 20 }).translate(0, 30 + len, 58));
+  return M(p);
+};
+
+// Solenoid valve (cam phaser, wastegate, bypass, purge): body, mounting flange, plug, optional hose nipples.
+B.solenoid = (s) => {
+  const p = [];
+  const L = s.len ?? 44;
+  p.push(T(at(cylY(s.r ?? 13, L, 18), 0, 0, 0), 'main'));
+  p.push(T(rboxAt(40, 5, 22, 2, 0, -L / 2 + 6, 0), 'mainDark'));
+  p.push(T(at(hexY(4.5, 5), 15, -L / 2 + 11, 0), 'metal'));
+  if (s.spool) p.push(T(at(cylY(7, 18, 12), 0, -L / 2 - 8, 0), 'metal'));
+  for (let i = 0; i < (s.nipples ?? 0); i++) {
+    const g = at(cylY(3.6, 18, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate((s.r ?? 13) + 7, -8 + i * 14, 0);
+    p.push(T(g, 'dark'));
+  }
+  p.push(B.plug({ w: 18, h: 14, d: 18, wires: 2, wireDir: s.wireDir ?? 'y', wireLen: 24 }).translate(0, L / 2 + 8, 0));
+  return M(p);
+};
+
+// Poly-V pulley along Z (front face toward -Z): grooved rim, web and hub.
+B.pulley = (s) => {
+  const r = s.r, w = s.w ?? 22, ribs = s.ribs ?? 6;
+  const pts = [[r * 0.32, -w / 2], [r - 3, -w / 2], [r, -w / 2 + 1.5]];
+  const step = (w - 3) / ribs;
+  for (let i = 0; i < ribs; i++) { const y = -w / 2 + 1.5 + i * step; pts.push([r - 2.2, y + step / 2], [r, y + step]); }
+  pts.push([r - 3, w / 2], [r * 0.32, w / 2]);
+  const g = T(latheY(pts, 36), s.tone ?? 'metal');
+  const hub = T(at(cylY(r * 0.3, w + 6, 16), 0, 0, 0), 'steel');
+  return M(g, hub).rotateX(Math.PI / 2);
+};
+
+// Generator along Z: pulley at -Z, vented body, rear cover with B+ stud and plug, mounting ears.
+B.alternator = (s) => {
+  const p = [];
+  const r = s.r ?? 64;
+  const body = [[0, -60], [r - 8, -60], [r, -50]];
+  for (let y = -44; y < 30; y += 8) body.push([r, y], [r - 3, y + 2], [r - 3, y + 5], [r, y + 7]);
+  body.push([r, 40], [r - 6, 54], [r * 0.55, 58], [0, 58]);
+  p.push(T(latheY(body, 32).rotateX(Math.PI / 2), 'main'));
+  p.push(T(at(cylY(r + 1.5, 10, 32), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -8), 'mainDark'));   // stator band
+  for (let i = 0; i < 16; i++) {                                                                       // front vents
+    const g = boxAt(4, 10, 3, 0, r * 0.62, 0); g.rotateZ((i / 16) * Math.PI * 2); g.translate(0, 0, -61);
+    p.push(T(g, 'dark'));
+  }
+  p.push(B.pulley({ r: s.pulley ?? 30, w: 24 }).translate(0, 0, s.pulleyZ ?? -84));
+  p.push(T(boxAt(22, 30, 30, 0, r + 6, -20), 'mainDark'));                                            // mounting ears
+  p.push(T(boxAt(22, 30, 30, 0, -r - 6, -20), 'mainDark'));
+  p.push(T(at(cylY(4, 16, 10), 0, 0, 0).rotateX(Math.PI / 2).translate(r * 0.45, r * 0.2, 66), 'brass')); // B+ stud
+  p.push(T(at(cylY(8, 14, 12), 0, 0, 0).rotateX(Math.PI / 2).translate(r * 0.45, r * 0.2, 66), 'red'));   // red boot
+  p.push(B.plug({ w: 20, h: 14, d: 16, wires: 2, wireDir: 'z', wireLen: 24 }).translate(-r * 0.4, r * 0.25, 62));
+  return M(p);
+};
+
+// Starter motor along Z: pinion end toward +Z (flexplate), solenoid on top, terminals.
+B.starter = () => {
+  const p = [];
+  p.push(T(at(cylY(42, 120, 24), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -20), 'main'));
+  p.push(T(at(cylY(44, 8, 24), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -80), 'mainDark'));
+  p.push(T(latheY([[0, 0], [40, 0], [34, 30], [18, 50], [0, 50]], 20).rotateX(Math.PI / 2).translate(0, 0, 40), 'metal'));
+  p.push(B.sprocket({ r: 12, h: 14, teeth: 10, tooth: 2.5, axis: 'z' }).translate(0, -8, 96));
+  p.push(T(at(cylY(24, 100, 20), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 50, 10), 'mainLight'));   // solenoid
+  p.push(T(at(cylY(5, 14, 10), 0, 0, 0).rotateX(Math.PI / 2).translate(10, 54, -45), 'brass'));       // B+ terminal
+  p.push(T(at(cylY(3, 10, 8), 0, 0, 0).rotateX(Math.PI / 2).translate(-8, 60, -44), 'brass'));        // S terminal
+  p.push(T(rboxAt(90, 70, 10, 4, 0, 10, 44), 'metal'));                                               // mounting flange
+  p.push(...boltCircle(2, 38, 6, 8, 50).map((g) => g.translate(0, 10, 0)));
+  return M(p);
+};
+
+// A/C compressor along Z: clutch pulley at -Z, ribbed body, line manifold on top, mounting ears.
+B.acCompressor = (s) => {
+  const p = [];
+  const body = [[0, -70], [56, -70]];
+  for (let y = -64; y < 60; y += 12) body.push([60, y], [60, y + 8], [57, y + 10]);
+  body.push([56, 72], [0, 72]);
+  p.push(T(latheY(body, 28).rotateX(Math.PI / 2).translate(0, 0, 20), 'main'));
+  p.push(B.pulley({ r: s.pulley ?? 56, w: 26 }).translate(0, 0, s.pulleyZ ?? -92));
+  p.push(T(at(cylY(46, 4, 28), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -107), 'metal'));      // clutch plate
+  p.push(T(rboxAt(40, 22, 44, 4, 0, 64, 30), 'metal'));                                             // line manifold
+  p.push(T(at(cylY(9, 26, 12), 0, 82, 18), 'metal'));
+  p.push(T(at(cylY(7, 26, 12), 0, 82, 44), 'metal'));
+  p.push(T(boxAt(20, 26, 30, -62, 0, -30), 'mainDark'));
+  p.push(T(boxAt(20, 26, 30, 62, 0, 60), 'mainDark'));
+  return M(p);
+};
+
+// Power steering pump along Z: pulley at -Z, body, reservoir line fittings.
+B.psPump = (s) => {
+  const p = [];
+  p.push(T(at(cylY(46, 100, 22), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, 10), 'main'));
+  p.push(T(rboxAt(60, 40, 50, 6, 0, 40, 30), 'mainDark'));
+  p.push(B.pulley({ r: s.pulley ?? 60, w: 18, ribs: 4 }).translate(0, 0, s.pulleyZ ?? -74));
+  p.push(T(at(cylY(8, 28, 12), 18, 68, 30), 'metal'));
+  p.push(T(at(cylY(6, 24, 12), 0, 0, 0).rotateZ(Math.PI / 2).translate(-40, 40, 40), 'metal'));
+  return M(p);
+};
+
+// Harmonic balancer along Z: hub, rubber ring, outer ring with two poly-V grooves (main belt and PS belt).
+B.balancer = () => {
+  const p = [];
+  p.push(T(at(cylY(24, 44, 20), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -2), 'steel'));       // hub
+  p.push(T(at(cylY(58, 6, 32), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, 2), 'metal'));         // web
+  p.push(T(latheY([[60, -20], [64, -20], [64, 20], [60, 20]], 40).rotateX(Math.PI / 2), 'rubber'));// rubber ring
+  p.push(B.pulley({ r: 80, w: 20, ribs: 6, tone: 'main' }).translate(0, 0, -10));                   // main belt groove
+  p.push(B.pulley({ r: 76, w: 14, ribs: 4, tone: 'mainDark' }).translate(0, 0, 8));                 // PS belt groove
+  p.push(T(at(hexY(14, 10), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -26), 'metal'));          // bolt
+  p.push(T(boxAt(4, 10, 2, 0, 74, -21), 'white'));                                                   // timing mark
+  return M(p);
+};
+
+// Turbo compressor along Z: volute (snail) housing, inlet with visible wheel blades at -Z, outlet pipe.
+B.turboCompressor = () => {
+  const p = [];
+  p.push(T(new THREE.TorusGeometry(44, 20, 12, 40, Math.PI * 1.8), 'main'));
+  p.push(T(at(cylY(52, 12, 32), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, 14), 'metal'));       // back plate
+  p.push(T(at(cylY(40, 28, 32), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -4), 'main'));
+  p.push(T(latheY([[30, 0], [34, 0], [36, 30], [33, 34], [29, 34], [29, 4]], 28).rotateX(-Math.PI / 2).translate(0, 0, -18), 'mainLight')); // inlet bell
+  p.push(T(latheY([[0, 0], [9, 0], [4, 18], [0, 22]], 14).rotateX(-Math.PI / 2).translate(0, 0, -18), 'metal')); // wheel nose
+  for (let i = 0; i < 8; i++) {
+    const b = boxAt(1.5, 22, 18, 0, 14, 0); b.rotateZ((i / 8) * Math.PI * 2); b.translate(0, 0, -28);
+    p.push(T(b, 'metal'));
+  }
+  // tangential outlet
+  const c = new THREE.CatmullRomCurve3([new THREE.Vector3(44, 8, 0), new THREE.Vector3(62, 26, -12), new THREE.Vector3(72, 32, -46), new THREE.Vector3(72, 32, -72)]);
+  p.push(T(new THREE.TubeGeometry(c, 16, 22, 14, false), 'main'));
+  p.push(T(new THREE.TorusGeometry(23.5, 2, 6, 20).translate(72, 32, -70), 'metal'));
+  return M(p);
+};
+
+// Turbo turbine along Z: volute housing, center housing with oil and coolant ports, outlet flange at +Z.
+B.turboTurbine = () => {
+  const p = [];
+  p.push(T(new THREE.TorusGeometry(46, 24, 12, 40, Math.PI * 1.75).rotateZ(Math.PI), 'main'));
+  p.push(T(at(cylY(44, 34, 32), 0, 0, 0).rotateX(Math.PI / 2), 'mainDark'));
+  p.push(T(at(cylY(30, 34, 24), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -44), 'steel'));       // center housing
+  p.push(T(at(cylY(5, 16, 10), 0, 36, -44), 'brass'));                                                 // oil feed port
+  p.push(T(at(cylY(8, 16, 10), 0, -36, -44), 'steel'));                                                // oil drain
+  p.push(T(at(cylY(4, 14, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate(-34, 10, -44), 'brass'));      // coolant ports
+  p.push(T(at(cylY(4, 14, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate(-34, -10, -44), 'brass'));
+  p.push(T(rboxAt(72, 72, 12, 6, 0, -14, 34), 'metal'));                                               // outlet flange
+  p.push(...boltCircle(4, 34, 4.5, 6, 42).map((g) => g.translate(0, -14, 0)));
+  p.push(T(at(cylY(12, 20, 12), 0, 0, 0).rotateZ(Math.PI / 2).translate(48, 20, 10), 'mainDark'));    // wastegate arm boss
+  return M(p);
+};
+
+// Engine control module: finned aluminum case with two connectors and lever locks on the +X face.
+B.ecm = () => {
+  const p = [];
+  p.push(T(rboxAt(40, 170, 190, 4, 0, 0, 0), 'metal'));
+  for (let i = 0; i < 12; i++) p.push(T(boxAt(10, 150, 2.5, -24, 0, -80 + i * 14.5), 'steel'));     // cooling fins
+  p.push(T(rboxAt(26, 120, 50, 3, 30, -6, -55), 'black'));                                            // X1 (96-way)
+  p.push(T(rboxAt(26, 100, 42, 3, 30, -16, 12), 'black'));                                            // X2 (58-way)
+  p.push(T(boxAt(4, 110, 4, 45, -6, -78), 'dark'));                                                   // lever arms
+  p.push(T(boxAt(4, 90, 4, 45, -16, -6), 'dark'));
+  for (const z of [-55, 12]) {                                                                         // wire bundles out the top
+    const c = new THREE.CatmullRomCurve3([new THREE.Vector3(36, 50, z), new THREE.Vector3(60, 90, z), new THREE.Vector3(90, 110, z + 10)]);
+    p.push(T(new THREE.TubeGeometry(c, 12, 12, 10, false), 'black'));
+  }
+  p.push(T(boxAt(8, 40, 160, -24, -96, 0), 'steel'));                                                 // bracket
+  return M(p);
+};
+
+// Underhood fuse block: black base, lid with latches and ribs, red cover over the B+ jump terminal.
+B.fuseBlock = () => {
+  const p = [];
+  p.push(T(rboxAt(230, 70, 170, 8, 0, -10, 0), 'black'));
+  p.push(T(rboxAt(236, 26, 176, 8, 0, 34, 0), 'dark'));
+  for (let i = 0; i < 6; i++) p.push(T(boxAt(200, 3, 4, 0, 48, -60 + i * 24), 'black'));
+  p.push(T(boxAt(10, 26, 30, -122, 28, 0), 'black'));
+  p.push(T(boxAt(10, 26, 30, 122, 28, 0), 'black'));
+  p.push(T(rboxAt(56, 22, 40, 6, 70, 54, -50), 'red'));
+  p.push(T(boxAt(120, 6, 20, -30, 50, 60), 'main'));                                                  // label band
+  return M(p);
+};
+
+// Battery: case, lid, lead posts with red (+) and black (-) terminal covers, hold-down bar.
+B.battery = () => {
+  const p = [];
+  p.push(T(boxAt(175, 160, 240, 0, -8, 0), 'black'));
+  p.push(T(rboxAt(179, 16, 244, 4, 0, 80, 0), 'dark'));
+  p.push(T(at(cylY(9, 16, 12), -50, 94, -82), 'steel'));
+  p.push(T(at(cylY(9, 16, 12), 50, 94, -82), 'steel'));
+  p.push(T(rboxAt(30, 20, 34, 6, -50, 104, -82), 'red'));
+  p.push(T(rboxAt(30, 20, 34, 6, 50, 104, -82), 'black'));
+  p.push(T(boxAt(190, 6, 22, 0, 92, 40), 'metal'));
+  return M(p);
+};
+
+// Electronic throttle body along Z (air flows +Z): bore ring with butterfly plate, flange, motor housing, plug.
+B.throttleBody = () => {
+  const p = [];
+  p.push(T(latheY([[34, -28], [42, -28], [42, 28], [34, 28]], 32).rotateX(Math.PI / 2), 'metal'));  // bore
+  const plate = at(cylY(33, 2, 32), 0, 0, 0); plate.rotateX(Math.PI / 2); plate.rotateX(0.35);
+  p.push(T(plate, 'steel'));                                                                           // butterfly
+  p.push(T(at(cylY(3, 80, 8), 0, 0, 0).rotateZ(Math.PI / 2), 'steel'));                              // shaft
+  p.push(T(rboxAt(100, 100, 10, 8, 0, 0, 26), 'metal'));                                              // flange
+  p.push(...boltCircle(4, 44, 4.5, 6, 32).map((g) => { g.rotateZ(Math.PI / 4); return g; }));
+  p.push(T(rboxAt(46, 72, 56, 6, -58, 10, 0), 'black'));                                              // motor + sensor housing
+  p.push(T(at(cylY(16, 40, 18), 0, 0, 0).rotateZ(Math.PI / 2).translate(-56, -26, 0), 'black'));
+  p.push(B.plug({ w: 22, h: 14, d: 20, wires: 6, wireDir: 'y', wireLen: 26 }).translate(-58, 54, -6));
+  return M(p);
+};
+
+// Radiator-style core: real fins (thin plates) between two end tanks. Width along X.
+B.core = (s) => {
+  const p = [];
+  const w = s.w, h = s.h, d = s.d;
+  p.push(T(boxAt(w, h, d * 0.3, 0, 0, 0), 'dark'));
+  const n = Math.round(w / (s.pitch ?? 5));
+  for (let i = 0; i <= n; i++) p.push(T(boxAt(0.8, h, d, -w / 2 + (i * w) / n, 0, 0), s.fin ?? 'metal'));
+  for (let j = 0; j <= Math.round(h / 22); j++) p.push(T(boxAt(w, 2, d * 0.9, 0, -h / 2 + j * 22, 0), 'steel'));
+  p.push(T(rboxAt(s.tankW ?? 30, h + 20, d + 18, 6, -w / 2 - (s.tankW ?? 30) / 2, 0, 0), s.tank ?? 'black'));
+  p.push(T(rboxAt(s.tankW ?? 30, h + 20, d + 18, 6, w / 2 + (s.tankW ?? 30) / 2, 0, 0), s.tank ?? 'black'));
+  return M(p);
+};
+
+// Air cleaner box: lower housing, ribbed lid, clips, intake snorkel at the front.
+B.airbox = (s) => {
+  const p = [];
+  const w = s.w, h = s.h, d = s.d;
+  p.push(T(rboxAt(w, h * 0.55, d, 14, 0, -h * 0.22, 0), 'mainDark'));
+  p.push(T(rboxAt(w + 4, h * 0.45, d + 4, 14, 0, h * 0.27, 0), 'main'));
+  for (let i = 0; i < 12; i++) p.push(T(boxAt(w * 0.7, 6, 5, -w * 0.08, h * 0.5 + 2, -d * 0.38 + i * (d * 0.065)), 'mainDark'));
+  for (const [x, z] of [[-w / 2 - 3, -d * 0.3], [-w / 2 - 3, d * 0.3], [w / 2 + 3, -d * 0.3], [w / 2 + 3, d * 0.3]]) p.push(T(boxAt(6, 26, 18, x, 4, z), 'black'));
+  p.push(T(rboxAt(120, 50, 70, 12, -w * 0.25, -h * 0.1, -d / 2 - 30), 'mainDark'));                   // snorkel
+  return M(p);
+};
+
+// Camshaft cover: body, coil wells, perimeter bolts, longitudinal ribs, PCV nipple, oil fill neck.
+B.camCover = () => {
+  const p = [];
+  p.push(T(rboxAt(200, 62, 450, 14, 0, 0, 0), 'main'));
+  p.push(T(boxAt(70, 8, 400, 0, 33, 10), 'mainLight'));
+  for (const x of [-62, 62]) p.push(T(boxAt(6, 6, 380, x, 30, 0), 'mainDark'));
+  for (let i = 0; i < 4; i++) p.push(T(at(cylY(22, 6, 24), 0, 32, -140 + i * 96), 'mainDark'));      // coil wells
+  for (let i = 0; i < 7; i++) for (const x of [-94, 94]) p.push(T(at(hexY(5, 6), x, 30, -200 + i * 66), 'metal')); // bolts
+  p.push(T(at(cylY(22, 26, 24), 42, 40, 205), 'main'));                                               // oil fill neck
+  p.push(T(at(cylY(6, 22, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate(100, 18, -170), 'dark'));    // PCV nipple
+  return M(p);
+};
+
+// Oil pan: body, flange lip, ribs, drain plug.
+B.oilPan = (s) => {
+  const p = [];
+  p.push(T(rboxAt(s.w, s.h, s.d, 12, 0, 0, 0), 'main'));
+  p.push(T(rboxAt(s.w + 14, 8, s.d + 14, 3, 0, s.h / 2 - 4, 0), 'mainDark'));
+  for (let i = 0; i < 6; i++) p.push(T(boxAt(4, s.h * 0.7, s.d * 0.9, -s.w / 2 + 30 + i * ((s.w - 60) / 5), -4, 0), 'mainDark'));
+  p.push(T(at(hexY(9, 8), 0, -s.h / 2 - 4, s.d / 2 - 60), 'metal'));
+  return M(p);
+};
+
+// Ground point: bolt with copper ring terminal and a short black cable.
+B.ground = () => {
+  const p = [];
+  p.push(T(new THREE.TorusGeometry(8, 2.4, 6, 16).rotateX(Math.PI / 2), 'copper'));
+  p.push(T(boxAt(16, 3, 8, 14, 0, 0), 'copper'));
+  p.push(T(at(hexY(6, 6), 0, 4, 0), 'metal'));
+  const c = new THREE.CatmullRomCurve3([new THREE.Vector3(22, 0, 0), new THREE.Vector3(40, 6, 10), new THREE.Vector3(56, 18, 16)]);
+  p.push(T(new THREE.TubeGeometry(c, 10, 3.5, 6, false), 'black'));
+  return M(p);
+};
+
+// Inline harness connector: two mated housings with a latch and wire bundles on both sides (along Z).
+B.inline = (s) => {
+  const p = [];
+  const w = s.w ?? 60, h = s.h ?? 36, d = s.d ?? 30;
+  p.push(T(rboxAt(w, h, d, 4, 0, 0, -d / 2 - 1), 'black'));
+  p.push(T(rboxAt(w + 4, h + 4, d, 4, 0, 0, d / 2 + 1), 'dark'));
+  p.push(T(boxAt(w * 0.4, 6, d * 0.8, 0, h / 2 + 4, 0), 'dark'));
+  if (s.bolt) p.push(T(at(hexY(6, 8), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, d + 6), 'metal'));
+  for (const sgn of [-1, 1]) {
+    const c = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, sgn * d), new THREE.Vector3(0, -4, sgn * (d + 30)), new THREE.Vector3(sgn * 10, -10, sgn * (d + 60))]);
+    p.push(T(new THREE.TubeGeometry(c, 12, s.bundle ?? 10, 10, false), 'black'));
+  }
+  return M(p);
+};
+
+// Hose or pipe clamps at both ends of a curve.
+function clampsFor(curve, r, tone = 'metal') {
+  const out = [];
+  for (const u of [0.02, 0.98]) {
+    const ptt = curve.getPointAt(u), tan = curve.getTangentAt(u);
+    const g = new THREE.TorusGeometry(r + 1.6, 1.6, 6, 18);
+    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), tan));
+    g.translate(ptt.x, ptt.y, ptt.z);
+    out.push(T(g, tone));
+  }
+  return out;
+}
+export { clampsFor };
+
 
 // Composite: list of {shape, at, rot}.
-B.group = (s) => mergeGeometries(s.items.map((it) => build(it)));
+B.group = (s, tone) => mergeGeometries(s.items.map((it) => build(it, it.tone ?? tone)));
 
-export function build(shape) {
+export function build(shape, tone) {
   const fn = B[shape.type];
   if (!fn) throw new Error(`Unknown shape type ${shape.type}`);
-  const g = fn(shape);
+  const own = shape.tone ?? tone;
+  const g = fn(shape, own);
+  if (!g.attributes.color) T(g, own ?? 'main');
   if (shape.at || shape.rot) place(g, shape.at, shape.rot);
   return clean(g);
 }

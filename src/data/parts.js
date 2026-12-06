@@ -115,9 +115,13 @@ export const PARTS = [
     shape: { type: 'group', items: [
       { type: 'extrude', axis: 'y', depth: DECK - 60, outline: [[-104, 0], [104, 0], [104, -440], [-104, -440]], circles: boreCircles(43), at: [0, (DECK + 60) / 2, 0] },
       { type: 'box', w: 272, h: 60, d: 440, at: [0, 30, 220] },
-      // balance shaft bulges and oil filter housing boss
       { type: 'cyl', r: 26, h: 430, axis: 'z', at: [-112, 70, 215] },
       { type: 'cyl', r: 26, h: 430, axis: 'z', at: [112, 70, 215] },
+      ...[60, 156, 252, 348, 420].flatMap((z) => [{ type: 'box', w: 8, h: 140, d: 14, at: [-107, 140, z], tone: 'mainDark' }, { type: 'box', w: 8, h: 140, d: 14, at: [107, 140, z], tone: 'mainDark' }]),
+      ...[120, 300].map((z) => ({ type: 'cyl', r: 17, h: 4, axis: 'x', at: [-109, 165, z], tone: 'metal' })),
+      { type: 'box', w: 40, h: 50, d: 70, at: [-128, 110, 200], tone: 'mainDark' },
+      { type: 'box', w: 40, h: 50, d: 70, at: [128, 110, 200], tone: 'mainDark' },
+      { type: 'rbox', w: 60, h: 80, d: 90, r: 10, at: [-136, 80, 330], tone: 'mainDark' },
     ] },
     pos: [0, 0, 0],
     explode: [],
@@ -142,7 +146,7 @@ export const PARTS = [
   },
   {
     id: 'oil_pan', name: 'Oil pan', system: 'structure', xray: true,
-    shape: { type: 'rbox', w: 262, h: 145, d: 430, r: 12 },
+    shape: { type: 'oilPan', w: 262, h: 145, d: 430 },
     pos: [0, -127.5, 220],
     explode: [E(1, [0, -1, 0], 260)],
     feeds: { from: ['bedplate'], to: ['oil_pickup'] },
@@ -169,6 +173,10 @@ export const PARTS = [
     shape: { type: 'group', items: [
       { type: 'box', w: 214, h: ENGINE.headHeight - 8, d: 452, at: [0, -4, 0] },
       { type: 'box', w: 196, h: 10, d: 452, at: [0, ENGINE.headHeight / 2 - 5, 0] },
+      { type: 'box', w: 6, h: 54, d: 430, at: [-109, 300 - (DECK + ENGINE.headHeight / 2 + 2), 2], tone: 'mainDark' },
+      { type: 'box', w: 6, h: 54, d: 430, at: [109, 294 - (DECK + ENGINE.headHeight / 2 + 2), 2], tone: 'mainDark' },
+      ...CYL_Z.map((z) => ({ type: 'cyl', r: 13, h: 10, axis: 'x', at: [-112, 266 - (DECK + ENGINE.headHeight / 2 + 2), z - 218], tone: 'mainDark' })),
+      ...[-200, -100, 0, 100, 200].flatMap((dz) => [{ type: 'cyl', r: 6, h: 10, axis: 'x', at: [-113, 330 - (DECK + ENGINE.headHeight / 2 + 2), dz], tone: 'metal' }, { type: 'cyl', r: 6, h: 10, axis: 'x', at: [113, 324 - (DECK + ENGINE.headHeight / 2 + 2), dz], tone: 'metal' }]),
     ] },
     pos: [0, DECK + ENGINE.headHeight / 2 + 2, 218],
     explode: [HEAD_LIFT],
@@ -181,11 +189,7 @@ export const PARTS = [
   },
   {
     id: 'cam_cover', name: 'Camshaft cover', system: 'structure', xray: true,
-    shape: { type: 'group', items: [
-      { type: 'rbox', w: 200, h: 62, d: 450, r: 14 },
-      { type: 'box', w: 70, h: 8, d: 400, at: [0, 33, 10] },
-      { type: 'cyl', r: 22, h: 26, axis: 'y', at: [42, 40, 205] }, // oil fill neck (rear)
-    ] },
+    shape: { type: 'camCover' },
     pos: [0, HEAD_TOP + 31, 215],
     explode: [E(1, [0, 1, 0], 230), HEAD_LIFT],
     feeds: { from: ['cylinder_head'], to: ['pcv_system', 'ignition_coils'] },
@@ -197,7 +201,13 @@ export const PARTS = [
   },
   {
     id: 'front_cover', name: 'Front (timing) cover', system: 'structure', xray: true,
-    shape: { type: 'extrude', depth: 40, outline: [[-140, -62], [140, -62], [152, 60], [132, 230], [124, 430], [-124, 430], [-132, 230], [-152, 60]], circles: [[0, 0, 20]] },
+    shape: { type: 'group', items: [
+      { type: 'extrude', depth: 40, outline: [[-140, -62], [140, -62], [152, 60], [132, 230], [124, 430], [-124, 430], [-132, 230], [-152, 60]], circles: [[0, 0, 20]] },
+      ...[[-130, -50], [130, -50], [-145, 60], [145, 60], [-126, 230], [126, 230], [-118, 410], [118, 410], [-60, 425], [60, 425], [0, 160], [0, 300]].map(([x, y]) => ({ type: 'cyl', r: 6, h: 8, axis: 'z', seg: 6, at: [x, y, -23], tone: 'metal' })),
+      { type: 'cyl', r: 36, h: 4, axis: 'z', at: [WP.x, WP.y, -22], tone: 'mainDark' },
+      ...[0, 1, 2, 3].map((i) => ({ type: 'cyl', r: 4.5, h: 6, axis: 'z', seg: 6, at: [WP.x + 28 * Math.cos(i * Math.PI / 2 + 0.6), WP.y + 28 * Math.sin(i * Math.PI / 2 + 0.6), -25], tone: 'metal' })),
+      { type: 'torus', R: 24, r: 3, axis: 'z', at: [0, 0, -21], tone: 'rubber' },
+    ] },
     pos: [0, 0, -22],
     explode: [E(1, [0, 0, -1], 260)],
     feeds: { from: ['oil_pump'], to: ['timing_chain'] },
@@ -263,9 +273,10 @@ export const PARTS = [
   {
     id: 'flexplate', name: 'Flexplate', system: 'rotating',
     shape: { type: 'group', items: [
-      { type: 'cyl', r: 142, h: 4, axis: 'z', seg: 48 },
-      { type: 'torus', R: 145, r: 5, axis: 'z', seg: 64, seg2: 6 },
-      { type: 'cyl', r: 46, h: 10, axis: 'z', at: [0, 0, -4] },
+      { type: 'cyl', r: 140, h: 4, axis: 'z', seg: 48 },
+      { type: 'sprocket', r: 148, h: 8, teeth: 110, tooth: 4, axis: 'z', tone: 'steel' },
+      { type: 'cyl', r: 46, h: 10, axis: 'z', at: [0, 0, -4], tone: 'steel' },
+      ...[0, 1, 2, 3, 4, 5].map((i) => ({ type: 'cyl', r: 14, h: 6, axis: 'z', at: [95 * Math.cos(i * Math.PI / 3), 95 * Math.sin(i * Math.PI / 3), 0], tone: 'mainDark' })),
     ] },
     pos: [0, 0, 462],
     explode: [E(1, [0, 0, 1], 240)],
@@ -279,7 +290,7 @@ export const PARTS = [
   },
   {
     id: 'balancer', name: 'Harmonic balancer and crank pulley', system: 'rotating',
-    shape: { type: 'lathe', axis: 'z', seg: 40, pts: [[20, -22], [78, -22], [78, -16], [74, -13], [78, -10], [78, -4], [74, -1], [78, 2], [78, 8], [82, 10], [82, 18], [20, 18]] },
+    shape: { type: 'balancer' },
     pos: [0, 0, -80],
     explode: [E(1, [0, 0, -1], 320)],
     anim: { type: 'spin', axis: 'z', ratio: 1 },
@@ -400,10 +411,7 @@ export const PARTS = [
   },
   {
     id: 'cam_solenoid_intake', name: 'Intake cam phaser solenoid', system: 'valvetrain',
-    shape: { type: 'group', items: [
-      { type: 'cyl', r: 12, h: 60, at: [0, -20, 0] },
-      { type: 'box', w: 30, h: 22, d: 26, at: [0, 18, 0] },
-    ] },
+    shape: { type: 'solenoid', len: 40, spool: true, wireDir: 'y' },
     pos: [-34, CAM_Y + 52, -4],
     explode: [E(1, [0, 1, -0.3], 180), HEAD_LIFT],
     feeds: { from: ['ecm', 'oil_pump'], to: ['cam_phaser_intake'] },
@@ -415,10 +423,7 @@ export const PARTS = [
   },
   {
     id: 'cam_solenoid_exhaust', name: 'Exhaust cam phaser solenoid', system: 'valvetrain',
-    shape: { type: 'group', items: [
-      { type: 'cyl', r: 12, h: 60, at: [0, -20, 0] },
-      { type: 'box', w: 30, h: 22, d: 26, at: [0, 18, 0] },
-    ] },
+    shape: { type: 'solenoid', len: 40, spool: true, wireDir: 'y' },
     pos: [34, CAM_Y + 52, -4],
     explode: [E(1, [0, 1, -0.3], 180), HEAD_LIFT],
     feeds: { from: ['ecm', 'oil_pump'], to: ['cam_phaser_exhaust'] },
@@ -653,10 +658,15 @@ export const PARTS = [
   {
     id: 'hpfp', name: 'High-pressure fuel pump', system: 'fuel',
     shape: { type: 'group', items: [
-      { type: 'cyl', r: 32, h: 70, at: [0, 35, 0] },
-      { type: 'sphere', r: 33, at: [0, 70, 0] },
-      { type: 'box', w: 90, h: 12, d: 36, at: [0, 4, 0] },
-      { type: 'cyl', r: 7, h: 30, axis: 'x', at: [-38, 40, 0] },
+      { type: 'cyl', r: 30, h: 56, at: [0, 30, 0], tone: 'metal' },
+      { type: 'lathe', seg: 28, pts: [[0, 92], [16, 90], [28, 82], [33, 70], [33, 56], [0, 56]], tone: 'black' },
+      { type: 'cyl', r: 34, h: 4, at: [0, 58, 0], tone: 'main' },
+      { type: 'rbox', w: 96, h: 10, d: 40, r: 4, at: [0, 4, 0], tone: 'metal' },
+      { type: 'cyl', r: 6, h: 10, seg: 6, at: [-40, 12, 0], tone: 'steel' },
+      { type: 'cyl', r: 6, h: 10, seg: 6, at: [40, 12, 0], tone: 'steel' },
+      { type: 'cyl', r: 7, h: 30, axis: 'x', at: [-40, 40, 0], tone: 'brass' },
+      { type: 'cyl', r: 9, h: 10, axis: 'x', seg: 6, at: [-52, 40, 0], tone: 'metal' },
+      { type: 'cyl', r: 6, h: 24, axis: 'z', at: [0, 30, -38], tone: 'brass' },
     ] },
     pos: [-CAM_X, HEAD_TOP + 14, 430],
     explode: [E(1, [0, 1, 0.2], 260), HEAD_LIFT],
@@ -697,6 +707,9 @@ export const PARTS = [
     shape: { type: 'group', items: [
       { type: 'cyl', r: 11, h: 400, axis: 'z' },
       ...CYL_Z.map((z) => ({ type: 'cyl', r: 13, h: 26, axis: 'x', at: [8, -6, z - 220] })),
+      { type: 'cyl', r: 13, h: 10, axis: 'z', at: [0, 0, 200], tone: 'metal' },
+      ...[60, 220, 380].map((z) => ({ type: 'box', w: 12, h: 30, d: 20, at: [-12, 18, z - 220], tone: 'mainDark' })),
+      ...[60, 220, 380].map((z) => ({ type: 'cyl', r: 6, h: 8, axis: 'x', seg: 6, at: [-20, 26, z - 220], tone: 'metal' })),
     ] },
     pos: [RAIL.x, RAIL.y, 220],
     explode: [E(1, [-1, 0, 0], 150), HEAD_LIFT],
@@ -709,7 +722,7 @@ export const PARTS = [
   },
   {
     id: 'frp_sensor', name: 'Fuel rail pressure sensor', system: 'fuel',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 11, h: 26, axis: 'z' }, { type: 'box', w: 22, h: 26, d: 20, at: [0, 0, -22] }] },
+    shape: { type: 'threadSensor', wires: 3, rot: [-90, 0, 0] },
     pos: [RAIL.x, RAIL.y, 8],
     explode: [E(1, [-1, 0, -1], 140), HEAD_LIFT],
     feeds: { from: ['fuel_rail'], to: ['ecm'] },
@@ -738,7 +751,7 @@ export const PARTS = [
   })),
   {
     id: 'evap_purge', name: 'EVAP purge solenoid', system: 'fuel',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 16, h: 40, axis: 'x' }, { type: 'cyl', r: 5, h: 30, axis: 'z', at: [0, 0, 22] }, { type: 'box', w: 20, h: 16, d: 18, at: [-26, 8, 0] }] },
+    shape: { type: 'solenoid', len: 36, r: 15, nipples: 2, wireDir: 'y' },
     pos: [-210, PLENUM.y + 72, 392],
     explode: [E(1, [-1, 1, 0], 160)],
     feeds: { from: ['evap_canister'], to: ['intake_manifold'] },
@@ -761,7 +774,7 @@ export const PARTS = [
   // ---------------------------------------------------------------- Air and boost
   {
     id: 'airbox', name: 'Air cleaner box', system: 'air', xray: true,
-    shape: { type: 'rbox', w: 370, h: 140, d: 270, r: 16 },
+    shape: { type: 'airbox', w: 370, h: 140, d: 270 },
     pos: [AIRBOX.x, AIRBOX.y, AIRBOX.z],
     explode: [E(1, [0, 0.6, -1], 260)],
     feeds: { from: [], to: ['air_filter'] },
@@ -785,7 +798,13 @@ export const PARTS = [
   },
   {
     id: 'maf_sensor', name: 'MAF / IAT sensor', system: 'air',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 38, h: 70, axis: 'z' }, { type: 'box', w: 30, h: 38, d: 40, at: [0, 42, 0] }] },
+    shape: { type: 'group', items: [
+      { type: 'cyl', r: 38, h: 76, axis: 'z', tone: 'black' },
+      { type: 'torus', R: 38, r: 3, axis: 'z', at: [0, 0, -30], tone: 'main' },
+      { type: 'torus', R: 38, r: 3, axis: 'z', at: [0, 0, 30], tone: 'main' },
+      { type: 'rbox', w: 34, h: 18, d: 46, r: 4, at: [0, 44, 0], tone: 'main' },
+      { type: 'plug', w: 20, h: 14, d: 18, wires: 5, wireDir: 'y', wireLen: 26, at: [0, 62, -10] },
+    ] },
     pos: [150, 345, -110], rot: [0, 30, 0],
     explode: [E(1, [1, 0.4, -1], 200)],
     feeds: { from: ['air_filter'], to: ['intake_duct'] },
@@ -797,7 +816,7 @@ export const PARTS = [
   },
   {
     id: 'intake_duct', name: 'Intake duct (air cleaner to turbo)', system: 'air',
-    shape: { type: 'tube', r: 36, pts: [[175, 345, -80], [222, 352, 0], [244, 342, 110], [TURBO.x - 10, 300, 180], [TURBO.x, 222, TURBO.comp - 40], [TURBO.x, TURBO.y, TURBO.comp - 36]] },
+    shape: { type: 'tube', r: 36, clamps: true, pts: [[175, 345, -80], [222, 352, 0], [244, 342, 110], [TURBO.x - 10, 300, 180], [TURBO.x, 222, TURBO.comp - 40], [TURBO.x, TURBO.y, TURBO.comp - 36]] },
     pos: [0, 0, 0],
     explode: [E(1, [1, 0.6, -0.4], 220)],
     feeds: { from: ['maf_sensor'], to: ['turbo_compressor'] },
@@ -809,11 +828,7 @@ export const PARTS = [
   },
   {
     id: 'turbo_compressor', name: 'Turbocharger, compressor side', system: 'air',
-    shape: { type: 'group', items: [
-      { type: 'lathe', axis: 'z', seg: 32, pts: [[30, -30], [62, -26], [66, -6], [62, 18], [34, 24], [0, 24], [0, -30]] },
-      { type: 'cyl', r: 34, h: 26, axis: 'z', at: [0, 0, -40] },
-      { type: 'pipe', r: 26, pts: [[52, 30, 0], [68, 34, -30], [72, 32, -70]] },
-    ] },
+    shape: { type: 'turboCompressor' },
     pos: [TURBO.x, TURBO.y, TURBO.comp],
     explode: [E(1, [1, 0, 0], 260)],
     anim: { type: 'spin', axis: 'z', ratio: 30 },
@@ -826,7 +841,12 @@ export const PARTS = [
   },
   {
     id: 'turbo_bypass_valve', name: 'Turbo bypass (recirculation) valve', system: 'air',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 22, h: 26, axis: 'x' }, { type: 'cyl', r: 5, h: 20, axis: 'y', at: [6, 20, 0] }] },
+    shape: { type: 'group', items: [
+      { type: 'cyl', r: 22, h: 14, axis: 'x', tone: 'metal' },
+      { type: 'cyl', r: 23, h: 3, axis: 'x', at: [0, 0, 0], tone: 'steel' },
+      { type: 'cyl', r: 18, h: 10, axis: 'x', at: [10, 0, 0], tone: 'main' },
+      { type: 'cyl', r: 3.5, h: 20, axis: 'y', at: [14, 18, 0], tone: 'dark' },
+    ] },
     pos: [TURBO.x + 56, TURBO.y + 46, TURBO.comp - 8],
     explode: [E(1, [1, 0.5, 0], 320)],
     feeds: { from: ['bypass_solenoid'], to: ['turbo_compressor'] },
@@ -838,7 +858,7 @@ export const PARTS = [
   },
   {
     id: 'bypass_solenoid', name: 'Turbo bypass valve solenoid', system: 'air',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 14, h: 40 }, { type: 'box', w: 22, h: 16, d: 20, at: [0, 26, 0] }, { type: 'cyl', r: 4, h: 22, axis: 'x', at: [18, -8, 0] }] },
+    shape: { type: 'solenoid', len: 36, nipples: 2, wireDir: 'y' },
     pos: [-172, PLENUM.y + 78, 10],
     explode: [E(1, [-1, 1, -0.5], 180)],
     feeds: { from: ['ecm', 'intake_manifold'], to: ['turbo_bypass_valve'] },
@@ -850,7 +870,7 @@ export const PARTS = [
   },
   {
     id: 'cac_inlet_pipe', name: 'Charge pipe, turbo to intercooler', system: 'air',
-    shape: { type: 'pipe', r: 28, bend: 70, pts: [[TURBO.x + 72, TURBO.y + 32, TURBO.comp - 70], [330, 200, 100], [345, 90, -230], [352, CAC.y + 40, -520], [338, CAC.y, CAC.z + 10]] },
+    shape: { type: 'pipe', r: 28, bend: 70, clamps: true, pts: [[TURBO.x + 72, TURBO.y + 32, TURBO.comp - 70], [330, 200, 100], [345, 90, -230], [352, CAC.y + 40, -520], [338, CAC.y, CAC.z + 10]] },
     pos: [0, 0, 0],
     explode: [E(1, [1, 0, -0.3], 240)],
     feeds: { from: ['turbo_compressor'], to: ['intercooler'] },
@@ -863,9 +883,9 @@ export const PARTS = [
   {
     id: 'intercooler', name: 'Intercooler (charge air cooler)', system: 'air',
     shape: { type: 'group', items: [
-      { type: 'box', w: 600, h: 170, d: 60 },
-      { type: 'rbox', w: 50, h: 190, d: 76, r: 10, at: [-322, 0, 0] },
-      { type: 'rbox', w: 50, h: 190, d: 76, r: 10, at: [322, 0, 0] },
+      { type: 'core', w: 560, h: 170, d: 60, tankW: 50, tank: 'metal', fin: 'mainLight' },
+      { type: 'cyl', r: 28, h: 40, axis: 'z', at: [300, 0, 40], tone: 'metal' },
+      { type: 'cyl', r: 30, h: 40, axis: 'z', at: [-300, 0, 40], tone: 'metal' },
     ] },
     pos: [0, CAC.y, CAC.z],
     explode: [E(1, [0, 0, -1], 300)],
@@ -878,7 +898,7 @@ export const PARTS = [
   },
   {
     id: 'cac_outlet_pipe', name: 'Charge pipe, intercooler to throttle body', system: 'air',
-    shape: { type: 'pipe', r: 30, bend: 80, pts: [[-338, CAC.y, CAC.z + 10], [-345, 40, -540], [-310, 210, -330], [-250, PLENUM.y, -170], [PLENUM.x, PLENUM.y, TB_Z - 34]] },
+    shape: { type: 'pipe', r: 30, bend: 80, clamps: true, pts: [[-338, CAC.y, CAC.z + 10], [-345, 40, -540], [-310, 210, -330], [-250, PLENUM.y, -170], [PLENUM.x, PLENUM.y, TB_Z - 34]] },
     pos: [0, 0, 0],
     explode: [E(1, [-1, 0, -0.3], 240)],
     feeds: { from: ['intercooler'], to: ['throttle_body', 'boost_sensor'] },
@@ -890,7 +910,7 @@ export const PARTS = [
   },
   {
     id: 'boost_sensor', name: 'Boost pressure / IAT 2 sensor', system: 'air',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 10, h: 20 }, { type: 'box', w: 34, h: 18, d: 24, at: [0, 18, 0] }] },
+    shape: { type: 'mapSensor', wires: 4 },
     pos: [-292, 248, -282],
     explode: [E(1, [-1, 0.5, -0.5], 160)],
     feeds: { from: ['cac_outlet_pipe'], to: ['ecm'] },
@@ -902,10 +922,7 @@ export const PARTS = [
   },
   {
     id: 'throttle_body', name: 'Throttle body (electronic)', system: 'air',
-    shape: { type: 'group', items: [
-      { type: 'cyl', r: 40, h: 56, axis: 'z' },
-      { type: 'rbox', w: 50, h: 70, d: 60, r: 6, at: [-48, 10, 0] },
-    ] },
+    shape: { type: 'throttleBody' },
     pos: [PLENUM.x, PLENUM.y, TB_Z],
     explode: [E(1, [0, 0, -1], 200)],
     feeds: { from: ['cac_outlet_pipe', 'accelerator_pedal', 'ecm'], to: ['intake_manifold'] },
@@ -932,7 +949,7 @@ export const PARTS = [
   },
   {
     id: 'map_sensor', name: 'MAP sensor', system: 'air',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 9, h: 20 }, { type: 'box', w: 34, h: 16, d: 26, at: [0, 16, 0] }] },
+    shape: { type: 'mapSensor', wires: 3 },
     pos: [PLENUM.x, PLENUM.y + 66, cz(3)],
     explode: [E(1, [-0.5, 1, 0], 200)],
     feeds: { from: ['intake_manifold'], to: ['ecm'] },
@@ -1002,11 +1019,7 @@ export const PARTS = [
   },
   {
     id: 'turbo_turbine', name: 'Turbocharger, turbine side', system: 'exhaust',
-    shape: { type: 'group', items: [
-      { type: 'lathe', axis: 'z', seg: 32, pts: [[0, -28], [34, -28], [66, -20], [70, 4], [60, 26], [34, 30], [0, 30]] },
-      { type: 'cyl', r: 32, h: 34, axis: 'z', at: [0, 0, -44] },  // center housing
-      { type: 'cyl', r: 38, h: 22, axis: 'z', at: [0, -14, 38] },  // outlet flange
-    ] },
+    shape: { type: 'turboTurbine' },
     pos: [TURBO.x, TURBO.y, TURBO.turb],
     explode: [E(1, [1, 0, 0], 260)],
     anim: { type: 'spin', axis: 'z', ratio: 30 },
@@ -1020,8 +1033,10 @@ export const PARTS = [
   {
     id: 'wastegate_actuator', name: 'Wastegate actuator', system: 'exhaust',
     shape: { type: 'group', items: [
-      { type: 'cyl', r: 30, h: 36, axis: 'x' },
-      { type: 'pipe', r: 3, pts: [[18, -10, 10], [12, -20, 60], [4, -30, 92]] },
+      { type: 'lathe', axis: 'x', seg: 28, pts: [[0, -16], [26, -16], [31, -10], [31, -2], [33, 0], [31, 2], [31, 10], [26, 16], [0, 16]], tone: 'metal' },
+      { type: 'cyl', r: 6, h: 16, axis: 'y', at: [0, 30, 0], tone: 'dark' },
+      { type: 'pipe', r: 3, pts: [[18, -10, 10], [12, -20, 60], [4, -30, 92]], tone: 'steel' },
+      { type: 'box', w: 6, h: 50, d: 40, at: [-20, -20, 0], tone: 'steel' },
     ] },
     pos: [TURBO.x + 76, TURBO.y + 18, TURBO.comp + 10],
     explode: [E(1, [1, 0.3, 0], 330)],
@@ -1034,7 +1049,7 @@ export const PARTS = [
   },
   {
     id: 'wastegate_solenoid', name: 'Wastegate (boost control) solenoid', system: 'exhaust',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 14, h: 40, axis: 'z' }, { type: 'box', w: 22, h: 18, d: 18, at: [0, 18, -6] }, { type: 'cyl', r: 4, h: 24, axis: 'x', at: [16, -6, 10] }] },
+    shape: { type: 'solenoid', len: 34, nipples: 3, wireDir: 'y' },
     pos: [TURBO.x + 6, TURBO.y - 6, TURBO.comp - 92],
     explode: [E(1, [1, 0, -1], 220)],
     feeds: { from: ['ecm'], to: ['wastegate_actuator'] },
@@ -1049,7 +1064,9 @@ export const PARTS = [
     shape: { type: 'group', items: [
       { type: 'pipe', r: 34, pts: [[TURBO.x, TURBO.y - 14, TURBO.turb + 46], [TURBO.x - 2, 150, 395], [244, 90, 420]] },
       { type: 'cyl', r: 62, h: 200, axis: 'y', at: [236, -10, 450], rot: [-28, 0, 0] },
+      ...[-45, 45].map((dy) => ({ type: 'cyl', r: 65, h: 5, axis: 'y', at: [236 + 0, -10 + dy * Math.cos(28 * Math.PI / 180), 450 - dy * Math.sin(28 * Math.PI / 180)], rot: [-28, 0, 0], tone: 'metal' })),
       { type: 'pipe', r: 32, pts: [[232, -100, 496], [228, -140, 530]] },
+      { type: 'cyl', r: 46, h: 8, axis: 'z', at: [TURBO.x, TURBO.y - 14, TURBO.turb + 50], tone: 'steel' },
     ] },
     pos: [0, 0, 0],
     explode: [E(1, [1, -0.6, 0.4], 260)],
@@ -1074,8 +1091,9 @@ export const PARTS = [
   },
   {
     id: 'ho2s1', name: 'Upstream O2 sensor (HO2S 1)', system: 'exhaust',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 9, h: 50, axis: 'x' }, { type: 'cyl', r: 12, h: 10, axis: 'x', at: [-12, 0, 0] }] },
-    pos: [TURBO.x + 40, TURBO.y - 20, TURBO.turb + 58], rot: [0, -20, -20],
+    shape: { type: 'o2sensor', wires: 6, cable: 70 },
+    pos: [TURBO.x + 40, TURBO.y - 20, TURBO.turb + 58],
+    rot: [0, 0, -90],
     explode: [E(1, [1, 0.3, 0.3], 200)],
     feeds: { from: ['turbo_turbine'], to: ['ecm'] },
     desc: 'Heated oxygen sensor 1, in the turbine outlet where the converter starts. It measures oxygen in the exhaust so the engine computer can keep the air-fuel ratio right. On the LNF it is a 6-wire sensor with a pumping circuit and a heater.',
@@ -1086,8 +1104,9 @@ export const PARTS = [
   },
   {
     id: 'ho2s2', name: 'Downstream O2 sensor (HO2S 2)', system: 'exhaust',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 9, h: 50, axis: 'x' }, { type: 'cyl', r: 12, h: 10, axis: 'x', at: [12, 0, 0] }] },
-    pos: [262, -118, 514], rot: [0, 0, 20],
+    shape: { type: 'o2sensor', wires: 4, cable: 110 },
+    pos: [262, -118, 514],
+    rot: [0, 0, -70],
     explode: [E(1, [1, -0.3, 0.3], 200)],
     feeds: { from: ['catalytic_converter'], to: ['ecm'] },
     desc: 'Heated oxygen sensor 2, after the converter. The engine computer compares it with sensor 1 to check that the converter is working.',
@@ -1119,8 +1138,10 @@ export const PARTS = [
     shape: { type: 'group', items: [
       { type: 'rbox', w: 56, h: 76, d: 64, r: 8 },
       { type: 'cyl', r: 17, h: 40, axis: 'x', at: [40, -14, 0] },
+      { type: 'torus', R: 17, r: 2, axis: 'x', at: [52, -14, 0], tone: 'mainDark' },
       { type: 'cyl', r: 9, h: 34, axis: 'z', at: [10, 26, 34] },
       { type: 'cyl', r: 9, h: 34, axis: 'z', at: [-10, 26, 34] },
+      ...[[-22, 30], [22, 30], [-22, -30], [22, -30]].map(([x, z]) => ({ type: 'cyl', r: 5, h: 6, seg: 6, at: [x, 40, z], tone: 'metal' })),
     ] },
     pos: [TSTAT.x, TSTAT.y, TSTAT.z],
     explode: [E(1, [1, 0, 1], 220)],
@@ -1133,7 +1154,7 @@ export const PARTS = [
   },
   {
     id: 'ect_sensor', name: 'Engine coolant temperature sensor', system: 'cooling',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 8, h: 24, axis: 'y' }, { type: 'box', w: 22, h: 14, d: 18, at: [0, 18, 0] }] },
+    shape: { type: 'threadSensor', brass: true, wires: 2 },
     pos: [TSTAT.x + 4, TSTAT.y + 44, TSTAT.z - 14],
     explode: [E(1, [1, 1, 0.5], 200)],
     feeds: { from: ['thermostat_housing'], to: ['ecm'] },
@@ -1158,9 +1179,9 @@ export const PARTS = [
   {
     id: 'radiator', name: 'Radiator', system: 'cooling',
     shape: { type: 'group', items: [
-      { type: 'box', w: 600, h: 300, d: 26 },
-      { type: 'box', w: 26, h: 320, d: 44, at: [-312, 0, 0] },
-      { type: 'box', w: 26, h: 320, d: 44, at: [312, 0, 0] },
+      { type: 'core', w: 560, h: 300, d: 26, tankW: 40, tank: 'black', fin: 'mainLight' },
+      { type: 'cyl', r: 18, h: 40, axis: 'z', at: [280, 130, 30], tone: 'black' },
+      { type: 'cyl', r: 18, h: 40, axis: 'z', at: [280, -120, 30], tone: 'black' },
     ] },
     pos: [0, RAD.y, RAD.z], rot: [-22, 0, 0],
     explode: [E(1, [0, 0, -1], 360)],
@@ -1174,8 +1195,12 @@ export const PARTS = [
   {
     id: 'cooling_fan', name: 'Engine cooling fan', system: 'cooling',
     shape: { type: 'group', items: [
-      { type: 'cyl', r: 175, h: 10, axis: 'z' },
-      { type: 'cyl', r: 50, h: 70, axis: 'z', at: [0, 0, 30] },
+      { type: 'torus', R: 178, r: 6, axis: 'z', seg: 48, tone: 'black' },
+      { type: 'cyl', r: 186, h: 30, axis: 'z', open: true, seg: 48, tone: 'black' },
+      ...[0, 1, 2, 3, 4, 5, 6].map((i) => ({ type: 'box', w: 40, h: 150, d: 3, at: [95 * Math.sin(i * 2 * Math.PI / 7), 95 * Math.cos(i * 2 * Math.PI / 7), 0], rot: [0, 18, -i * 360 / 7] })),
+      { type: 'cyl', r: 46, h: 20, axis: 'z' },
+      { type: 'cyl', r: 48, h: 70, axis: 'z', at: [0, 0, 40], tone: 'dark' },
+      ...[0, 1, 2, 3].map((i) => ({ type: 'box', w: 12, h: 180, d: 8, at: [0, 0, 30], rot: [0, 0, 45 + i * 90], tone: 'black' })),
     ] },
     pos: [0, RAD.y + 10, RAD.z + 60], rot: [-22, 0, 0],
     explode: [E(1, [0, 0, -1], 300)],
@@ -1188,7 +1213,7 @@ export const PARTS = [
   },
   {
     id: 'radiator_hose_upper', name: 'Upper radiator hose (inlet)', system: 'cooling',
-    shape: { type: 'tube', r: 18, pts: [[108, HEAD_TOP - 20, 10], [170, 352, -110], [262, 300, -380], [300, RAD.y + 150, RAD.z + 60]] },
+    shape: { type: 'tube', r: 18, clamps: true, pts: [[108, HEAD_TOP - 20, 10], [170, 352, -110], [262, 300, -380], [300, RAD.y + 150, RAD.z + 60]] },
     pos: [0, 0, 0],
     explode: [E(1, [0.5, 1, -1], 240)],
     feeds: { from: ['cylinder_head'], to: ['radiator'] },
@@ -1200,7 +1225,7 @@ export const PARTS = [
   },
   {
     id: 'radiator_hose_lower', name: 'Lower radiator hose (outlet)', system: 'cooling',
-    shape: { type: 'tube', r: 18, pts: [[300, RAD.y - 140, RAD.z + 40], [330, -40, -300], [300, -20, 60], [210, 40, 330], [TSTAT.x + 36, TSTAT.y - 14, TSTAT.z]] },
+    shape: { type: 'tube', r: 18, clamps: true, pts: [[300, RAD.y - 140, RAD.z + 40], [330, -40, -300], [300, -20, 60], [210, 40, 330], [TSTAT.x + 36, TSTAT.y - 14, TSTAT.z]] },
     pos: [0, 0, 0],
     explode: [E(1, [1, -0.5, 0], 240)],
     feeds: { from: ['radiator'], to: ['thermostat_housing', 'oil_cooler', 'surge_tank'] },
@@ -1213,8 +1238,8 @@ export const PARTS = [
   {
     id: 'heater_hoses', name: 'Heater hoses', system: 'cooling',
     shape: { type: 'group', items: [
-      { type: 'tube', r: 9, pts: [[TSTAT.x + 10, TSTAT.y + 26, TSTAT.z + 50], [190, 220, 520], [200, 300, 600]] },
-      { type: 'tube', r: 9, pts: [[TSTAT.x - 10, TSTAT.y + 26, TSTAT.z + 50], [160, 240, 520], [160, 320, 600]] },
+      { type: 'tube', r: 9, clamps: true, pts: [[TSTAT.x + 10, TSTAT.y + 26, TSTAT.z + 50], [190, 220, 520], [200, 300, 600]] },
+      { type: 'tube', r: 9, clamps: true, pts: [[TSTAT.x - 10, TSTAT.y + 26, TSTAT.z + 50], [160, 240, 520], [160, 320, 600]] },
     ] },
     pos: [0, 0, 0],
     explode: [E(1, [0, 0.5, 1], 180)],
@@ -1237,8 +1262,12 @@ export const PARTS = [
     id: 'surge_tank', name: 'Coolant surge tank', system: 'cooling',
     shape: { type: 'group', items: [
       { type: 'rbox', w: 150, h: 120, d: 170, r: 24 },
-      { type: 'cyl', r: 26, h: 26, at: [-30, 70, 30] },
-      { type: 'tube', r: 9, pts: [[60, -50, 40], [260, -150, 120], [500, -220, 120], [700, -230, 120], [860, -230, 110]] },
+      { type: 'cyl', r: 24, h: 10, at: [-30, 62, 30], tone: 'mainDark' },
+      { type: 'cyl', r: 27, h: 18, at: [-30, 76, 30], seg: 24, tone: 'black' },
+      ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ type: 'box', w: 4, h: 16, d: 8, at: [-30 + 27 * Math.cos(i * Math.PI / 4), 76, 30 + 27 * Math.sin(i * Math.PI / 4)], rot: [0, -i * 45, 0], tone: 'black' })),
+      { type: 'box', w: 120, h: 3, d: 3, at: [0, 20, 86], tone: 'mainDark' },
+      { type: 'box', w: 120, h: 3, d: 3, at: [0, -20, 86], tone: 'mainDark' },
+      { type: 'tube', r: 9, clamps: true, pts: [[60, -50, 40], [260, -150, 120], [500, -220, 120], [700, -230, 120], [860, -230, 110]] },
     ] },
     pos: [SURGE.x, SURGE.y, SURGE.z],
     opacity: 0.8,
@@ -1307,9 +1336,10 @@ export const PARTS = [
   {
     id: 'oil_filter', name: 'Oil filter (cartridge)', system: 'lubrication',
     shape: { type: 'group', items: [
-      { type: 'cyl', r: 38, h: 120 },
-      { type: 'cyl', r: 30, h: 16, at: [0, 66, 0] },
-      { type: 'cyl', r: 15, h: 8, at: [0, 78, 0] },
+      { type: 'cyl', r: 40, h: 120, tone: 'mainDark' },
+      { type: 'cyl', r: 36, h: 14, at: [0, 66, 0], tone: 'black' },
+      { type: 'cyl', r: 18, h: 12, seg: 6, at: [0, 78, 0], tone: 'black' },
+      ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => ({ type: 'box', w: 6, h: 12, d: 4, at: [37 * Math.cos(i * Math.PI / 6), 66, 37 * Math.sin(i * Math.PI / 6)], rot: [0, -i * 30, 0], tone: 'black' })),
     ] },
     pos: [-150, 100, 320],
     explode: [E(1, [-1, 0.6, 0], 230)],
@@ -1390,8 +1420,9 @@ export const PARTS = [
   {
     id: 'dipstick', name: 'Oil dipstick and tube', system: 'lubrication',
     shape: { type: 'group', items: [
-      { type: 'pipe', r: 5, pts: [[-140, -30, 80], [-168, 150, 30], [-190, 352, -22]] },
-      { type: 'torus', R: 16, r: 4, axis: 'z', at: [-190, 372, -22] },
+      { type: 'pipe', r: 5, pts: [[-140, -30, 80], [-168, 150, 30], [-190, 352, -22]], tone: 'metal' },
+      { type: 'torus', R: 16, r: 4, axis: 'z', at: [-190, 374, -22], tone: 'yellow' },
+      { type: 'cyl', r: 7, h: 12, at: [-190, 356, -22], tone: 'yellow' },
     ] },
     pos: [0, 0, 0],
     explode: [E(1, [-1, 0.8, 0], 160)],
@@ -1404,7 +1435,12 @@ export const PARTS = [
   },
   {
     id: 'oil_fill_cap', name: 'Oil fill cap', system: 'lubrication',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 25, h: 16, seg: 20 }, { type: 'box', w: 40, h: 8, d: 8, at: [0, 10, 0] }] },
+    shape: { type: 'group', items: [
+      { type: 'cyl', r: 25, h: 14, seg: 24, tone: 'black' },
+      ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => ({ type: 'box', w: 5, h: 12, d: 5, at: [25 * Math.cos(i * Math.PI / 5), 0, 25 * Math.sin(i * Math.PI / 5)], rot: [0, -i * 36, 0], tone: 'black' })),
+      { type: 'box', w: 30, h: 8, d: 8, at: [0, 10, 0], tone: 'dark' },
+      { type: 'cyl', r: 10, h: 1, at: [0, 7.6, 0], tone: 'yellow' },
+    ] },
     pos: [42, HEAD_TOP + 31 + 62, 420],
     explode: [E(1, [0, 1, 0], 300)],
     feeds: { from: [], to: ['cam_cover'] },
@@ -1416,8 +1452,9 @@ export const PARTS = [
   },
   {
     id: 'oil_pressure_sensor', name: 'Oil pressure sensor', system: 'lubrication',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 12, h: 30, axis: 'x' }, { type: 'box', w: 18, h: 20, d: 20, at: [-22, 0, 0] }] },
+    shape: { type: 'threadSensor', wires: 1 },
     pos: [-150, 20, 368],
+    rot: [0, 0, 90],
     explode: [E(1, [-1, 0, 0], 180)],
     feeds: { from: ['oil_gallery'], to: ['ecm'] },
     desc: 'Reads engine oil pressure for the engine computer and the gauge. It is low on the driver side at the rear of the block, just above the starter. GM wiring calls it the oil pressure switch, but the scan tool shows a pressure in kPa (about 137-193 kPa at hot idle).',
@@ -1430,11 +1467,7 @@ export const PARTS = [
   // ---------------------------------------------------------------- Accessories
   {
     id: 'generator', name: 'Generator (alternator)', system: 'accessories',
-    shape: { type: 'group', items: [
-      { type: 'cyl', r: 64, h: 112, axis: 'z', at: [0, 0, 20] },
-      { type: 'cyl', r: PUL.gen[2], h: 22, axis: 'z', at: [0, 0, BELT_Z + 2] },
-      { type: 'cyl', r: 12, h: 30, axis: 'z', at: [0, 0, BELT_Z + 18] },
-    ] },
+    shape: { type: 'alternator', r: 64, pulley: PUL.gen[2], pulleyZ: BELT_Z },
     pos: [PUL.gen[0], PUL.gen[1], 0],
     explode: [E(1, [-1, 0.4, -0.4], 260)],
     anim: { type: 'spin', axis: 'z', ratio: PUL.crank[2] / PUL.gen[2] },
@@ -1447,10 +1480,7 @@ export const PARTS = [
   },
   {
     id: 'ac_compressor', name: 'A/C compressor', system: 'accessories',
-    shape: { type: 'group', items: [
-      { type: 'cyl', r: 60, h: 150, axis: 'z', at: [0, 0, 20] },
-      { type: 'cyl', r: PUL.ac[2], h: 26, axis: 'z', at: [0, 0, BELT_Z] },
-    ] },
+    shape: { type: 'acCompressor', pulley: PUL.ac[2], pulleyZ: BELT_Z },
     pos: [PUL.ac[0], PUL.ac[1], 0],
     explode: [E(1, [-1, -0.4, -0.4], 260)],
     feeds: { from: ['serpentine_belt'], to: [] },
@@ -1462,10 +1492,7 @@ export const PARTS = [
   },
   {
     id: 'ps_pump', name: 'Power steering pump', system: 'accessories',
-    shape: { type: 'group', items: [
-      { type: 'cyl', r: 48, h: 110, axis: 'z', at: [0, 0, 10] },
-      { type: 'cyl', r: PUL.ps[2], h: 18, axis: 'z', at: [0, 0, PS_Z] },
-    ] },
+    shape: { type: 'psPump', pulley: PUL.ps[2], pulleyZ: PS_Z },
     pos: [PUL.ps[0], PUL.ps[1], 0],
     explode: [E(1, [1, -0.4, -0.4], 260)],
     feeds: { from: ['ps_belt'], to: [] },
@@ -1490,8 +1517,10 @@ export const PARTS = [
   {
     id: 'belt_tensioner', name: 'Belt tensioner', system: 'accessories',
     shape: { type: 'group', items: [
-      { type: 'cyl', r: PUL.tens[2], h: 24, axis: 'z', at: [0, 0, BELT_Z] },
+      { type: 'lathe', axis: 'z', seg: 28, pts: [[8, BELT_Z - 12], [PUL.tens[2], BELT_Z - 12], [PUL.tens[2] + 2, BELT_Z - 10], [PUL.tens[2] + 2, BELT_Z + 10], [PUL.tens[2], BELT_Z + 12], [8, BELT_Z + 12]], tone: 'metal' },
+      { type: 'cyl', r: 10, h: 30, axis: 'z', at: [0, 0, BELT_Z], tone: 'steel' },
       { type: 'box', w: 80, h: 22, d: 16, at: [30, -20, BELT_Z + 22], rot: [0, 0, -25] },
+      { type: 'cyl', r: 30, h: 30, axis: 'z', at: [62, -34, BELT_Z + 36] },
     ] },
     pos: [PUL.tens[0], PUL.tens[1], 0],
     explode: [E(1, [0, 0.4, -1], 300)],
@@ -1519,12 +1548,8 @@ export const PARTS = [
   },
   {
     id: 'starter', name: 'Starter motor', system: 'accessories',
-    shape: { type: 'group', items: [
-      { type: 'cyl', r: 42, h: 150, axis: 'z' },
-      { type: 'cyl', r: 24, h: 110, axis: 'z', at: [0, 48, 10] },
-      { type: 'cyl', r: 14, h: 30, axis: 'z', at: [22, 12, 88] },
-    ] },
-    pos: [-150, -62, 380],
+    shape: { type: 'starter' },
+    pos: [-150, -62, 368],
     explode: [E(1, [-1, -0.5, 0], 260)],
     feeds: { from: ['battery', 'fuse_block'], to: ['flexplate'] },
     desc: 'Cranks the engine. It bolts to the transmission flange low on the driver side at the rear. Its pinion gear engages the flexplate ring gear. The positive battery cable runs all the way around the front of the engine to its solenoid.',
@@ -1537,11 +1562,7 @@ export const PARTS = [
   // ---------------------------------------------------------------- Electrical
   {
     id: 'ecm', name: 'Engine control module (ECM)', system: 'electrical',
-    shape: { type: 'group', items: [
-      { type: 'rbox', w: 40, h: 170, d: 190, r: 6 },
-      { type: 'box', w: 30, h: 90, d: 40, at: [24, -20, -60] },
-      { type: 'box', w: 30, h: 70, d: 40, at: [24, -30, 10] },
-    ] },
+    shape: { type: 'ecm' },
     pos: ECM_POS,
     explode: [],
     feeds: { from: ['fuse_block', ...ECM_INPUTS], to: ['injectors', 'ignition_coils', 'throttle_body', 'hpfp', 'cam_solenoid_intake', 'cam_solenoid_exhaust', 'wastegate_solenoid', 'bypass_solenoid', 'evap_purge', 'cooling_fan'] },
@@ -1553,7 +1574,10 @@ export const PARTS = [
   },
   {
     id: 'tcm', name: 'Transmission control module', system: 'electrical',
-    shape: { type: 'rbox', w: 34, h: 120, d: 150, r: 6 },
+    shape: { type: 'group', items: [
+      { type: 'rbox', w: 34, h: 120, d: 150, r: 6, tone: 'metal' },
+      { type: 'plug', w: 26, h: 18, d: 60, wires: 6, wireDir: 'y', wireLen: 30, at: [26, 40, 0], rot: [0, 0, 0] },
+    ] },
     pos: [ECM_POS[0], ECM_POS[1] - 160, ECM_POS[2]],
     explode: [],
     feeds: { from: ['ecm'], to: ['bellhousing'] },
@@ -1565,7 +1589,7 @@ export const PARTS = [
   },
   {
     id: 'fuse_block', name: 'Underhood fuse block', system: 'electrical',
-    shape: { type: 'group', items: [{ type: 'rbox', w: 230, h: 90, d: 170, r: 10 }, { type: 'box', w: 60, h: 20, d: 40, at: [70, 54, -40] }] },
+    shape: { type: 'fuseBlock' },
     pos: FUSE_POS,
     explode: [],
     feeds: { from: ['battery'], to: ['ecm', 'ignition_coils', 'injectors', 'cooling_fan', 'starter'] },
@@ -1577,7 +1601,7 @@ export const PARTS = [
   },
   {
     id: 'battery', name: 'Battery', system: 'electrical',
-    shape: { type: 'group', items: [{ type: 'box', w: 175, h: 175, d: 240 }, { type: 'cyl', r: 9, h: 18, at: [-50, 96, -80] }, { type: 'cyl', r: 9, h: 18, at: [50, 96, -80] }] },
+    shape: { type: 'battery' },
     pos: BATT_POS,
     explode: [],
     feeds: { from: ['generator'], to: ['fuse_block', 'starter'] },
@@ -1590,9 +1614,9 @@ export const PARTS = [
   {
     id: 'battery_cables', name: 'Battery cables', system: 'electrical',
     shape: { type: 'group', items: [
-      { type: 'tube', r: 7, pts: [[BATT_POS[0] - 50, BATT_POS[1] + 100, BATT_POS[2] - 80], [500, 260, 440], [FUSE_POS[0] - 60, FUSE_POS[1] - 20, FUSE_POS[2] - 60]] },
-      { type: 'tube', r: 8, pts: [[BATT_POS[0] - 50, BATT_POS[1] + 100, BATT_POS[2] - 80], [440, 80, 300], [430, 60, -200], [300, 40, -380], [0, 40, -400], [-300, 30, -330], [-320, 0, 0], [-240, -30, 250], [-178, -30, 372]] },
-      { type: 'tube', r: 7, pts: [[BATT_POS[0] + 50, BATT_POS[1] + 100, BATT_POS[2] - 80], [480, 100, 470], [430, 60, 430]] },
+      { type: 'tube', r: 7, tone: 'red', pts: [[BATT_POS[0] - 50, BATT_POS[1] + 100, BATT_POS[2] - 80], [500, 260, 440], [FUSE_POS[0] - 60, FUSE_POS[1] - 20, FUSE_POS[2] - 60]] },
+      { type: 'tube', r: 8, tone: 'red', pts: [[BATT_POS[0] - 50, BATT_POS[1] + 100, BATT_POS[2] - 80], [440, 80, 300], [430, 60, -200], [300, 40, -380], [0, 40, -400], [-300, 30, -330], [-320, 0, 0], [-240, -30, 250], [-178, -30, 372]] },
+      { type: 'tube', r: 7, tone: 'black', pts: [[BATT_POS[0] + 50, BATT_POS[1] + 100, BATT_POS[2] - 80], [480, 100, 470], [430, 60, 430]] },
     ] },
     pos: [0, 0, 0],
     explode: [],
@@ -1604,7 +1628,7 @@ export const PARTS = [
     source: 'SM (battery cable procedure, images 958355065 and 405927643); path estimated', confidence: 'sourced',
   },
   {
-    id: 'engine_harness', name: 'Engine wiring harness', system: 'electrical',
+    id: 'engine_harness', name: 'Engine wiring harness', system: 'electrical', color: '#3a3f46', texture: 'loom', texRepeat: [140, 1],
     shape: { type: 'group', items: Object.values(HARNESS).map((pts) => ({ type: 'tube', r: 9, pts, tension: 0.3 })) },
     pos: [0, 0, 0],
     explode: [E(1, [0, 1, 0], 120)],
@@ -1617,8 +1641,9 @@ export const PARTS = [
   },
   {
     id: 'ckp_sensor', name: 'Crankshaft position sensor', system: 'electrical',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 11, h: 36, axis: 'x' }, { type: 'box', w: 20, h: 24, d: 22, at: [-26, 0, 0] }, { type: 'box', w: 10, h: 30, d: 12, at: [-8, 0, 12] }] },
+    shape: { type: 'sensorCyl' },
     pos: [-148, 4, 404],
+    rot: [0, -90, 0],
     explode: [E(1, [-1, 0, 0], 220)],
     feeds: { from: ['crankshaft'], to: ['ecm'] },
     desc: 'Reads the 58-tooth reluctor wheel on the crankshaft (60 teeth with two missing) so the computer knows crank position and speed. It is on the driver side of the block at the rear, just above the pan rail, behind the starter. It is on 5-volt reference 3.',
@@ -1629,7 +1654,7 @@ export const PARTS = [
   },
   {
     id: 'cmp_sensor_intake', name: 'Intake cam position sensor', system: 'electrical',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 11, h: 34, axis: 'z' }, { type: 'box', w: 24, h: 22, d: 24, at: [0, 6, 24] }] },
+    shape: { type: 'sensorCyl' },
     pos: [-CAM_X, CAM_Y, 458],
     explode: [HEAD_LIFT, E(1, [0, 0, 1], 160)],
     feeds: { from: ['camshaft_intake'], to: ['ecm'] },
@@ -1641,7 +1666,7 @@ export const PARTS = [
   },
   {
     id: 'cmp_sensor_exhaust', name: 'Exhaust cam position sensor', system: 'electrical',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 11, h: 34, axis: 'z' }, { type: 'box', w: 24, h: 22, d: 24, at: [0, 6, 24] }] },
+    shape: { type: 'sensorCyl' },
     pos: [CAM_X, CAM_Y, 458],
     explode: [HEAD_LIFT, E(1, [0, 0, 1], 160)],
     feeds: { from: ['camshaft_exhaust'], to: ['ecm'] },
@@ -1654,8 +1679,8 @@ export const PARTS = [
   ...[1, 2].map((n) => ({
     id: `knock_sensor_${n}`, name: `Knock sensor ${n} (${n === 1 ? 'front' : 'rear'})`, system: 'electrical', shapeKey: 'knock',
     group: 'knock_sensors',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 15, h: 14, axis: 'x' }, { type: 'box', w: 12, h: 14, d: 20, at: [-10, 0, 18] }] },
-    pos: [-112, 124, n === 1 ? (cz(1) + cz(2)) / 2 : (cz(3) + cz(4)) / 2],
+    shape: { type: 'knockSensor' },
+    pos: [-118, 124, n === 1 ? (cz(1) + cz(2)) / 2 : (cz(3) + cz(4)) / 2],
     explode: [E(1, [-1, 0, 0], 180)],
     feeds: { from: ['block'], to: ['ecm'] },
     desc: `Knock sensor ${n} is bolted to the driver side of the block under the intake manifold, ${n === 1 ? 'between cylinders 1 and 2' : 'between cylinders 3 and 4'}. It hears the ping of detonation, and the computer retards spark on just that cylinder. The LNF has two knock sensors.`,
@@ -1666,7 +1691,7 @@ export const PARTS = [
   })),
   {
     id: 'hpfp_connector', name: 'HPFP electrical connector', system: 'electrical',
-    shape: { type: 'group', items: [{ type: 'rbox', w: 26, h: 20, d: 32, r: 3 }, { type: 'cyl', r: 6, h: 24, axis: 'x', at: [24, 6, 0] }] },
+    shape: { type: 'plug', w: 24, h: 18, d: 28, wires: 2, wireDir: 'y', wireLen: 30, wireR: 1.8 },
     pos: [-CAM_X + 4, HEAD_TOP + 14 + 116, 430],
     explode: [E(1, [0, 1, 0.2], 300), HEAD_LIFT],
     feeds: { from: ['ecm'], to: ['hpfp'] },
@@ -1678,7 +1703,7 @@ export const PARTS = [
   },
   {
     id: 'X100', name: 'Inline connector X100 (engine to body)', system: 'electrical',
-    shape: { type: 'rbox', w: 70, h: 40, d: 60, r: 4 },
+    shape: { type: 'inline', w: 74, h: 42, d: 30, bolt: true, bundle: 15 },
     pos: [470, 205, 470],
     explode: [],
     feeds: { from: ['engine_harness'], to: ['accelerator_pedal', 'ebcm', 'ftp_sensor'] },
@@ -1690,7 +1715,7 @@ export const PARTS = [
   },
   {
     id: 'X162', name: 'Inline connector X162 (injector jumper)', system: 'electrical',
-    shape: { type: 'rbox', w: 40, h: 34, d: 50, r: 4 },
+    shape: { type: 'inline', w: 44, h: 30, d: 24, bundle: 10 },
     pos: [-170, 132, 130],
     explode: [E(1, [-1, 0, 0], 120)],
     feeds: { from: ['engine_harness'], to: ['injectors', 'frp_sensor'] },
@@ -1703,7 +1728,7 @@ export const PARTS = [
   ...[['G103', [120, 210, 444], 'right rear of the engine', 'Ignition coil grounds and the brake vacuum pump'], ['G104', [112, 256, -36], 'right front of the engine', 'ECM grounds X2-1, X2-2, X2-4, MAF/IAT, and the battery negative cable'],
     ['G106', [500, 110, 440], 'right frame rail by the battery', 'battery negative cable'], ['G102', [430, 70, -720], 'right front frame rail', 'cooling fan and relay coil grounds'], ['G105', [-430, 70, -760], 'left front frame rail', 'ABS module (EBCM) ground']].map(([id, pos, where, what]) => ({
     id, name: `Ground ${id}`, system: 'electrical', shapeKey: 'ground', group: 'grounds',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 12, h: 6 }, { type: 'cyl', r: 5, h: 18, at: [0, 6, 0] }] },
+    shape: { type: 'ground' },
     pos,
     explode: [],
     feeds: { from: [], to: [] },

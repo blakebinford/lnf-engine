@@ -30,6 +30,7 @@ button, input, select { font: inherit; color: inherit; }
 #app {
   height: 100vh;
   display: grid;
+  transition: grid-template-columns 0.22s ease;
   grid-template-columns: var(--left-w) 1fr var(--right-w);
   grid-template-rows: 64px 1fr 56px;
   grid-template-areas:
@@ -183,6 +184,23 @@ select { border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; ba
 .group-title:first-child { margin-top: 0; }
 .schematic { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; display: block; }
 #app.wide-right { --right-w: 470px; }
+#app.left-collapsed { --left-w: 0px; }
+#app.right-collapsed, #app.wide-right.right-collapsed { --right-w: 0px; }
+#app.left-collapsed #left, #app.right-collapsed #right { padding: 0; overflow: hidden; border: 0; }
+.edge-toggle {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+  width: 22px; height: 56px; border: 1px solid var(--line); background: rgba(255,255,255,0.92);
+  color: var(--ink-2); font-size: 18px; line-height: 1; cursor: pointer; padding: 0;
+}
+.edge-toggle:hover { color: var(--ink); border-color: var(--ink-3); }
+.edge-toggle.left { left: 0; border-left: 0; border-radius: 0 6px 6px 0; }
+.edge-toggle.right { right: 0; border-right: 0; border-radius: 6px 0 0 6px; }
+#hover-tip {
+  position: absolute; z-index: 6; pointer-events: none; transform: translate(14px, 14px);
+  background: var(--ink); color: #fff; border-radius: 4px; padding: 4px 8px; font-size: 12px; white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(15, 23, 32, 0.18);
+}
+#hover-tip .sys { color: #aab4bf; margin-left: 6px; }
 .conn-face { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
 .pin-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .pin-table th { text-align: left; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--line); padding: 4px 6px; }
