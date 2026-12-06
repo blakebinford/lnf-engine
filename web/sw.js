@@ -1,5 +1,5 @@
 // Keeps a copy of the page so it opens with no signal. Always tries the network first, so updates show up.
-const CACHE = 'lnf-engine-v1';
+const CACHE = 'lnf-engine-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); });
 self.addEventListener('activate', (e) => e.waitUntil(

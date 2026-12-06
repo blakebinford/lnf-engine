@@ -49,6 +49,10 @@
       <button id="toggle-right" class="edge-toggle right" title="Show the right panel ( ] )" aria-label="Show right panel">&lsaquo;</button>
       <button id="panel-pill" aria-expanded="false" aria-controls="left-panel"><span>Systems</span><i aria-hidden="true"></i></button>
       <div id="mode-banner" hidden></div>
+      <div id="quick" aria-label="Quick actions">
+        <button id="quick-run" class="qbtn">Run</button>
+        <button id="quick-explode" class="qbtn">Explode</button>
+      </div>
       <div id="hover-tip" hidden></div>
       <div id="toast" hidden></div>
     </main>
@@ -76,6 +80,7 @@
         <label class="lbl" for="explode">Explode</label>
         <input id="explode" type="range" min="0" max="100" value="0" />
         <span id="explode-val" class="mono val">0%</span>
+        <button id="explode-toggle" class="btn ghost" title="Take the whole model apart, or put it back together">Explode all</button>
       </div>
       <div class="ctl ctl-xray">
         <label class="lbl"><input id="xray" type="checkbox" /> X-ray</label>

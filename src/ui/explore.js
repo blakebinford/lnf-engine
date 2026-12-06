@@ -38,7 +38,7 @@ export function renderSystems(el, app) {
         h('li', {}, 'Tap a part to learn about it. Double-tap to zoom to it; everything else turns see-through until you tap empty space.'),
         h('li', {}, 'Tap a side of the cube in the corner to look from that side.'),
         h('li', {}, "Swipe down on the tabs, or tap the button at the top left of the view, for each mode's panel."),
-        h('li', {}, 'Run, Gear, Explode, X-ray and Section are under Controls at the bottom.'),
+        h('li', {}, 'Run and Explode are the round buttons at the bottom right. Gear, Speed, X-ray and Section are under Controls.'),
         h('li', {}, 'Front of the car is the timing-chain end. Driver side is the intake side.'))
       : h('ul', { class: 'bul small' },
         h('li', {}, 'Drag to orbit, right-drag to pan, scroll to zoom.'),

@@ -68,6 +68,10 @@ export function setupMobile(app) {
     });
   }
 
+  // Height of the flow or quiz bar, so the quick buttons sit above it.
+  const banner = document.getElementById('mode-banner');
+  new ResizeObserver(() => document.documentElement.style.setProperty('--banner-h', `${Math.round(banner.offsetHeight)}px`)).observe(banner);
+
   // Height of the top bar, so the sheets line up under it.
   const topbar = document.getElementById('topbar');
   new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', `${Math.round(topbar.getBoundingClientRect().bottom)}px`)).observe(topbar);

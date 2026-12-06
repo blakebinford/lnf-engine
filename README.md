@@ -20,7 +20,7 @@ The file is about 8 MB because the LiDAR scan of our car is built into it.
 - **Systems panel**: show, hide or isolate each system.
 - **Search**: type any part name, system, part number or trouble code.
 - **Flow**: air, exhaust, fuel, coolant (main, heater and turbo loops), oil (bottom end, head, turbo, piston jets) and power to the wheels (crank to rear hub in 1st gear), with animated arrows and a Next part button.
-- **Explode** slider: covers and accessories first, then the head lifts off, the cams come out, the pistons rise and the crank drops, and last the transmission and driveline come apart.
+- **Explode** slider, plus an Explode all / Assemble button that animates all the way apart or back: covers and accessories first, then the head lifts off, the cams come out, the pistons rise and the crank drops, and last the transmission and driveline come apart.
 - **X-ray** and **Section** cut (side, cross or top cut).
 - **Run**: crank, pistons, rods, cams at half speed, valves, followers, springs, the fuel pump lifter on its 3-lobe cam, sparks and injection, firing order 1-3-4-2, a stroke label per cylinder, speed control and a +10 degree step. The **Gear** selector (P, R, N, 1st to 5th) drives the 5L40-E cutaway: the converter, clutch drums, sun gears, carrier and pinions all turn at their real speeds for that gear, applied clutches and holding sprags glow orange, and the corner panel shows the gear ratio and the road speed at 2,000 rpm. The propeller shaft, differential, half-shafts and wheels turn with it.
 - **Wiring**: every circuit as its own wire on the engine, linked to a 2D schematic. Click a wire in either view to see every connector and splice it passes through. Connector face views show pin numbers and wire colors from the wire side (where you backprobe) or the terminal side (as GM draws it).
@@ -34,7 +34,7 @@ See `SOURCES.md`. Pin numbers, wire colors and circuit numbers come only from th
 
 ## On a phone
 
-Swipe down on the mode tabs (or tap the button at the top left of the view) for each mode's panel: systems, flow steps, circuits, test steps, quiz options. Tap a part and its details slide up from the bottom; drag the sheet up for the full page or down to close it. The bottom bar has 3D, Gearbox, Driveline, Reset (back to the start) and Controls (Run, Gear, Speed, Explode, X-ray, Section). Flow and Quiz show a bar over the view with the current step or question. The cube in the corner turns with the engine; tap a side to look from there (front, rear, left, right, top, bottom).
+Swipe down on the mode tabs (or tap the button at the top left of the view) for each mode's panel: systems, flow steps, circuits, test steps, quiz options. Tap a part and its details slide up from the bottom; drag the sheet up for the full page or down to close it. Run and Explode buttons sit over the bottom right of the view: Explode takes everything apart in one go and turns into Assemble to put it back. The bottom bar has 3D, Gearbox, Driveline, Reset (back to the start) and Controls (Gear, Speed, the Explode slider for anything in between, X-ray, Section). Flow and Quiz show a bar over the view with the current step or question. The cube in the corner turns with the engine; tap a side to look from there (front, rear, left, right, top, bottom).
 
 ## For development
 

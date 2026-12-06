@@ -27,6 +27,7 @@ const view = new PartsView(ctx, PARTS);
 for (const p of PARTS) if (p.defaultHidden) view.hiddenParts.add(p.id);
 view.applyVisibility();
 
+let explodeTween = null;   // quick explode animation in progress: { from, to, t }
 const partIndex = new Map(PARTS.map((p) => [p.id, p]));
 const groupFirst = new Map();
 for (const p of PARTS) if (p.group && !groupFirst.has(p.group)) groupFirst.set(p.group, p.id);
@@ -89,16 +90,18 @@ const app = {
     const b = document.getElementById('mode-banner');
     b.replaceChildren(...(node ? [node] : []));
     b.hidden = !node;
+    document.body.classList.toggle('has-banner', !!node);
   },
   // Back to the start: whole engine in the 3D view, nothing selected, hidden, exploded, cut or running.
   resetAll() {
     this.select(null);
     view.focus(null);
     this.showAllSystems();
+    explodeTween = null;
     this.setExplode(0);
     xray.checked = false; view.setXray(false);
     secAxis.value = 'off'; updateSection();
-    running.reset(); runBtn.textContent = 'Run'; runBtn.classList.remove('primary');
+    running.reset(); syncRun();
     gearSel.value = '1'; running.setGear('1');
     ctx.setView('iso');
     this.refreshLeft(); this.refreshRight();
@@ -109,6 +112,7 @@ const app = {
     document.getElementById('explode').value = String(Math.round(t * 100));
     document.getElementById('explode-val').textContent = `${Math.round(t * 100)}%`;
     document.getElementById('explode').title = stageLabel(t);
+    syncExplode();
   },
 };
 
@@ -198,8 +202,31 @@ document.querySelectorAll('#views button').forEach((b) => {
 createViewCube(ctx, document.getElementById('viewport'));
 document.getElementById('axis-legend').textContent = 'Front of car = timing-chain end.  Driver side = intake side.';
 
-// ---- Explode
-document.getElementById('explode').addEventListener('input', (e) => app.setExplode(Number(e.target.value) / 100));
+// ---- Explode: the slider for any amount, and a quick toggle that animates all the way apart or back together.
+const easeIO = (x) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
+function syncExplode() {
+  const apart = explodeTween ? explodeTween.to > 0 : app.explodeT > 0.001;
+  document.getElementById('quick-explode').textContent = apart ? 'Assemble' : 'Explode';
+  document.getElementById('quick-explode').classList.toggle('on', apart);
+  document.getElementById('explode-toggle').textContent = apart ? 'Assemble' : 'Explode all';
+}
+app.toggleExplode = () => {
+  const to = (explodeTween ? explodeTween.to > 0 : app.explodeT > 0.001) ? 0 : 1;
+  explodeTween = { from: app.explodeT, to, t: 0 };
+  // Looking at the whole engine: back off so the parts stay on screen as they spread, and come back in after.
+  if (ctx.controls.target.distanceTo(ENGINE_CENTER) < 350) ctx.fitRadius(to ? 1350 : 780);
+  syncExplode();
+};
+ctx.onTick((dt) => {
+  if (!explodeTween) return;
+  explodeTween.t = Math.min(1, explodeTween.t + dt / 1.4);
+  const { from, to, t: k } = explodeTween;
+  if (k >= 1) explodeTween = null;
+  app.setExplode(from + (to - from) * easeIO(k));
+});
+document.getElementById('explode').addEventListener('input', (e) => { explodeTween = null; app.setExplode(Number(e.target.value) / 100); });
+document.getElementById('explode-toggle').addEventListener('click', () => app.toggleExplode());
+document.getElementById('quick-explode').addEventListener('click', () => app.toggleExplode());
 
 // ---- X-ray and section
 const xray = document.getElementById('xray');
@@ -238,11 +265,15 @@ function updateRpm() {
 }
 updateRpm();
 speed.addEventListener('input', updateRpm);
-runBtn.addEventListener('click', () => {
-  running.setRunning(!running.running);
-  runBtn.textContent = running.running ? 'Pause' : 'Run';
-  runBtn.classList.toggle('primary', running.running);
-});
+function syncRun() {
+  for (const b of [runBtn, document.getElementById('quick-run')]) {
+    b.textContent = running.running ? 'Pause' : 'Run';
+    b.classList.toggle('primary', running.running);
+  }
+}
+function toggleRun() { running.setRunning(!running.running); syncRun(); }
+runBtn.addEventListener('click', toggleRun);
+document.getElementById('quick-run').addEventListener('click', toggleRun);
 document.getElementById('run-step').addEventListener('click', () => running.step(10));
 const gearSel = document.getElementById('run-gear');
 gearSel.addEventListener('change', () => running.setGear(gearSel.value));

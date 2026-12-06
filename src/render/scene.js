@@ -56,10 +56,19 @@ export function createScene(host) {
     driveline: new THREE.Vector3(1500, 900, 900),
   };
   const viewTargets = { trans: new THREE.Vector3(0, 0, 760), driveline: new THREE.Vector3(0, 40, 1500) };
+  // How much of the model each view should fit (radius in mm around its target). The camera backs off until a
+  // sphere this size fits the narrower side of the screen, so a tall phone screen starts as far out as it needs.
+  const VIEW_R = { trans: 380, driveline: 1150 };
+  const DEFAULT_R = 780;
+  function fitDistance(r) {
+    const v = (camera.fov * Math.PI) / 360;
+    const h = Math.atan(Math.tan(v) * camera.aspect);
+    return r / Math.sin(Math.min(v, h));
+  }
 
   let tween = null;
   function setView(name, target = ENGINE_CENTER, instant = false) {
-    const off = views[name] ?? views.iso;
+    const off = (views[name] ?? views.iso).clone().normalize().multiplyScalar(fitDistance(VIEW_R[name] ?? DEFAULT_R));
     if (viewTargets[name]) target = viewTargets[name];
     const toPos = target.clone().add(off);
     const toUp = name === 'top' || name === 'bottom' ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0);
@@ -78,6 +87,15 @@ export function createScene(host) {
     tween = {
       t: 0, fromPos: camera.position.clone(), toPos: point.clone().addScaledVector(dir, distance),
       fromTarget: controls.target.clone(), toTarget: point.clone(), fromUp: camera.up.clone(), toUp: camera.up.clone(),
+    };
+  }
+
+  // Back the camera off (or in) along its current direction until a sphere of radius r around the target fits.
+  function fitRadius(r) {
+    const dir = camera.position.clone().sub(controls.target).normalize();
+    tween = {
+      t: 0, fromPos: camera.position.clone(), toPos: controls.target.clone().addScaledVector(dir, fitDistance(r)),
+      fromTarget: controls.target.clone(), toTarget: controls.target.clone(), fromUp: camera.up.clone(), toUp: camera.up.clone(),
     };
   }
 
@@ -118,7 +136,7 @@ export function createScene(host) {
   requestAnimationFrame(loop);
 
   return {
-    renderer, scene, camera, controls, labels, setView, focusOn,
+    renderer, scene, camera, controls, labels, setView, focusOn, fitRadius, fitDistance,
     onTick: (f) => tickers.add(f), offTick: (f) => tickers.delete(f),
     getFps: () => fps,
   };
