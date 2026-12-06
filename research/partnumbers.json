@@ -1,0 +1,2014 @@
+{
+  "vehicle": "2008 Saturn Sky Red Line, 2.0L turbo Ecotec (RPO LNF)",
+  "generated": "2026-12-06",
+  "primary_source": "Operation CHARM, Parts and Labor tree: https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/",
+  "field_notes": {
+    "oem": "Number to show in the model. It is the CHARM Parts and Labor number when CHARM lists one and the GM catalog agrees it fits this engine; otherwise the GM-catalog number (see 'flags' and 'charm_pl').",
+    "mfr": "'MGB' is the value in CHARM's Manufacturer column; 'GM' for numbers taken from GM-dealer catalogs.",
+    "charm_pl": "Exactly what CHARM Parts and Labor shows (number, name, list price in USD as printed). listed=false means CHARM has no parts entry (often labor times only).",
+    "other_numbers": "Superseding numbers, alternates (other design, transmission or option), and ACDelco/aftermarket cross-references, each with its own source.",
+    "flags": "charm_conflict = CHARM number disagrees with GM catalog for this engine; not_found = no number found; naming_ambiguity = catalog name does not cleanly match the component.",
+    "web_sources": "gmpartsgiant.com 2008 Saturn Sky diagram pages (GM dealer catalog), chevypartsdeal.com, rockauto.com (2008 Saturn Sky 2.0L L4 Turbocharged, carcode 1441628). All web pages seen 2026-12-06."
+  },
+  "parts": [
+    {
+      "id": "spark_plug",
+      "system": "Ignition",
+      "part": "Spark Plug",
+      "oem": "12681658",
+      "mfr": "GM (ACDelco)",
+      "qty": "4",
+      "notes": "GM 2008 Sky diagram: 'SPARK PLUG, GASOLINE ENGINE IGNITION (SPARK PLUG IS PRE-GAPPED, DO NOT CHANGE)(IRIDIUM)', fitting M(LNF), Req qty 04. Replaces 12617309, 12590701, 12620540. CHARM Parts and Labor has no parts entry for spark plugs (labor times only); CHARM Repair and Diagnosis ignition spec table gives 'Spark Plug Type: GM P/N 12590701', gap 0.75-0.9 mm (0.030-0.035 in), torque 17-23 N.m (12.5-17 lb ft). (12681663 on the same diagram is the 2.4L LE5 plug, not this engine.)",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_cylinder_head_related_parts.html",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "Spark Plug page has Labor Times only, no Parts Information.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Ignition%20System/Spark%20Plug/"
+      },
+      "other_numbers": [
+        {
+          "number": "12590701",
+          "mfr": "GM",
+          "relation": "original spec number in CHARM Repair and Diagnosis ignition specifications; superseded by 12681658 (gmpartsgiant 'Replaces' list)",
+          "source": "CHARM Repair and Diagnosis",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Powertrain%20Management/Ignition%20System/Spark%20Plug/"
+        },
+        {
+          "number": "41-108",
+          "mfr": "ACDelco",
+          "relation": "ACDelco GM Original Equipment iridium plug listed by RockAuto for 2008 Sky 2.0L turbo; RockAuto interchange shows 12681658, 12620540",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,ignition,spark+plug,7212"
+        },
+        {
+          "number": "12681658",
+          "mfr": "GM",
+          "relation": "category page: fits 2007-2010 Sky 4 Cyl 2.0L; replaces 12617309, 12590701, 12620540",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-spark_plug.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "ignition_coil",
+      "system": "Ignition",
+      "part": "Ignition Coil (coil-on-plug)",
+      "oem": "12578224",
+      "mfr": "MGB",
+      "qty": "4",
+      "notes": "CHARM P&L: 'Ignition Coil | MGB | 12578224 | 84.26'. Coil-on-plug (CHARM R&D ignition spec: 'Ignition Type: Coil-On-Plug'). Superseded: gmpartsgiant lists 12638824 (replaces 12629646, 12578224) which is in turn replaced by 25206788. GM 2008 Sky cylinder head diagram lists 12638824 'COIL,IGNITION' Req qty 04.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Ignition%20System/Ignition%20Coil/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12578224",
+        "part_name": "Ignition Coil",
+        "price_usd": "84.26",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Ignition%20System/Ignition%20Coil/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12638824",
+          "mfr": "GM",
+          "relation": "supersedes 12578224 (and 12629646)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-ignition_coil.html"
+        },
+        {
+          "number": "25206788",
+          "mfr": "GM",
+          "relation": "latest replacement shown for 12638824",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_cylinder_head_related_parts.html"
+        },
+        {
+          "number": "D522C",
+          "mfr": "GM Genuine (ACDelco)",
+          "relation": "GM Genuine/ACDelco coil listed by RockAuto for this vehicle; interchange D516C, 12638824, 25206788",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,ignition,ignition+coil,7060"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "fuel_injector",
+      "system": "Fuel",
+      "part": "Fuel Injector (direct injection)",
+      "oem": "12614736",
+      "mfr": "MGB",
+      "qty": "4",
+      "notes": "CHARM P&L: 'Injector | MGB | 12614736 | 331.22'. GM 2008 Sky diagram: 'INJECTOR,DIRECT FUEL (INCLUDES 5,7,8)', Req qty 04. gmpartsgiant: 12614736 replaces 12589444; fits 2007-2009 Sky 2.0L. (12625029 on the same diagram is the 2.4L multiport injector.)",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Injector/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12614736",
+        "part_name": "Injector",
+        "price_usd": "331.22",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Injector/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "2173086",
+          "mfr": "GM Genuine (ACDelco)",
+          "relation": "GM Genuine (ACDelco) injector listed by RockAuto for this vehicle; interchange 12614736, 12629763",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,fuel+%26+air,fuel+injector,6224"
+        },
+        {
+          "number": "12614736",
+          "mfr": "GM",
+          "relation": "diagram entry 'INJECTOR,DIRECT FUEL', Req qty 04",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/fuel_injector_rail.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "fuel_injector_seal_kit",
+      "system": "Fuel",
+      "part": "Fuel Injector Seal Kit",
+      "oem": "12607242",
+      "mfr": "MGB",
+      "qty": "1 kit (covers 4 injectors per GM description of 12653395)",
+      "notes": "CHARM P&L 'Fuel Injector, Injector Seal Kit' row: '| MGB | 12607242 | 46.18 |' (no part name given). GM 2008 Sky fuel injector/rail diagram lists 12653395 'SEAL,FUEL INJECTOR(O RING)(INCLUDES 4 UPPER SEALS, 4 LOWER SEALS, 4 RETAINERS & 4 SPACERS)'. RockAuto GM Genuine 2173425 'INCLUDES 4 UPPER SEALS, 4 LOWER SEALS, 4 RETAINERS AND 4 SPACERS', interchange 12633374, 12653395. No source found that links 12607242 to 12653395; treat as two different numbers.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Injector%2C%20Injector%20Seal%20Kit/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12607242",
+        "part_name": "(blank)",
+        "price_usd": "46.18",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Injector%2C%20Injector%20Seal%20Kit/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12653395",
+          "mfr": "GM",
+          "relation": "GM 2008 Sky catalog diagram seal kit (4 upper, 4 lower, 4 retainers, 4 spacers)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/fuel_injector_rail.html"
+        },
+        {
+          "number": "2173425",
+          "mfr": "GM Genuine (ACDelco)",
+          "relation": "GM Genuine (ACDelco) seal kit listed by RockAuto; interchange 12633374, 12653395",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,fuel+%26+air,fuel+injector+seal+/+o-ring,13679"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "high_pressure_fuel_pump",
+      "system": "Fuel",
+      "part": "High-Pressure Fuel Pump (cam-driven)",
+      "oem": "12658478",
+      "mfr": "GM",
+      "qty": "1",
+      "notes": "Not listed in CHARM Parts and Labor (its 'Fuel Pump' 19168380 is the in-tank module). GM 2008 Sky fuel supply diagram: 'PUMP,FUEL(INCLUDES 5,6,8,16)(HIGH PRESSURE)'. gmpartsgiant: replaces 12629135, 12589448, 12625764, 12614737, 12646884, 12676655; fits 2007-2010 Sky 2.0L. Related on same diagram: pump follower 12590679 (replaced by 12813919), fuel feed intermediate pipe 12615401 ('PART MUST BE REPLACED ONCE REMOVED').",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/fuel_supply_system_front.html",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "No high-pressure pump entry in Parts and Labor.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12658478",
+          "mfr": "GM",
+          "relation": "category/part page, 'Pump, Fuel Pump', 2007-2010 Sky 4 Cyl 2.0L",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://gmpartsgiant.com/parts/gm-pump-12658478.html"
+        },
+        {
+          "number": "HPM1005",
+          "mfr": "GM Genuine (ACDelco)",
+          "relation": "GM Genuine (ACDelco) 'Direct Injection High Pressure' pump listed by RockAuto; interchange 12658478",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,fuel+%26+air,fuel+pump,6256"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "fuel_rail_pressure_sensor",
+      "system": "Fuel",
+      "part": "Fuel Rail Pressure (FRP) Sensor",
+      "oem": "12621292",
+      "mfr": "GM",
+      "qty": "1",
+      "notes": "CHARM P&L 'Fuel Pressure Sensor/Switch' page has Labor Times only. GM 2008 Sky fuel injector/rail diagram: 'SENSOR,FUEL INJECTION FUEL RAIL FUEL PRESSURE (PART OF ENGINE)(MATING CONNECT W/LEADS USE 13585850)'. gmpartsgiant: replaces 12614935, 12613350; fits 2007-2010 Sky 2.0L only.",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/fuel_injector_rail.html",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "Labor Times only.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pressure%20Sensor%2FSwitch/"
+      },
+      "other_numbers": [
+        {
+          "number": "12621292",
+          "mfr": "GM",
+          "relation": "category page; replaces 12614935, 12613350",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-fuel_pressure_sensor.html"
+        },
+        {
+          "number": "2134420",
+          "mfr": "GM Genuine (ACDelco)",
+          "relation": "GM Genuine (ACDelco) sensor listed by RockAuto; interchange 12621292, 2134265",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,fuel+%26+air,fuel+injection+pressure+sensor,6376"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "fuel_rail",
+      "system": "Fuel",
+      "part": "Fuel Rail (high pressure)",
+      "oem": "12614848",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Fuel Rail | MGB | 12614848 | 379.34'. Superseded: gmpartsgiant 12615400 'Rail, Fuel Injection' replaces 12589445, 12614848 (2007-2010 Sky 2.0L); also on GM 2008 Sky diagram and RockAuto (GM Genuine 12615400).",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Rail/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12614848",
+        "part_name": "Fuel Rail",
+        "price_usd": "379.34",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Rail/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12615400",
+          "mfr": "GM",
+          "relation": "current number; replaces 12589445, 12614848",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-fuel_rail.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "fuel_pump_module",
+      "system": "Fuel",
+      "part": "In-Tank Fuel Pump Module (low pressure)",
+      "oem": "19168380",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Fuel Pump | MGB | 19168380 | 425.57'; CHARM 'Fuel Gauge Sender' entry says 'Part Of Fuel Pump.' Superseded: GM 2008 Sky fuel tank diagram lists 19257689 'MODULE KIT ... FUEL TANK FUEL PUMP (W/O FUEL LEVEL SENSOR)(INCLUDES 12,15)', fitting M(67)(LNF); gmpartsgiant says 19257689 replaces 19168380, 19210221. Note the current kit is listed WITHOUT the fuel level sensor; the same diagram lists 'SENSOR KIT,FUEL LEVEL' 19167438 separately. (19257688 is the LE5 2.4L module.)",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "19168380",
+        "part_name": "Fuel Pump",
+        "price_usd": "425.57",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "19257689",
+          "mfr": "GM",
+          "relation": "current LNF module kit (w/o fuel level sensor); replaces 19168380, 19210221",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/fuel_tank_and_mounting.html"
+        },
+        {
+          "number": "19167438",
+          "mfr": "GM",
+          "relation": "fuel level sensor kit, listed separately on the same diagram",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/fuel_tank_and_mounting.html"
+        },
+        {
+          "number": "FG1805",
+          "mfr": "Delphi",
+          "relation": "Delphi aftermarket module listed by RockAuto; interchange 19168380, 19210221, 19257689",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,fuel+%26+air,fuel+pump+%26+housing+assembly,10147"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "evap_purge_solenoid",
+      "system": "Emissions",
+      "part": "EVAP Canister Purge Solenoid Valve",
+      "oem": "12592015",
+      "mfr": "GM",
+      "qty": "1",
+      "flags": [
+        "charm_conflict"
+      ],
+      "notes": "CONFLICT: CHARM P&L 'Canister Purge Solenoid' lists 'Purge Solenoid | MGB | 12592016 | 91.78', but 12592016 (same price) is the MAP sensor number in both CHARM and the GM catalog, so the CHARM purge row appears to be a data error. GM 2008 Sky manifolds diagram: 12592015 'VALVE,EVAP EMISSION CANISTER PURGE SOLENOID (PART OF 513)(PURGE SOLENOID ONLY)(FOR MATING CONNECT USE PN 13585860)', replaced by 12735400. gmpartsgiant purge-valve page: 12592015 fits 2007-2010 Sky 4 Cyl 2.0L only, replaces 12608378, replaced by 12735400 (12597567 on that page is the 2.4L part). RockAuto lists GM Genuine 12735400 'Purge Solenoid Only' for 2008 Sky 2.0L turbo. CHARM also lists the canister VENT solenoid 22728657 (now 20880503).",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_manifolds_turbocharger_fuel_related_parts.html",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12592016",
+        "part_name": "Purge Solenoid (suspect: duplicates MAP sensor number)",
+        "price_usd": "91.78",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Emission%20Control%20Systems/Canister%20Purge%20Solenoid/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12735400",
+          "mfr": "GM",
+          "relation": "replaces 12592015 (current)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-canister_purge_valves.html"
+        },
+        {
+          "number": "12608378",
+          "mfr": "GM",
+          "relation": "older number replaced by 12592015",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-canister_purge_valves.html"
+        },
+        {
+          "number": "12592016",
+          "mfr": "MGB",
+          "relation": "value printed in CHARM P&L purge row (matches MAP sensor)",
+          "source": "CHARM Parts and Labor",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Emission%20Control%20Systems/Canister%20Purge%20Solenoid/Parts%20Information/"
+        },
+        {
+          "number": "20880503",
+          "mfr": "GM",
+          "relation": "EVAP canister VENT solenoid (different part); replaces CHARM's 22728657",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-canister_purge_valves.html"
+        }
+      ]
+    },
+    {
+      "id": "maf_iat_sensor",
+      "system": "Air intake",
+      "part": "Mass Air Flow / Intake Air Temperature (MAF/IAT) Sensor",
+      "oem": "12576410",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Mass Air Flow Sensor | MGB | 12576410 | 95.04'. Superseded: GM 2008 Sky air intake diagram lists 15865791 'SENSOR,MASS AIRFLOW (W/INTAKE AIR TEMPERATURE SENSOR)(5 PIN)(W/GASKET)'; gmpartsgiant says 15865791 replaces 12576410. MAF gasket 15813321 on same diagram.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Air%20Flow%20Meter%2FSensor/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12576410",
+        "part_name": "Mass Air Flow Sensor",
+        "price_usd": "95.04",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Air%20Flow%20Meter%2FSensor/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "15865791",
+          "mfr": "GM",
+          "relation": "current; replaces 12576410; includes IAT sensor",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-mass_air_flow_sensor.html"
+        },
+        {
+          "number": "2134222",
+          "mfr": "GM Genuine (ACDelco)",
+          "relation": "GM Genuine (ACDelco) MAF w/ gasket listed by RockAuto; interchange 2133134, 15865791",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,exhaust+%26+emission,mass+air+flow+(maf)+sensor,5128"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "boost_tmap_sensor",
+      "system": "Air intake / Turbo",
+      "part": "Intake Air Pressure & Temperature (Boost Pressure) Sensor",
+      "oem": "12592017",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L lists it under 'Air Temperature Sensor (Ambient / Intake)' as 'Air Intake Temp Sensor | MGB | 12592017 | 86.10'. GM 2008 Sky charge air cooler (intercooler) diagram identifies 12592017 as 'SENSOR,INTAKE AIR PRESSURE & TEMPERATURE (PART OF 14)(INCLUDES 13)(MATING CONNECT W/LEADS USE 19257375)'. CHARM R&D turbo system legend calls this the 'Turbocharger Boost Pressure Sensor'. gmpartsgiant/chevypartsdeal: replaces 19458981.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Air%20Temperature%20Sensor%20%28%20Ambient%20%2F%20Intake%20%29/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12592017",
+        "part_name": "Air Intake Temp Sensor",
+        "price_usd": "86.10",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Air%20Temperature%20Sensor%20%28%20Ambient%20%2F%20Intake%20%29/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12592017",
+          "mfr": "GM",
+          "relation": "GM catalog name 'Sensor Assembly-Intake Air Pressure & Temperature'; replaces 19458981",
+          "source": "web: chevypartsdeal.com, 2026-12-06",
+          "source_url": "https://www.chevypartsdeal.com/oem/gm~sensor-assembly-intake-air-pressure-temperature~12592017"
+        },
+        {
+          "number": "2133847",
+          "mfr": "ACDelco",
+          "relation": "ACDelco sensor listed by RockAuto; interchange 12592017",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,fuel+%26+air,air+intake+/+charge+temperature+sensor,5072"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "map_sensor",
+      "system": "Air intake",
+      "part": "Manifold Absolute Pressure (MAP) Sensor",
+      "oem": "12592016",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'MAP Sensor | MGB | 12592016 | 91.78'. GM 2008 Sky manifolds diagram: 'SENSOR,MAP (PART OF 513)(INCLUDES 512)'. gmpartsgiant MAP page: 12592016 fits 2007-2010 Sky 4 Cyl 2.0L (55573248 and 19418807 on that page are 2.4L parts). One retailer reports 12592016 as discontinued (not confirmed on GM catalog pages).",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Manifold%20Pressure%2FVacuum%20Sensor/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12592016",
+        "part_name": "MAP Sensor",
+        "price_usd": "91.78",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Manifold%20Pressure%2FVacuum%20Sensor/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12592016",
+          "mfr": "GM",
+          "relation": "'Map Sensor Assembly', 2007-2010 Sky 4 Cyl 2.0L",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://gmpartsgiant.com/oem-saturn-sky-map_sensor.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "throttle_body",
+      "system": "Air intake",
+      "part": "Throttle Body (electronic)",
+      "oem": "12616669",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Throttle Body | MGB | 12616669 | 360.17'. Superseded: gmpartsgiant 12631187 'Body, Fuel Injection Air Meter' replaces 12607205, 12616669, 12603898 (2007-2010 Sky 2.0L). GM 2008 Sky diagram: 12631187 'BODY,THROTTLE (W/THROTTLE ACTUATOR)(USE TOGETHER WITH MATING CONNECT 13584095)'.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Throttle%20Body/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12616669",
+        "part_name": "Throttle Body",
+        "price_usd": "360.17",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Throttle%20Body/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12631187",
+          "mfr": "GM",
+          "relation": "current; replaces 12607205, 12616669, 12603898",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-throttle_body.html"
+        },
+        {
+          "number": "2173429",
+          "mfr": "GM Genuine (ACDelco)",
+          "relation": "GM Genuine (ACDelco) throttle body listed by RockAuto ('Includes Throttle actuator'); interchange 12631187",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,fuel+%26+air,throttle+body,6472"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "accelerator_pedal",
+      "system": "Air intake / Controls",
+      "part": "Accelerator Pedal Assembly (with pedal position sensor)",
+      "oem": "10351285",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L 'Pedal Travel Sensor': 'Without Alloy Sport Pedal | MGB | 10351285 | 96.50 | Includes Accelerator Pedal.' and 'With Alloy Sport Pedal | MGB | 15220019 | 103.54 | Includes Accelerator Pedal.' GM 2008 Sky accelerator diagram: 10351285 'ACCELERATOR (W/BRACKET & POSITION SENSOR)' fitting M(EXC JF5); 15220019 fitting M(JF5) '(UP LEVEL ETC PEDAL)'. Sensor is not sold separately in either source. Check the RPO label for JF5.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Accelerator%20Pedal%20Position%20Sensor/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "10351285 / 15220019",
+        "part_name": "Pedal Travel Sensor",
+        "price_usd": "96.50 / 103.54",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Accelerator%20Pedal%20Position%20Sensor/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "15220019",
+          "mfr": "MGB",
+          "relation": "with alloy sport pedal (RPO JF5)",
+          "source": "CHARM Parts and Labor",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Accelerator%20Pedal%20Position%20Sensor/Parts%20Information/"
+        },
+        {
+          "number": "10351285 / 15220019",
+          "mfr": "GM",
+          "relation": "GM diagram, fitting M(EXC JF5) / M(JF5)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/accelerator_control.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "turbocharger",
+      "system": "Turbo",
+      "part": "Turbocharger Assembly",
+      "oem": "12629924",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Turbo Charger | MGB | 12629924 | 0.00' (no price). Current GM number found on web: 28289992 (gmpartsgiant, RockAuto GM Genuine), which replaces 12598713, 12652494, 12654962, 12643932, 12658317, 12618667. 12629924 does NOT appear in that replaces list, so its relationship to 28289992 is unconfirmed. GM 2008 Sky turbo diagram note on 28289992: when using turbocharger 12658317 (2009 or later design) on 2008 or earlier vehicles it may be necessary to replace oil feed pipe 12622404 with the 2009-and-later oil feed; includes pipe 12625383.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12629924",
+        "part_name": "Turbo Charger",
+        "price_usd": "0.00",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "28289992",
+          "mfr": "GM",
+          "relation": "current GM turbocharger for 2007-2010 Sky 2.0L; replaces 12598713, 12652494, 12654962, 12643932, 12658317, 12618667",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-turbocharger.html"
+        },
+        {
+          "number": "28289992",
+          "mfr": "GM",
+          "relation": "GM Genuine listed by RockAuto for 2008 Sky 2.0L turbo ('Pipe 12625383')",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,engine,turbocharger,5764"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "turbo_wastegate_solenoid",
+      "system": "Turbo",
+      "part": "Turbo Wastegate Solenoid / Actuator Kit (boost control)",
+      "oem": "12657023",
+      "mfr": "GM",
+      "qty": "1",
+      "flags": [
+        "naming_ambiguity"
+      ],
+      "notes": "CHARM P&L has no separate wastegate solenoid entry (its 'Boost Solenoid' 12633411 is the charge-air BYPASS valve solenoid; see turbo_bypass_valve_solenoid). CHARM R&D turbo legend lists a 'Turbocharger Wastegate Solenoid Valve' and a 'Turbocharger Wastegate Actuator'. No separately serviced wastegate solenoid number was found. GM 2008 Sky turbo assembly diagram: 12657023 'ACTUATOR KIT,TURBO WASTEGATE (PART OF 1)(INCLUDES 9,11-14)(MATES W/2-WAY CONNECT 19119500 (W/ LEADS))'. The electrical connector suggests the kit includes the solenoid, but the page does not say so. gmpartsgiant: replaces 19168559; fits 2007-2010 Sky 2.0L. RockAuto files GM Genuine 12657023 under 'Turbocharger Wastegate Solenoid / Actuator'.",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/turbocharger_assembly.html",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "No wastegate solenoid entry; 'Boost Solenoid' 12633411 is the bypass valve solenoid.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Boost%20Solenoid%2C%20Turbocharger/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "19168559",
+          "mfr": "GM",
+          "relation": "older number replaced by 12657023",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://gmpartsgiant.com/parts/gm-actuator-kit-12657023.html"
+        },
+        {
+          "number": "12657023",
+          "mfr": "GM",
+          "relation": "GM Genuine listed by RockAuto under wastegate solenoid/actuator for 2008 Sky 2.0L turbo",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,engine,turbocharger+wastegate+solenoid+/+actuator,17200"
+        }
+      ]
+    },
+    {
+      "id": "turbo_bypass_valve_solenoid",
+      "system": "Turbo",
+      "part": "Turbo Bypass (Charge Air Bypass) Valve Solenoid",
+      "oem": "12633411",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L lists it as 'Boost Solenoid' / 'Boost Solenoid, Turbocharger': 'Solenoid | MGB | 12633411 | 59.25'. GM identifies 12633411 as 'Solenoid Assembly, Charging Air Bypass Valve' (not a wastegate solenoid), replaced by 12633355. GM 2008 Sky manifolds diagram: 12633355 'SOLENOID,CHARGING AIR BYPASS VALVE (TOGETHER WITH CONNECT 19115592)(DOES NOT INCLUDE TUBE ASSEMBLIES, BOLTS OR TANK)'; 12633355 replaces 12603911, 12633411, fits 2007-2010 Sky 2.0L. CHARM R&D has a 'Charge Air Bypass Valve Solenoid Replacement' procedure.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Boost%20Solenoid%2C%20Turbocharger/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12633411",
+        "part_name": "Solenoid (category 'Boost Solenoid')",
+        "price_usd": "59.25",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Boost%20Solenoid%2C%20Turbocharger/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12633355",
+          "mfr": "GM",
+          "relation": "current; replaces 12603911, 12633411",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts/gm-solenoid-asm-chrg-air-bypass-vlv-12633355.html"
+        },
+        {
+          "number": "TBV1006",
+          "mfr": "Standard Motor Products",
+          "relation": "Standard Motor Products bypass valve listed by RockAuto; interchange 12603911, 12633355, 12633411",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,engine,turbocharger+diverter+/+bypass+valve,11254"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "turbo_bypass_valve",
+      "system": "Turbo",
+      "part": "Turbo Bypass Valve Kit (on turbocharger)",
+      "oem": "19168558",
+      "mfr": "GM",
+      "qty": "1",
+      "notes": "Not listed in CHARM Parts and Labor. GM 2008 Sky turbo assembly diagram: 19168558 'VALVE KIT,CHARGING AIR BYPASS (PART OF 1)(INCLUDES 5,6,8)'. This is the valve on the turbo; it is switched by the bypass valve solenoid (12633411/12633355) through the vacuum tubes on the same diagrams (12599819 vacuum source tube, 12599820 cut-to-length tube).",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/turbocharger_assembly.html",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "Not listed.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Parts%20Information/"
+      },
+      "flags": [],
+      "other_numbers": []
+    },
+    {
+      "id": "intercooler",
+      "system": "Turbo",
+      "part": "Intercooler (Charge Air Cooler)",
+      "oem": "25820725",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Intercooler | MGB | 25820725 | 519.70'. GM 2008 Sky intercooler diagram: 25820725 'COOLER,CHARGING AIR (INCLUDES 21,22,25,31-35)'. The same diagram has charge air cooler coolant hoses/pipes and the outlet pipe 10386891 that carries the boost (TMAP) sensor.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Intercooler/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "25820725",
+        "part_name": "Intercooler",
+        "price_usd": "519.70",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Intercooler/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "25820725",
+          "mfr": "GM",
+          "relation": "GM diagram confirmation",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/turbocharger_intercooler_system.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "o2_sensor_upstream",
+      "system": "Exhaust / Emissions",
+      "part": "Heated Oxygen Sensor, Upstream (HO2S 1, Position 1)",
+      "oem": "12589380",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Oxygen Sensor | Front (Position 1) | MGB | 12589380 | 122.92'. GM 2008 Sky exhaust/manifold diagram: 'SENSOR,HEATED OXYGEN (POSITION 1)(IN EXHAUST MANIFOLD/CROSSOVER)'; gmpartsgiant: 2007-2010 Sky 2.0L. (12606671 on the same diagram is the 2.4L sensor.)",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Oxygen%20Sensor/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12589380",
+        "part_name": "Oxygen Sensor, Front (Position 1)",
+        "price_usd": "122.92",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Oxygen%20Sensor/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "2133844",
+          "mfr": "GM Genuine (ACDelco)",
+          "relation": "GM Genuine (ACDelco) 'Upstream; IN EXH MANIFOLD/CROSSOVER' listed by RockAuto; interchange 12589380",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,exhaust+%26+emission,oxygen+(o2)+sensor,5132"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "o2_sensor_downstream",
+      "system": "Exhaust / Emissions",
+      "part": "Heated Oxygen Sensor, Downstream (HO2S 2, Position 2)",
+      "oem": "12616506",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Rear (Position 2) | MGB | 12616506 | 76.82'. GM 2008 Sky exhaust diagram: 12616506 'SENSOR, HEATED OXYGEN (POSITION 2)' fitting M(LNF). gmpartsgiant also lists 12590594 'Heated Oxygen Sensor Assembly' for 2007 Sky 2.0L only. Aftermarket listings on RockAuto describe 12616506 as the '2nd design' (37 in. lead) and 12590593/12590594 as '1st design' (15 in. lead); check which harness length your car has.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Oxygen%20Sensor/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12616506",
+        "part_name": "Oxygen Sensor, Rear (Position 2)",
+        "price_usd": "76.82",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Oxygen%20Sensor/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12616506",
+          "mfr": "GM",
+          "relation": "GM diagram, fitting M(LNF)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/exhaust_system.html"
+        },
+        {
+          "number": "12590594",
+          "mfr": "GM",
+          "relation": "2007 Sky 2.0L listing (earlier design)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-oxygen_sensor.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "catalytic_converter",
+      "system": "Exhaust / Emissions",
+      "part": "Catalytic Converter (3-way, turbo outlet)",
+      "oem": "12609268",
+      "mfr": "GM",
+      "qty": "1",
+      "flags": [
+        "charm_conflict"
+      ],
+      "notes": "CONFLICT: CHARM P&L lists 20787686 ($521.27) for BOTH 'Catalytic Converter' and 'Muffler'. The GM 2008 Sky exhaust diagram identifies 20787686 as 'MUFFLER, EXHAUST (W/EXHAUST PIPE & TAIL PIPE)', fitting M(LNF)(EXC DRX), and lists the converter separately: 12609268 'CONVERTER,3WAY CATALYTIC'. gmpartsgiant converter page: 12609268 fits 2007-2010 Sky 4 Cyl 2.0L (19420096 is the 2.4L converter). Converter seal 24505057 (Req qty 03) and turbo exhaust pipe gasket 12609878 on same diagrams.",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-catalytic_converter.html",
+      "charm_pl": {
+        "listed": true,
+        "oem": "20787686",
+        "part_name": "Catalytic Converter (suspect: GM catalog says 20787686 is the muffler/exhaust pipe assembly)",
+        "price_usd": "521.27",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Emission%20Control%20Systems/Catalytic%20Converter/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "20787686",
+          "mfr": "MGB",
+          "relation": "CHARM P&L value; GM catalog: muffler w/ exhaust pipe & tail pipe, M(LNF)",
+          "source": "CHARM Parts and Labor",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Emission%20Control%20Systems/Catalytic%20Converter/Parts%20Information/"
+        },
+        {
+          "number": "12609268",
+          "mfr": "GM",
+          "relation": "GM diagram 'CONVERTER,3WAY CATALYTIC'",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/exhaust_system.html"
+        }
+      ]
+    },
+    {
+      "id": "ect_sensor",
+      "system": "Cooling / Sensors",
+      "part": "Engine Coolant Temperature (ECT) Sensor",
+      "oem": "12611420",
+      "mfr": "GM",
+      "qty": "1",
+      "flags": [
+        "charm_conflict"
+      ],
+      "notes": "CONFLICT: CHARM P&L lists 'Coolant Temp Sensor | MGB | 12608814 | 31.46'. The GM 2008 Sky front cover & cooling diagram lists TWO ECT sensors by engine: 12611420 'SENSOR, ENGINE COOLANT TEMPERATURE' fitting M(LNF) and 12608814 'SENSOR, ENGINE COOLANT TEMPERATURE (MATING CONNECT USE 88987993)' fitting M(LE5). gmpartsgiant ECT page: 12611420 fits 2008-2010 Sky 4 Cyl 2.0L only; 12608814 is listed for both engines. RockAuto lists GM Genuine 2134232 (interchange 12611420) for 2008 Sky 2.0L turbo. Compare with the old sensor before ordering.",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_front_cover_cooling.html",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12608814",
+        "part_name": "Coolant Temp Sensor",
+        "price_usd": "31.46",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Coolant%20Temperature%20Sensor%2FSwitch%20%28For%20Computer%29/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12608814",
+          "mfr": "MGB",
+          "relation": "CHARM P&L value; GM diagram marks it LE5 (2.4L)",
+          "source": "CHARM Parts and Labor",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Coolant%20Temperature%20Sensor%2FSwitch%20%28For%20Computer%29/Parts%20Information/"
+        },
+        {
+          "number": "12611420",
+          "mfr": "GM",
+          "relation": "category page: 2008-2010 Sky 4 Cyl 2.0L",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-coolant_temperature_sensor.html"
+        },
+        {
+          "number": "2134232",
+          "mfr": "GM Genuine (ACDelco)",
+          "relation": "GM Genuine (ACDelco) listed by RockAuto; interchange 12611420",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,cooling+system,temperature+sender+/+sensor,4748"
+        }
+      ]
+    },
+    {
+      "id": "oil_pressure_switch",
+      "system": "Lubrication / Sensors",
+      "part": "Engine Oil Pressure Switch",
+      "oem": "24577642",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Oil Pressure Sending Unit | MGB | 24577642 | 15.73'. Superseded twice: gmpartsgiant 12635992 'Switch, Engine Oil Pressure/Temperature' replaces 12610185, 24577642 and is replaced by 19436255. GM 2008 Sky oil pan diagram: 12635992 'SWITCH, ENGINE OIL PRESSURE (USE TOGETHER WITH MATING CONNECT 12085500 1 WAY FEMALE W/LEADS)' fitting M(LNF), replaced by 19436255. RockAuto lists GM Genuine 19436255 (interchange 24577642, D1849A).",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Oil%20Pressure%20Sender/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "24577642",
+        "part_name": "Oil Pressure Sending Unit",
+        "price_usd": "15.73",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Oil%20Pressure%20Sender/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12635992",
+          "mfr": "GM",
+          "relation": "supersedes 24577642 (and 12610185)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-oil_pressure_switch.html"
+        },
+        {
+          "number": "19436255",
+          "mfr": "GM",
+          "relation": "current; replaces 12635992",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_oil_pump_pan_related_parts.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "oil_level_sensor",
+      "system": "Lubrication / Sensors",
+      "part": "Engine Oil Level Sensor",
+      "oem": null,
+      "mfr": null,
+      "qty": null,
+      "flags": [
+        "not_found"
+      ],
+      "notes": "NO NUMBER FOUND. CHARM P&L 'Oil Level Sensor' page has Labor Times only (Replace 0.5 h). The CHARM Repair and Diagnosis tree for this car only has 'Oil Level Indicator and Tube' (dipstick) procedures, and the GM 2008 Sky oil pump & pan diagram shows no electronic oil level sensor: it lists the dipstick 12604225 'INDICATOR, OIL LEVEL (INCLUDES 411)(W/O TUBE ASM)' fitting M(LNF) and tube 12609741 'TUBE, OIL LEVEL INDICATOR' fitting M(LNF). This engine may not have an electronic oil level sensor; the dipstick numbers are given for reference only.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Oil%20Level%20Sensor/",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "Labor Times only.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Oil%20Level%20Sensor/"
+      },
+      "other_numbers": [
+        {
+          "number": "12604225",
+          "mfr": "GM",
+          "relation": "oil level indicator (dipstick), M(LNF); reference only",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_oil_pump_pan_related_parts.html"
+        },
+        {
+          "number": "12609741",
+          "mfr": "GM",
+          "relation": "oil level indicator tube, M(LNF); reference only",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_oil_pump_pan_related_parts.html"
+        }
+      ]
+    },
+    {
+      "id": "ckp_sensor",
+      "system": "Engine management / Sensors",
+      "part": "Crankshaft Position (CKP) Sensor",
+      "oem": "12588992",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Crankshaft Position Sensor | MGB | 12588992 | 42.84'. Superseded twice: gmpartsgiant 12674703 replaces 12588992 and is replaced by 19541730; GM 2008 Sky block diagram: 12674703 'SENSOR,CRANKSHAFT POSITION', replaced by 19541730. RockAuto lists GM Genuine 12674703 and 19541730 for this vehicle.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Crankshaft%20Position%20Sensor/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12588992",
+        "part_name": "Crankshaft Position Sensor",
+        "price_usd": "42.84",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Crankshaft%20Position%20Sensor/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12674703",
+          "mfr": "GM",
+          "relation": "supersedes 12588992",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-crankshaft_position_sensor.html"
+        },
+        {
+          "number": "19541730",
+          "mfr": "GM",
+          "relation": "current; replaces 12674703",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_cylinder_block_internal_parts.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "cmp_sensor",
+      "system": "Engine management / Sensors",
+      "part": "Camshaft Position (CMP) Sensors, Intake and Exhaust",
+      "oem": "12577245",
+      "mfr": "MGB",
+      "qty": "2 (one intake, one exhaust; same part number)",
+      "notes": "CHARM P&L lists one number: 'Camshaft Position Sensor | MGB | 12577245 | 63.56' (no intake/exhaust split). GM 2008 Sky cylinder head diagram: 12674704 'SENSOR, CAMSHAFT POSITION', Req qty 02, so the intake and exhaust sensors use the same part. gmpartsgiant: 12674704 replaces 12577245. RockAuto lists GM Genuine 12674704 for this vehicle.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Camshaft%20Position%20Sensor/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12577245",
+        "part_name": "Camshaft Position Sensor",
+        "price_usd": "63.56",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Camshaft%20Position%20Sensor/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12674704",
+          "mfr": "GM",
+          "relation": "current; replaces 12577245; Req qty 02 on GM diagram",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_cylinder_head_related_parts.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "knock_sensor",
+      "system": "Engine management / Sensors",
+      "part": "Knock Sensor",
+      "oem": "12567711",
+      "mfr": "GM",
+      "qty": "not confirmed (see notes)",
+      "flags": [
+        "charm_conflict"
+      ],
+      "notes": "CONFLICT (year split): CHARM P&L lists 'Knock Sensor | MGB | 12621820 | 23.12'. gmpartsgiant lists 12621820 for 2009-2010 Sky (replaced by 19434675) and 12567711 for 2007-2008 Sky (replaces 12589373, 24577244, 12615500; replaced by 19434674). The GM 2008 Sky block diagram lists 12567711 'SENSOR,KNOCK' (replaced by 19434674), and RockAuto's GM Genuine knock sensor for 2008 Sky 2.0L turbo is 213969 (interchange 12567711, 2133841). For a 2008 car, 12567711/19434674 matches the year-specific catalogs. Quantity: the GM diagram shows 'Require Quantity 02' on a diagram shared with the 2.4L, and CHARM R&D only says the system 'uses one or two' sensors, so the count for this engine is not confirmed here.",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_cylinder_block_internal_parts.html",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12621820",
+        "part_name": "Knock Sensor",
+        "price_usd": "23.12",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Knock%20Sensor/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12621820",
+          "mfr": "MGB",
+          "relation": "CHARM P&L value; gmpartsgiant fits 2009-2010 Sky; replaced by 19434675",
+          "source": "CHARM Parts and Labor",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Knock%20Sensor/Parts%20Information/"
+        },
+        {
+          "number": "19434674",
+          "mfr": "GM",
+          "relation": "current replacement for 12567711",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-knock_sensor.html"
+        },
+        {
+          "number": "213969",
+          "mfr": "GM Genuine (ACDelco)",
+          "relation": "GM Genuine (ACDelco) knock sensor listed by RockAuto; interchange 12567711, 2133841",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,exhaust+%26+emission,knock+/+detonation+sensor,5108"
+        }
+      ]
+    },
+    {
+      "id": "cam_actuator_solenoid_intake",
+      "system": "Valvetrain / VVT",
+      "part": "Camshaft Position Actuator Solenoid Valve, Intake",
+      "oem": "12679099",
+      "mfr": "GM",
+      "qty": "1",
+      "notes": "CHARM P&L 'Variable Valve Timing Solenoid' page has Labor Times only. GM 2008 Sky cylinder head diagram: 12679099 'VALVE, CAMSHAFT POSITION ACTUATOR INTAKE SOLENOID (INCLUDES 720)(MATING CONNECT 13587320 2-WAY F W/LEADS)', qty 1. gmpartsgiant part page: replaces 12646783, 12578517, 12628347, 12655420. RockAuto: GM Genuine 12679099 'Intake' (12655420) for 2008 Sky 2.0L turbo.",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_cylinder_head_related_parts.html",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "Labor Times only.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Variable%20Valve%20Timing%20Solenoid/"
+      },
+      "other_numbers": [
+        {
+          "number": "12655420",
+          "mfr": "GM",
+          "relation": "older intake solenoid number (superseded by 12679099)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts/gm-valve-asm-cm-shf-posn-actr-int-sol-12679099.html"
+        },
+        {
+          "number": "12679099",
+          "mfr": "GM",
+          "relation": "GM Genuine, 'Intake', listed by RockAuto for this vehicle",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,engine,variable+valve+timing+(vvt)+solenoid+/+actuator,12910"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "cam_actuator_solenoid_exhaust",
+      "system": "Valvetrain / VVT",
+      "part": "Camshaft Position Actuator Solenoid Valve, Exhaust",
+      "oem": "12679100",
+      "mfr": "GM",
+      "qty": "1",
+      "notes": "CHARM P&L 'Variable Valve Timing Solenoid' page has Labor Times only. GM 2008 Sky cylinder head diagram: 12679100 'VALVE,CAMSHAFT POSITION ACTUATOR EXHAUST SOLENOID (INCLUDES 720)(MATING CONNECT W/LEADS USE 19178093)', qty 1. RockAuto: GM Genuine 12679100 'Exhaust' (12655421) for 2008 Sky 2.0L turbo. Intake and exhaust solenoids are different part numbers.",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_cylinder_head_related_parts.html",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "Labor Times only.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Variable%20Valve%20Timing%20Solenoid/"
+      },
+      "other_numbers": [
+        {
+          "number": "12655421",
+          "mfr": "GM",
+          "relation": "older exhaust solenoid number shown by RockAuto alongside 12679100",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,engine,variable+valve+timing+(vvt)+solenoid+/+actuator,12910"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "cam_phaser_intake",
+      "system": "Valvetrain / VVT",
+      "part": "Camshaft Phaser (Actuator), Intake",
+      "oem": "12578515",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L 'Variable Valve Timing Actuator': 'Actuator | Intake | MGB | 12578515 | 165.03'. Also on the GM 2008 Sky timing diagram ('ACTUATOR, Engine Camshaft', Intake) and RockAuto (GM Genuine 12578515, Intake). Phaser bolt 11588844 (M10x1.5x76) on the GM diagram.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Variable%20Valve%20Timing%20Actuator/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12578515",
+        "part_name": "Actuator, Intake",
+        "price_usd": "165.03",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Variable%20Valve%20Timing%20Actuator/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12578515",
+          "mfr": "GM",
+          "relation": "GM diagram confirmation",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_timing_chain_tensioner.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "cam_phaser_exhaust",
+      "system": "Valvetrain / VVT",
+      "part": "Camshaft Phaser (Actuator), Exhaust",
+      "oem": "12621505",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L 'Variable Valve Timing Actuator': 'Exhaust | MGB | 12621505 | 128.28'. Also on the GM 2008 Sky timing diagram ('ACTUATOR, Engine Camshaft') and RockAuto (GM Genuine 12621505).",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Variable%20Valve%20Timing%20Actuator/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12621505",
+        "part_name": "Actuator, Exhaust",
+        "price_usd": "128.28",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Variable%20Valve%20Timing%20Actuator/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12621505",
+          "mfr": "GM",
+          "relation": "GM diagram confirmation",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_timing_chain_tensioner.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "timing_chain",
+      "system": "Valvetrain / Timing",
+      "part": "Timing Chain (camshaft drive)",
+      "oem": "12600850",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Timing Chain | MGB | 12600850 | 115.92'. GM describes 12600850 as 'Chain Package, Timing' (a package, now discontinued; fits 2007-2009 Sky 2.0L and 2.4L per chevypartsdeal). The bare chain on the GM 2008 Sky timing diagram is 24461834 'CHAIN, ENGINE TIMING' (camshaft timing chain); gmpartsgiant: replaces 90537338, fits Sky 2.0L and 2.4L; RockAuto lists GM Genuine 24461834. See timing_chain_kit for the current package.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Timing%20Chain/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12600850",
+        "part_name": "Timing Chain",
+        "price_usd": "115.92",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Timing%20Chain/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12600850",
+          "mfr": "GM",
+          "relation": "GM name 'Chain Package, Timing'; discontinued",
+          "source": "web: chevypartsdeal.com, 2026-12-06",
+          "source_url": "https://www.chevypartsdeal.com/oem/gm~chain-pkg-timing~12600850"
+        },
+        {
+          "number": "24461834",
+          "mfr": "GM",
+          "relation": "bare camshaft timing chain; replaces 90537338",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_timing_chain_tensioner.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "timing_chain_kit",
+      "system": "Valvetrain / Timing",
+      "part": "Timing Chain Kit (chain package)",
+      "oem": "12680750",
+      "mfr": "GM",
+      "qty": "1",
+      "notes": "Not listed as a kit in CHARM P&L (see timing_chain 12600850 'Chain Package'). GM 2008 Sky timing diagram: 12680750 'CHAIN PKG, ENGINE TIMING (INCLUDES TENSIONER, GUIDES & SEAL)'. RockAuto lists GM Genuine 12680750 'INCLUDES TENSIONER, GUIDES AND SEAL' (interchange 12675579) for 2008 Sky 2.0L turbo. Note: gmpartsgiant's general timing-chain category page lists 12680750 (replaces 12675579, 12635447) only for the 2.4L, which conflicts with the 2008 diagram and RockAuto; confirm by VIN.",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_timing_chain_tensioner.html",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "No kit entry; Timing Chain 12600850 is GM's 'Chain Package, Timing'.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Timing%20Chain/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12680750",
+          "mfr": "GM",
+          "relation": "GM Genuine kit for 2008 Sky 2.0L turbo; interchange 12675579",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,engine,timing+chain+%26+component+kit,5756"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "timing_chain_guides",
+      "system": "Valvetrain / Timing",
+      "part": "Timing Chain Guides",
+      "oem": "12588387",
+      "mfr": "MGB",
+      "qty": "3 guides (upper fixed, left fixed, tensioner arm)",
+      "notes": "CHARM P&L lists one guide: 'Chain Guide | MGB | 12588387 | 20.03'. The GM 2008 Sky timing diagram lists three timing chain guides: 12588387 'Upper fixed', 13104978 'without bushing', 24449448 'with bushing'. RockAuto aftermarket listings give the positions: 13104978 = left guide, 24449448 = right tensioner arm. Guide bolts on the GM diagram: 11588522 (Req 02), upper guide bolts 11518828 (Req 02, 'do not reuse if removed'). Balance-shaft chain guides (90537299, 90537336, 90537369) are a separate chain.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Timing%20Chain%20Guide/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12588387",
+        "part_name": "Chain Guide",
+        "price_usd": "20.03",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Timing%20Chain%20Guide/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "13104978",
+          "mfr": "GM",
+          "relation": "timing chain guide 'without bushing' (aftermarket listings: left)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_timing_chain_tensioner.html"
+        },
+        {
+          "number": "24449448",
+          "mfr": "GM",
+          "relation": "timing chain guide 'with bushing' (aftermarket listings: right tensioner arm)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_timing_chain_tensioner.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "timing_chain_tensioner",
+      "system": "Valvetrain / Timing",
+      "part": "Timing Chain Tensioner",
+      "oem": "12608580",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Tensioner | MGB | 12608580 | 52.18'. GM 2008 Sky timing diagram: 12608580 'TENSIONER, Engine Timing' (tensioner seal 89060424 is part of it). RockAuto lists GM Genuine 12608580.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Timing%20Chain%20Tensioner/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12608580",
+        "part_name": "Tensioner",
+        "price_usd": "52.18",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Timing%20Chain%20Tensioner/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12608580",
+          "mfr": "GM",
+          "relation": "GM diagram confirmation",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_timing_chain_tensioner.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "water_pump",
+      "system": "Cooling",
+      "part": "Water Pump",
+      "oem": "12624936",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Water Pump | MGB | 12624936 | 247.86' and gasket 'Gasket | MGB | 24446365 | 7.21'. Superseded: gmpartsgiant 12630084 replaces 12585226, 12591894, 12624936, 19181920, 24467301, 24439798; GM 2008 Sky front cover diagram: 12630084 'PUMP, WATER (INCLUDES ...)'. On that diagram 24446365 is 'SEAL,WATER PUMP COVER (O RING)' and the pump gasket is 24439799 (part of the pump). The pump is chain-driven by the balance shaft chain on this engine (diagram: 'CHAIN, Engine Coolant Pump' 12635427).",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Water%20Pump/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12624936",
+        "part_name": "Water Pump",
+        "price_usd": "247.86",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Water%20Pump/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12630084",
+          "mfr": "GM",
+          "relation": "current; replaces 12624936 and others",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-water_pump.html"
+        },
+        {
+          "number": "251751",
+          "mfr": "GM Genuine (ACDelco)",
+          "relation": "GM Genuine (ACDelco) pump listed by RockAuto; interchange 251732, 12630084",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,cooling+system,water+pump,2208"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "thermostat",
+      "system": "Cooling",
+      "part": "Thermostat",
+      "oem": "12622410",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Thermostat | MGB | 12622410 | 54.94'. GM 2008 Sky front cover diagram: 12622410 'THERMOSTAT, ENGINE COOLANT (INCLUDES 309,901)' fitting M(LNF). RockAuto: GM Genuine 131158 (interchange 12615097, 131139, 90537453, 12622410).",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12622410",
+        "part_name": "Thermostat",
+        "price_usd": "54.94",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "131158",
+          "mfr": "GM Genuine (ACDelco)",
+          "relation": "GM Genuine (ACDelco) thermostat listed by RockAuto; interchange includes 12622410",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,cooling+system,thermostat,2200"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "thermostat_housing",
+      "system": "Cooling",
+      "part": "Thermostat Housing",
+      "oem": "12605853",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Thermostat Housing | MGB | 12605853 | 134.02'. GM 2008 Sky front cover diagram: 12605853 'HOUSING, ENGINE COOLANT THERMOSTAT (OUTLET PIPE IS PARALLEL TO INLET PIPE)(FOR 1ST DESIGN SEE 12590275)' fitting M(LNF)(2ND DES); 1st design 12590275 '(OUTLET PIPE IS BENT TOWARDS INLET PIPE)'. Check which shape is on the car.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat%20Housing/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12605853",
+        "part_name": "Thermostat Housing",
+        "price_usd": "134.02",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat%20Housing/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12590275",
+          "mfr": "GM",
+          "relation": "LNF 1st design housing (outlet pipe bent towards inlet pipe)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_front_cover_cooling.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "radiator",
+      "system": "Cooling",
+      "part": "Radiator",
+      "oem": "19130432",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Radiator | Manual Trans | MGB | 19130432 | 315.32' and 'Auto Trans | MGB | 19130431 | 337.83'. gmpartsgiant lists both for 2007-2010 Sky 2.0L (19130432 replaces 19129942; 19130431 replaces 19129981). Pick by transmission.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "19130432 (manual) / 19130431 (automatic)",
+        "part_name": "Radiator",
+        "price_usd": "315.32 / 337.83",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "19130431",
+          "mfr": "MGB",
+          "relation": "automatic transmission radiator",
+          "source": "CHARM Parts and Labor",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/Parts%20Information/"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "coolant_surge_tank",
+      "system": "Cooling",
+      "part": "Coolant Surge Tank (Reservoir) and Cap",
+      "oem": "10368831",
+      "mfr": "MGB",
+      "qty": "1 tank + 1 cap",
+      "notes": "CHARM P&L: 'Reservoir | MGB | 10368831 | 85.20'; cap: '| MGB | 15075118 | 14.38 |'. GM 2008 Sky surge tank diagram: 10368831 'TANK,RADIATOR SURGE (INCLUDES LOW LEVEL SWITCH)'; 15075118 'CAP,RADIATOR SURGE TANK'.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "10368831",
+        "part_name": "Reservoir",
+        "price_usd": "85.20",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "15075118",
+          "mfr": "MGB",
+          "relation": "surge tank cap",
+          "source": "CHARM Parts and Labor",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir%2C%20Reservoir%20Cap/Parts%20Information/"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "radiator_hose_upper",
+      "system": "Cooling",
+      "part": "Upper Radiator Hose",
+      "oem": "19129905",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Upper Hose | MGB | 19129905 | 83.94'. Superseded: gmpartsgiant 19130593 'Radiator Inlet Hose (Upper)' replaces 19129905; 19130593 is on the GM 2008 Sky radiator hose diagram.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Hose/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "19129905",
+        "part_name": "Upper Hose",
+        "price_usd": "83.94",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Hose/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "19130593",
+          "mfr": "GM",
+          "relation": "current; replaces 19129905",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/oem-saturn-sky-radiator_hose.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "radiator_hose_lower",
+      "system": "Cooling",
+      "part": "Lower Radiator Hose",
+      "oem": "19129921",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Lower Hose | MGB | 19129921 | 144.25'. gmpartsgiant: 19129921 'Radiator Outlet Hose (Lower)' fits 2007-2010 Sky 2.0L (19130198 is the 2.4L hose). On the engine side the lower hose connects to radiator outlet pipe 12592401 (M(LNF) on the GM front cover diagram).",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Hose/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "19129921",
+        "part_name": "Lower Hose",
+        "price_usd": "144.25",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Hose/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12592401",
+          "mfr": "GM",
+          "relation": "engine-side radiator outlet pipe, M(LNF)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_front_cover_cooling.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "oil_pump",
+      "system": "Lubrication",
+      "part": "Oil Pump (in engine front cover)",
+      "oem": "12606580",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L 'Oil Pump': 'Serviced In Front Cover.'; 'Front Cover | MGB | 12606580 | 233.72 | Includes Oil Pump.' The GM 2008 Sky front cover / oil pan diagrams list 12637040 'COVER,ENGINE FRONT (W/OIL PUMP)'. A Melling aftermarket pump on RockAuto lists both 12606580 and 12637040 as interchange numbers. Front cover gasket 24435052 (CHARM and GM diagram).",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Timing%20Cover/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12606580",
+        "part_name": "Front Cover (Includes Oil Pump)",
+        "price_usd": "233.72",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Timing%20Cover/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12637040",
+          "mfr": "GM",
+          "relation": "GM 2008 Sky diagram front cover with oil pump",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_oil_pump_pan_related_parts.html"
+        },
+        {
+          "number": "M349",
+          "mfr": "Melling",
+          "relation": "Melling aftermarket oil pump listed by RockAuto; interchange includes 12606580, 12637040",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,engine,oil+pump,5564"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "oil_filter",
+      "system": "Lubrication",
+      "part": "Oil Filter (cartridge element)",
+      "oem": "12605566",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Oil Filter | MGB | 12605566 | 9.24'. GM 2008 Sky oil pan diagram: 12605566 'FILTER,OIL (FILTER ONLY)'; filter with cap and cap O-ring is 12605565 (replaced by 12737844); cap O-ring 12580255. RockAuto: ACDelco PF457G (Filter Only), interchange includes 12605566.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Oil%20Filter/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12605566",
+        "part_name": "Oil Filter",
+        "price_usd": "9.24",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Oil%20Filter/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "PF457G",
+          "mfr": "ACDelco",
+          "relation": "ACDelco element, interchange includes 12605566",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,engine,oil+filter,5340"
+        },
+        {
+          "number": "12737844",
+          "mfr": "GM",
+          "relation": "filter + cap + O-ring kit (replaces 12605565)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_oil_pump_pan_related_parts.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "turbo_oil_feed_line",
+      "system": "Turbo / Lubrication",
+      "part": "Turbo Oil Feed Pipe",
+      "oem": "12622404",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L 'Oil Line, Turbocharger': 'Oil Feed | MGB | 12622404 | 188.66'. Superseded: chevypartsdeal 19421091 'Pipe Assembly, Turbo Oil Feed' replaces 12612097, 12620228, 12622404, 12615224 (fits 2007-2009 Sky Red Line 2.0L); GM 2008 Sky turbo lubrication diagram lists 19421091 'PIPE,TURBO OIL FEED (INCLUDES 8,9)' with feed pipe gasket 12611119 (Req 02). See the turbocharger note about needing the 2009-style feed pipe with the later turbo.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Oil%20Line%2C%20Turbocharger/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12622404",
+        "part_name": "Oil Line, Oil Feed",
+        "price_usd": "188.66",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Oil%20Line%2C%20Turbocharger/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "19421091",
+          "mfr": "GM",
+          "relation": "current; replaces 12622404 and others",
+          "source": "web: chevypartsdeal.com, 2026-12-06",
+          "source_url": "https://www.chevypartsdeal.com/oem/gm~pipe-asm-turbo-oil-feed~19421091"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "turbo_oil_return_line",
+      "system": "Turbo / Lubrication",
+      "part": "Turbo Oil Return (Drain) Hose",
+      "oem": "12612815",
+      "mfr": "MGB",
+      "qty": "1",
+      "flags": [
+        "charm_conflict"
+      ],
+      "notes": "CHARM P&L 'Oil Line, Turbocharger' lists 'Oil Return | 1ST Design | MGB | 12618973 | 93.73' and '2ND Design | MGB | 12612815 | 55.39'. The GM 2008 Sky catalog identifies 12612815 as 'HOSE,TURBO OIL RETURN (INCLUDES 3,4,6,7)' but identifies 12618973 as 'PIPE,TURBO COOLANT RETURN' (a coolant line, see turbo_coolant_return_pipe). So CHARM's '1st design oil return 12618973' label conflicts with the GM catalog; 12612815 is the oil return listed by GM, chevypartsdeal ('Hose, Turbocharger/Supercharger Oil Drain', 2007-2010 Sky Red Line 2.0L) and RockAuto (GM Genuine 12612815 'Return Line', interchange 19435396). Return hose gasket 12589435 and O-ring 12612816 on the GM diagram.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Oil%20Line%2C%20Turbocharger/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12612815 (2nd design) / 12618973 (1st design, per CHARM)",
+        "part_name": "Oil Line, Oil Return",
+        "price_usd": "55.39 / 93.73",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Oil%20Line%2C%20Turbocharger/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12618973",
+          "mfr": "MGB",
+          "relation": "CHARM P&L '1st design' oil return; GM catalog calls this number the turbo COOLANT return pipe",
+          "source": "CHARM Parts and Labor",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Oil%20Line%2C%20Turbocharger/Parts%20Information/"
+        },
+        {
+          "number": "12612815",
+          "mfr": "GM",
+          "relation": "GM diagram 'HOSE,TURBO OIL RETURN'",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/turbocharger_lubrication_system.html"
+        }
+      ]
+    },
+    {
+      "id": "turbo_coolant_feed_pipe",
+      "system": "Turbo / Cooling",
+      "part": "Turbo Coolant Feed Pipe",
+      "oem": "12626611",
+      "mfr": "GM",
+      "qty": "1",
+      "notes": "CHARM P&L 'Turbocharger Coolant Line' pages have Labor Times only. GM 2008 Sky turbo cooling diagram: 12626611 'PIPE,TURBO COOLANT FEED (INCLUDES 2-7,10,11)'; gmpartsgiant: replaces 12608670, 12618972; fits 2007-2010 Sky turbo 2.0L. Block-side gasket 12626102 (Req 02, shared with return pipe).",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/turbocharger_cooling_system.html",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "Labor Times only.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Turbocharger%20Coolant%20Line/"
+      },
+      "other_numbers": [
+        {
+          "number": "12626611",
+          "mfr": "GM",
+          "relation": "2008 Sky coolant pipe page; replaces 12608670, 12618972",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://gmpartsgiant.com/oem-2008-saturn-sky-coolant_pipe.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "turbo_coolant_return_pipe",
+      "system": "Turbo / Cooling",
+      "part": "Turbo Coolant Return Pipe",
+      "oem": "12618973",
+      "mfr": "GM",
+      "qty": "1",
+      "notes": "CHARM P&L 'Turbocharger Coolant Line' pages have Labor Times only (CHARM instead lists 12618973 as a '1st design' turbo OIL return; see turbo_oil_return_line). GM 2008 Sky turbo cooling diagram: 12618973 'PIPE,TURBO COOLANT RETURN (INCLUDES 12,13)'; gmpartsgiant: 'Pipe Assembly, Turbo Coolant Return', replaces 12612070, 12608124; fits 2007-2010 Sky turbo 2.0L.",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/turbocharger_cooling_system.html",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "Labor Times only.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Turbocharger%20Coolant%20Line/"
+      },
+      "other_numbers": [
+        {
+          "number": "12618973",
+          "mfr": "GM",
+          "relation": "2008 Sky coolant pipe page; replaces 12612070, 12608124",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://gmpartsgiant.com/oem-2008-saturn-sky-coolant_pipe.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "serpentine_belt",
+      "system": "Accessory drive",
+      "part": "Accessory Drive (Serpentine) Belt: generator and A/C",
+      "oem": "24466975",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L 'Drive Belt': 'Serpentine Belt | MGB | 24466975 | 22.70' and 'P/S Belt | MGB | 12619259 | 0.00'. This engine has two belts: the accessory belt (crank, tensioner, generator, A/C compressor per the CHARM R&D drive belt illustration) and a separate power steering pump belt. gmpartsgiant: 12634321 'Belt, Generator & A/C Compressor' replaces 12599657, 24466975 (marked discontinued); the GM 2008 Sky belt diagram lists 12634321 and the P/S belt as 12585310 'BELT,P/S PUMP'. RockAuto lists ACDelco 5K402 (A/C and alternator) and 3K310 (power steering).",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belt/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "24466975",
+        "part_name": "Serpentine Belt",
+        "price_usd": "22.70",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belt/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12634321",
+          "mfr": "GM",
+          "relation": "replaces 24466975 (discontinued per gmpartsgiant)",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts/gm-belt-12634321.html"
+        },
+        {
+          "number": "12619259",
+          "mfr": "MGB",
+          "relation": "P/S pump belt per CHARM P&L (price 0.00)",
+          "source": "CHARM Parts and Labor",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belt/Parts%20Information/"
+        },
+        {
+          "number": "12585310",
+          "mfr": "GM",
+          "relation": "P/S pump belt per GM 2008 Sky belt diagram",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/cooling_system_grille_oil_system/pulleys_belts_accessory_drive.html"
+        },
+        {
+          "number": "5K402",
+          "mfr": "ACDelco",
+          "relation": "ACDelco accessory belt (A/C and alternator) listed by RockAuto",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,belt+drive,belt,8900"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "belt_tensioner",
+      "system": "Accessory drive",
+      "part": "Accessory Drive Belt Tensioner",
+      "oem": "24430296",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L 'Drive Belt Tensioner': 'Drive Belt Tensioner | MGB | 24430296 | 103.81' and 'P/S Belt Tensioner | MGB | 12585551 | 100.30'. GM 2008 Sky belt diagram: 24430296 'TENSIONER,DRIVE BELT' replaced by 19431998; 12585551 'TENSIONER,P/S PUMP BELT'; tensioner bolt 11588745. RockAuto lists GM Genuine 19431998.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belt%20Tensioner/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "24430296",
+        "part_name": "Drive Belt Tensioner",
+        "price_usd": "103.81",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belt%20Tensioner/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "19431998",
+          "mfr": "GM",
+          "relation": "current; replaces 24430296",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/cooling_system_grille_oil_system/pulleys_belts_accessory_drive.html"
+        },
+        {
+          "number": "12585551",
+          "mfr": "MGB",
+          "relation": "power steering belt tensioner (separate belt)",
+          "source": "CHARM Parts and Labor",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belt%20Tensioner/Parts%20Information/"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "idler_pulley",
+      "system": "Accessory drive",
+      "part": "Idler Pulley",
+      "oem": null,
+      "mfr": null,
+      "qty": "0 (none found on this engine)",
+      "flags": [
+        "not_found"
+      ],
+      "notes": "NO NUMBER FOUND. CHARM P&L has no idler pulley entry. The GM 2008 Sky 'Pulleys & Belts/Accessory Drive' diagram lists only the two belts, the accessory belt tensioner (24430296/19431998) and the P/S belt tensioner (12585551); no idler. The CHARM R&D accessory drive belt illustration shows crankshaft balancer, tensioner, generator and A/C compressor only, and RockAuto returns no idler pulley for the 2008 Sky 2.0L turbo. This engine's accessory belt appears not to use an idler pulley.",
+      "source": "CHARM Repair and Diagnosis",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belts%2C%20Mounts%2C%20Brackets%20and%20Accessories/Drive%20Belt/Service%20and%20Repair/Drive%20Belt%20Replacement/",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "No idler pulley entry.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belt/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "none",
+          "mfr": "GM",
+          "relation": "GM 2008 Sky belt diagram has no idler pulley",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/cooling_system_grille_oil_system/pulleys_belts_accessory_drive.html"
+        }
+      ]
+    },
+    {
+      "id": "generator",
+      "system": "Charging",
+      "part": "Generator (Alternator)",
+      "oem": "25948387",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L 'Alternator' lists three: '125 Amp | MGB | 25967329 | 257.80', '140 Amp | Solid Pulley | MGB | 25948387 | 291.96', 'Litens Pulley | MGB | 25948388 | 415.66'. The GM 2008 Sky generator diagram shows which fits this engine: 25948387 (stamped '8387') fitting M(LNF, KG9, M82) and 25948388 (stamped '8388') fitting M(LNF, KG9, MA5); 20833569 is the LE5 (2.4L) unit. M82 is the RPO for the 5L40-E automatic and MA5 for the Aisin AR5 5-speed manual (per general references), so: automatic = 25948387, manual = 25948388. Check the RPO label. 25967329 (125 A) is not shown on the 2008 Sky GM diagram.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Starting%20and%20Charging/Charging%20System/Alternator/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "25967329 / 25948387 / 25948388",
+        "part_name": "Alternator",
+        "price_usd": "257.80 / 291.96 / 415.66",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Starting%20and%20Charging/Charging%20System/Alternator/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "25948388",
+          "mfr": "GM",
+          "relation": "LNF with MA5 (manual); CHARM 'Litens Pulley'",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/starter_generator_ignition_electrical_lamps/generator_mounting.html"
+        },
+        {
+          "number": "25967329",
+          "mfr": "MGB",
+          "relation": "125 A unit in CHARM P&L; not on GM 2008 Sky diagram",
+          "source": "CHARM Parts and Labor",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Starting%20and%20Charging/Charging%20System/Alternator/Parts%20Information/"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "starter",
+      "system": "Starting",
+      "part": "Starter Motor",
+      "oem": "89060407",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Starter | MGB | 89060407 | 284.34 | General Motors Does Not Service Components Separately.' Superseded: gmpartsgiant 12609317 'Starter, Starter Motor' replaces 89060407; chevypartsdeal's 2008 Sky starter diagram lists 12609317 (part notes: 'SKY'); RockAuto lists GM Genuine 12609317 for 2008 Sky 2.0L turbo. gmpartsgiant also lists 89018113 for 2007 Sky only.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Starting%20and%20Charging/Starting%20System/Starter%20Motor/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "89060407",
+        "part_name": "Starter",
+        "price_usd": "284.34",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Starting%20and%20Charging/Starting%20System/Starter%20Motor/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12609317",
+          "mfr": "GM",
+          "relation": "current; replaces 89060407",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://gmpartsgiant.com/parts/gm-starter-12609317.html"
+        },
+        {
+          "number": "12609317",
+          "mfr": "GM",
+          "relation": "2008 Saturn Sky starter diagram, qty 1",
+          "source": "web: chevypartsdeal.com, 2026-12-06",
+          "source_url": "https://www.chevypartsdeal.com/parts-list/2008-saturn-sky/electrical/starter-electrical"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "ac_compressor",
+      "system": "HVAC",
+      "part": "A/C Compressor (with clutch)",
+      "oem": "19130591",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L 'Compressor HVAC': 'Compressor | MGB | 19130591 | 458.78'; 'Clutch' is 'Part Of Compressor.' GM 2008 Sky A/C compressor diagram: 19130591 'COMPRESSOR,A/C (INCLUDES 2)'.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Heating%20and%20Air%20Conditioning/Compressor%20HVAC/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "19130591",
+        "part_name": "Compressor",
+        "price_usd": "458.78",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Heating%20and%20Air%20Conditioning/Compressor%20HVAC/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "19130591",
+          "mfr": "GM",
+          "relation": "GM diagram confirmation",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/body_mounting_air_conditioning_audio_entertainment/a_c_compressor_assembly.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "ecm",
+      "system": "Engine management",
+      "part": "Engine Control Module (ECM)",
+      "oem": "12623326",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'ECM | MGB | 12623326 | 484.48'. GM 2008 Sky ECM diagram: 12623326 'MODULE,ENGINE CONTROL (W/O CALIBRATION)', replaced by 19431824. RockAuto: GM Genuine 12623326 'Local Programming Required'. A new ECM must be programmed before the car will run properly. The same GM diagram also lists 12612397 'MODULE,ENGINE CONTROL (W/ 2ND MPU)' with no engine code; ECM bracket 20821384 is M(LNF).",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Engine%20Control%20Module/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12623326",
+        "part_name": "ECM",
+        "price_usd": "484.48",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Powertrain%20Management/Computers%20and%20Control%20Systems/Engine%20Control%20Module/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "19431824",
+          "mfr": "GM",
+          "relation": "replaces 12623326",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/fuel_system_exhaust_emission_system/e_c_m_module_related_parts.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "harmonic_balancer",
+      "system": "Engine",
+      "part": "Harmonic Balancer (Crankshaft Balancer / Pulley)",
+      "oem": "12585233",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L 'Harmonic Balancer - Crankshaft Pulley': 'Vibration Damper | MGB | 12585233 | 222.75'. GM 2008 Sky timing diagram: 12585233 'BALANCER, Engine Crankshaft ... (slip fit)'; balancer bolt 11589123 (M14x1.5x118 with conical washer); washer 12611099. Dorman 594409 (RockAuto) lists interchange 12585233, 12623794.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Harmonic%20Balancer%20-%20Crankshaft%20Pulley/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12585233",
+        "part_name": "Vibration Damper",
+        "price_usd": "222.75",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Harmonic%20Balancer%20-%20Crankshaft%20Pulley/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12585233",
+          "mfr": "GM",
+          "relation": "GM diagram confirmation",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_timing_chain_tensioner.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "head_gasket",
+      "system": "Engine",
+      "part": "Cylinder Head Gasket",
+      "oem": "12589346",
+      "mfr": "MGB",
+      "qty": "1",
+      "notes": "CHARM P&L: 'Head Gasket | MGB | 12589346 | 45.57'. GM 2008 Sky cylinder head diagram: 12589346 'GASKET, CYL HEAD (REPLACE CYL HEAD BOLTS WHEN REPLACING CYL HEAD GASKET)' fitting M(LNF) (12597769 is the LE5 gasket). Head bolts on the same diagram: 90537691 (M11x1.5x163, qty 10) and 24407225 (M8x1.25x60, qty 4). CHARM also lists 'Valve Grind Gasket Kit' 12609290 ($152.14); GM describes 12609290 (LNF) as head gasket kit incl. head gasket, head bolts, intake and exhaust manifold gaskets and valve stem seals, less valve cover gaskets. RockAuto lists GM Genuine 12589346.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Cylinder%20Head%20Gasket/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12589346",
+        "part_name": "Head Gasket",
+        "price_usd": "45.57",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Cylinder%20Head%20Gasket/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12609290",
+          "mfr": "MGB",
+          "relation": "LNF cylinder head gasket kit (CHARM 'Valve Grind Gasket Kit')",
+          "source": "CHARM Parts and Labor",
+          "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Valve%20Grind%20Gasket%20Kit/Parts%20Information/"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "cam_cover_gasket",
+      "system": "Engine",
+      "part": "Camshaft (Valve) Cover Gasket",
+      "oem": "12609291",
+      "mfr": "MGB",
+      "qty": "1 kit",
+      "notes": "CHARM P&L 'Valve Cover Gasket': 'Valve Cover Gasket | MGB | 12609291 | 30.38'. GM 2008 Sky cylinder head diagram: 12609291 'GASKET KIT,CAMSHAFT COVER (INCLUDES 902)'; the same diagram also lists 12598014 'GASKET KIT,CAMSHAFT COVER (INCLUDES 513,902)(FOR USE ON ALUMINUM CAM COVER)' without an engine code. RockAuto lists GM Genuine 12609291 for 2008 Sky 2.0L turbo. CHARM 'Valve Cover' itself is 'NOT LISTED'.",
+      "source": "CHARM Parts and Labor",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Valve%20Cover%20Gasket/Parts%20Information/",
+      "charm_pl": {
+        "listed": true,
+        "oem": "12609291",
+        "part_name": "Valve Cover Gasket",
+        "price_usd": "30.38",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Valve%20Cover%20Gasket/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12598014",
+          "mfr": "GM",
+          "relation": "alternate gasket kit on same GM diagram ('for use on aluminum cam cover'); engine not stated",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_cylinder_head_related_parts.html"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "pcv_valve",
+      "system": "Engine / Emissions",
+      "part": "PCV Valve (and cam cover oil separator)",
+      "oem": "12589440",
+      "mfr": "GM",
+      "qty": "1",
+      "notes": "Not listed in CHARM Parts and Labor. GM 2008 Sky manifolds diagram: 12589440 'VALVE,PCV (PART OF 513)'; PCV hose 12606566 'HOSE,PCV'. RockAuto lists GM Genuine 12589440 (PCV valve) and 12606566 (PCV hose, braided w/ elbow) for 2008 Sky 2.0L turbo. Oil separator: the GM cylinder head diagram lists cam cover 12614738 'COVER,CAMSHAFT (ALUMINUM)(INCLUDES PCV PIPE, OIL SEPARATOR AND BAFFLE)' (no engine code); no separate separator part was found. RockAuto lists GM Genuine valve cover 12612781 'Includes Cover, Seals, Bolts, Insulator' for this vehicle.",
+      "source": "web: gmpartsgiant.com, 2026-12-06",
+      "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_manifolds_turbocharger_fuel_related_parts.html",
+      "charm_pl": {
+        "listed": false,
+        "oem": null,
+        "note": "No PCV entry; 'Valve Cover' shows 'NOT LISTED'.",
+        "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Engine%2C%20Cooling%20and%20Exhaust/Engine/Valve%20Cover/Parts%20Information/"
+      },
+      "other_numbers": [
+        {
+          "number": "12589440",
+          "mfr": "GM",
+          "relation": "GM Genuine PCV valve listed by RockAuto",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,exhaust+%26+emission,positive+crankcase+ventilation+(pcv)+valve,5052"
+        },
+        {
+          "number": "12614738",
+          "mfr": "GM",
+          "relation": "aluminum cam cover incl. PCV pipe, oil separator and baffle",
+          "source": "web: gmpartsgiant.com, 2026-12-06",
+          "source_url": "https://www.gmpartsgiant.com/parts-list/2008-saturn-sky/engine/engine_assembly_cylinder_head_related_parts.html"
+        },
+        {
+          "number": "12612781",
+          "mfr": "GM",
+          "relation": "GM Genuine valve cover listed by RockAuto for this vehicle",
+          "source": "web: rockauto.com, 2026-12-06",
+          "source_url": "https://www.rockauto.com/en/catalog/saturn,2008,sky,2.0l+l4+turbocharged,1441628,engine,valve+cover,5772"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "spark_plug_wires",
+      "system": "Ignition",
+      "part": "Spark Plug Wires",
+      "oem": null,
+      "mfr": null,
+      "qty": "0",
+      "flags": [
+        "not_applicable"
+      ],
+      "notes": "None on this engine: coil-on-plug ignition (CHARM R&D ignition spec 'Ignition Type: Coil-On-Plug'; GM diagram shows 4 individual coils 12638824).",
+      "source": "CHARM Repair and Diagnosis",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Powertrain%20Management/Ignition%20System/Spark%20Plug/",
+      "charm_pl": null,
+      "other_numbers": []
+    }
+  ]
+}

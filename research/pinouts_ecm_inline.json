@@ -1,0 +1,3993 @@
+{
+ "meta": {
+  "vehicle": "2008 Saturn Sky Red Line, Ecotec 2.0L turbo LNF, 5L40-E automatic (manual tags it M82)",
+  "source": "Operation CHARM, Repair and Diagnosis tree, https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/",
+  "method": "Transcribed by eye from the page images (zoomed crops); OCR not used for values.",
+  "wire_field_convention": "size = metric gauge exactly as printed; color = GM abbreviation exactly as printed; '-' = printed dash.",
+  "inline_layout_note": "The source table has two side-by-side column groups (Pin/Wire/Circuit/Function twice) and two face drawings with two 'Connector Part Information' blocks (left and right). The source does NOT label which group/drawing belongs to which harness; they are recorded here as left_table/right_table and halves.left/halves.right exactly as laid out.",
+  "connectors_by_number_vs_multiple_junction": "The 'Multiple Junction Connector/' pages are duplicates of the 'Connectors By Number/' pages (identical headings and image ids).",
+  "inline_screened_out": {
+   "X102": "fog/turn lamp",
+   "X103": "fog/turn lamp",
+   "X110": "headlamp",
+   "X111": "headlamp",
+   "X208": "SIR IP module",
+   "X216": "HVAC blower",
+   "X218": "HVAC doors/evaporator temp (C60)",
+   "X316": "passenger seat (seat belt, occupant sensor serial data 5018 - SIR only)",
+   "X317": "driver seat (AF2)",
+   "X405": "left rear lamp",
+   "X407": "right rear lamp",
+   "X500": "driver door",
+   "X501": "driver door (A31)",
+   "X505": "mirror switch",
+   "X600": "passenger door"
+  }
+ },
+ "connectors": [
+  {
+   "id": "ECM-X1",
+   "name": "Engine Control Module (ECM) X1 (LNF)",
+   "table_title": "Engine Control Module (ECM) X1 (LNF)",
+   "engine_tag": "LNF",
+   "kind": "component",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Component%20Connector%20End%20Views/Powertrain%20Management/",
+   "source_toc_path": "Diagrams/Connector Views/Component Connector End Views/Powertrain Management/",
+   "page_heading": "Powertrain Management > Component Connector End Views > Engine Control Module (ECM) X1 (LNF)",
+   "image_ids": [
+    "1525901639",
+    "1525918233",
+    "1525935067"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/1525901639/",
+    "https://charm.li/images/DM16Q313/gm160/1525918233/",
+    "https://charm.li/images/DM16Q313/gm160/1525935067/"
+   ],
+   "part_info": {
+    "oem": "1-928-404-781",
+    "service": "88988373",
+    "description": "96-Way F Sealed (BK)",
+    "terminal_part_info": [
+     {
+      "pins": "all",
+      "terminal_tray": "See Terminal Repair Kit",
+      "core_insulation_crimp": "See Terminal Repair Kit",
+      "release_tool_test_probe": "See Terminal Repair Kit"
+     }
+    ]
+   },
+   "face": {
+    "description": "Single face drawing of the 96-way harness connector, wide rectangle, with an isometric 3D thumbnail at upper right. Four horizontal rows of small square cavities: two rows above a long horizontal center bar and two rows below it; three latch/lock features drawn along the top edge and three along the bottom edge. Callouts: '1' = left end of the TOP row; '24' = right end of the TOP row; '73' = left end of the BOTTOM row; '96' = right end of the BOTTOM row. Within each row the leftmost five cavities are drawn slightly wider-spaced than the rest. No caption states whether the face or the wire side is shown.",
+    "rows": 4,
+    "cols": 24,
+    "rows_cols_basis": "4 rows drawn; 24 per row from the 1/24 and 73/96 end callouts (96/4) and a pixel count of the top row (24 cavities).",
+    "callouts": {
+     "1": "top row, left end",
+     "24": "top row, right end",
+     "73": "bottom row, left end",
+     "96": "bottom row, right end"
+    },
+    "not_shown": "The two inner rows carry no callouts; their numbering (presumably 25-48 and 49-72) is not shown in the drawing and is not asserted here.",
+    "side_caption": null
+   },
+   "pins": [
+    {
+     "pin": "1",
+     "size": "0.5",
+     "color": "L-GN",
+     "circuit": "5282",
+     "function": "Camshaft Phaser Exhaust Solenoid Control"
+    },
+    {
+     "pin": "2",
+     "size": "0.5",
+     "color": "PU",
+     "circuit": "5284",
+     "function": "Camshaft Phaser Intake Solenoid Control"
+    },
+    {
+     "pin": "3-4",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "5",
+     "size": "1.0",
+     "color": "YE",
+     "circuit": "7301",
+     "function": "High Pressure Fuel Pump Actuator High Control"
+    },
+    {
+     "pin": "6",
+     "size": "0.5",
+     "color": "D-GN/WH",
+     "circuit": "428",
+     "function": "Evaporative Emission Canister Purge Solenoid Control"
+    },
+    {
+     "pin": "7",
+     "size": "0.5",
+     "color": "OG",
+     "circuit": "5275",
+     "function": "Camshaft Position Intake Sensor Signal"
+    },
+    {
+     "pin": "8-9",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "10",
+     "size": "0.35",
+     "color": "OG",
+     "circuit": "225",
+     "function": "Generator Turn On Signal"
+    },
+    {
+     "pin": "11-12",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "13",
+     "size": "0.35",
+     "color": "BN/WH",
+     "circuit": "2130",
+     "function": "Low Reference"
+    },
+    {
+     "pin": "14",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "15",
+     "size": "0.5",
+     "color": "GY",
+     "circuit": "705",
+     "function": "5-Volt Reference 2"
+    },
+    {
+     "pin": "16",
+     "size": "0.5",
+     "color": "D-GN",
+     "circuit": "6391",
+     "function": "Turbocharger Bypass Valve Control"
+    },
+    {
+     "pin": "17",
+     "size": "0.5",
+     "color": "TN/BK",
+     "circuit": "231",
+     "function": "Oil Pressure Switch Signal"
+    },
+    {
+     "pin": "18",
+     "size": "0.5",
+     "color": "YE",
+     "circuit": "258",
+     "function": "Turbocharger Wastegate Solenoid Control"
+    },
+    {
+     "pin": "19-23",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "24",
+     "size": "0.8",
+     "color": "YE",
+     "circuit": "581",
+     "function": "Throttle Actuator Control Open"
+    },
+    {
+     "pin": "25",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "26",
+     "size": "1.0",
+     "color": "L-BU",
+     "circuit": "4804",
+     "function": "Direct Fuel Injector (DFI) High Voltage Control Cylinder 4"
+    },
+    {
+     "pin": "27",
+     "size": "1.0",
+     "color": "L-BU/WH",
+     "circuit": "4904",
+     "function": "Direct Fuel Injector (DFI) High Voltage Supply Cylinder 4"
+    },
+    {
+     "pin": "28",
+     "size": "1.0",
+     "color": "D-BU",
+     "circuit": "4802",
+     "function": "Direct Fuel Injector (DFI) High Voltage Control Cylinder 2"
+    },
+    {
+     "pin": "29",
+     "size": "1.0",
+     "color": "D-BU/WH",
+     "circuit": "4902",
+     "function": "Direct Fuel Injector (DFI) High Voltage Supply Cylinder 2"
+    },
+    {
+     "pin": "30",
+     "size": "0.35",
+     "color": "GY",
+     "circuit": "23",
+     "function": "Generator Field Duty Cycle Signal"
+    },
+    {
+     "pin": "31-33",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "34",
+     "size": "0.5",
+     "color": "D-GN",
+     "circuit": "5273",
+     "function": "Camshaft Position Exhaust Sensor Signal 1"
+    },
+    {
+     "pin": "35",
+     "size": "0.35",
+     "color": "YE",
+     "circuit": "573",
+     "function": "Crankshaft Position Sensor Signal 1"
+    },
+    {
+     "pin": "36",
+     "size": "0.5",
+     "color": "YE",
+     "circuit": "2918",
+     "function": "Fuel Rail Pressure Sensor Signal"
+    },
+    {
+     "pin": "37",
+     "size": "0.5",
+     "color": "L-GN",
+     "circuit": "432",
+     "function": "Manifold Absolute Pressure Sensor Signal"
+    },
+    {
+     "pin": "38",
+     "size": "0.5",
+     "color": "GY",
+     "circuit": "598",
+     "function": "5-Volt Reference 1"
+    },
+    {
+     "pin": "39",
+     "size": "0.5",
+     "color": "GY",
+     "circuit": "2701",
+     "function": "5-Volt Reference 3"
+    },
+    {
+     "pin": "40",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "41",
+     "size": "0.5",
+     "color": "TN",
+     "circuit": "552",
+     "function": "Low Reference"
+    },
+    {
+     "pin": "42",
+     "size": "0.5",
+     "color": "TN",
+     "circuit": "808",
+     "function": "Low Reference"
+    },
+    {
+     "pin": "43",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "44",
+     "size": "0.5",
+     "color": "TN",
+     "circuit": "2761",
+     "function": "Low Reference"
+    },
+    {
+     "pin": "45",
+     "size": "0.35",
+     "color": "GY",
+     "circuit": "605",
+     "function": "5-Volt Reference 3"
+    },
+    {
+     "pin": "46",
+     "size": "0.35",
+     "color": "TN",
+     "circuit": "452",
+     "function": "Low Reference"
+    },
+    {
+     "pin": "47",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "48",
+     "size": "0.8",
+     "color": "BN",
+     "circuit": "582",
+     "function": "Throttle Actuator Control Closed"
+    },
+    {
+     "pin": "49-50",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "51",
+     "size": "1.0",
+     "color": "BN",
+     "circuit": "4801",
+     "function": "Direct Fuel Injector (DFI) High Voltage Control Cylinder 1"
+    },
+    {
+     "pin": "52",
+     "size": "1.0",
+     "color": "D-GN",
+     "circuit": "4803",
+     "function": "Direct Fuel Injector (DFI) High Voltage Control Cylinder 3"
+    },
+    {
+     "pin": "53",
+     "size": "1.0",
+     "color": "D-GN/WH",
+     "circuit": "4903",
+     "function": "Direct Fuel Injector (DFI) High Voltage Supply Cylinder 3"
+    },
+    {
+     "pin": "54",
+     "size": "0.35",
+     "color": "BN/WH",
+     "circuit": "419",
+     "function": "MIL Control"
+    },
+    {
+     "pin": "55",
+     "size": "0.35",
+     "color": "PU",
+     "circuit": "2121",
+     "function": "IC 1 Control"
+    },
+    {
+     "pin": "56",
+     "size": "0.35",
+     "color": "D-GN/WH",
+     "circuit": "2124",
+     "function": "IC 4 Control"
+    },
+    {
+     "pin": "57-58",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "59",
+     "size": "0.5",
+     "color": "D-BU",
+     "circuit": "496",
+     "function": "Knock Sensor 1 Signal"
+    },
+    {
+     "pin": "60",
+     "size": "0.5",
+     "color": "GY",
+     "circuit": "2303",
+     "function": "Knock Sensor 2 Signal"
+    },
+    {
+     "pin": "61-63",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "64",
+     "size": "0.5",
+     "color": "TN",
+     "circuit": "407",
+     "function": "Low Reference"
+    },
+    {
+     "pin": "65",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "66",
+     "size": "0.5",
+     "color": "PU",
+     "circuit": "7330",
+     "function": "Pre-Throttle Air Temp and Press (TMAP) Air Pressure Signal"
+    },
+    {
+     "pin": "67",
+     "size": "0.5",
+     "color": "TN/WH",
+     "circuit": "3111",
+     "function": "Heated Oxygen Sensor Low Signal Sensor 1"
+    },
+    {
+     "pin": "68",
+     "size": "0.5",
+     "color": "WH",
+     "circuit": "5279",
+     "function": "Heated Oxygen Sensor Pump Current Sensor 1"
+    },
+    {
+     "pin": "69-72",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "73",
+     "size": "1.0",
+     "color": "PU",
+     "circuit": "7300",
+     "function": "High Pressure Fuel Pump Actuator Low Control"
+    },
+    {
+     "pin": "74",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "75",
+     "size": "1.0",
+     "color": "BN/WH",
+     "circuit": "4901",
+     "function": "Direct Fuel Injector (DFI) High Voltage Supply Cylinder 1"
+    },
+    {
+     "pin": "76-77",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "78",
+     "size": "0.35",
+     "color": "BN",
+     "circuit": "2129",
+     "function": "Low Reference"
+    },
+    {
+     "pin": "79",
+     "size": "0.35",
+     "color": "L-BU",
+     "circuit": "2123",
+     "function": "IC 3 Control"
+    },
+    {
+     "pin": "80",
+     "size": "0.35",
+     "color": "OG/WH",
+     "circuit": "2122",
+     "function": "IC 2 Control"
+    },
+    {
+     "pin": "81",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "82",
+     "size": "0.5",
+     "color": "YE",
+     "circuit": "410",
+     "function": "Engine Coolant Temperature Sensor Signal"
+    },
+    {
+     "pin": "83",
+     "size": "0.5",
+     "color": "GY",
+     "circuit": "1716",
+     "function": "Knock Sensor 1 Signal"
+    },
+    {
+     "pin": "84",
+     "size": "0.5",
+     "color": "L-BU",
+     "circuit": "1876",
+     "function": "Knock Sensor 2 Signal"
+    },
+    {
+     "pin": "85",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "86",
+     "size": "0.5",
+     "color": "L-BU",
+     "circuit": "7329",
+     "function": "Pre-Throttle Air Temp and Press (TMAP) Temperature Signal"
+    },
+    {
+     "pin": "87",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "88",
+     "size": "0.5",
+     "color": "TN",
+     "circuit": "2752",
+     "function": "Low Reference"
+    },
+    {
+     "pin": "89",
+     "size": "0.5",
+     "color": "PU",
+     "circuit": "486",
+     "function": "Throttle Position Sensor 2 Signal"
+    },
+    {
+     "pin": "90",
+     "size": "0.5",
+     "color": "D-GN",
+     "circuit": "485",
+     "function": "Throttle Position Sensor 1 Signal"
+    },
+    {
+     "pin": "91",
+     "size": "0.5",
+     "color": "L-GN",
+     "circuit": "5278",
+     "function": "Heated Oxygen Sensor Input Pump Current Sensor 1"
+    },
+    {
+     "pin": "92",
+     "size": "0.5",
+     "color": "PU/WH",
+     "circuit": "3110",
+     "function": "Heated Oxygen Sensor High Signal Sensor 1"
+    },
+    {
+     "pin": "93-94",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "95",
+     "size": "0.5",
+     "color": "GY",
+     "circuit": "597",
+     "function": "5-Volt Reference 1"
+    },
+    {
+     "pin": "96",
+     "size": "0.5",
+     "color": "GY/WH",
+     "circuit": "3113",
+     "function": "Heated Oxygen Sensor Heater Low Control Sensor 1"
+    }
+   ]
+  },
+  {
+   "id": "ECM-X2",
+   "name": "Engine Control Module (ECM) X2 (LNF)",
+   "table_title": "Engine Control Module (ECM) X2 (LNF)",
+   "engine_tag": "LNF",
+   "kind": "component",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Component%20Connector%20End%20Views/Powertrain%20Management/",
+   "source_toc_path": "Diagrams/Connector Views/Component Connector End Views/Powertrain Management/",
+   "page_heading": "Powertrain Management > Component Connector End Views > Engine Control Module (ECM) X2 (LNF)",
+   "image_ids": [
+    "1525941034",
+    "1525957463"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/1525941034/",
+    "https://charm.li/images/DM16Q313/gm160/1525957463/"
+   ],
+   "part_info": {
+    "oem": "1-928-404-916",
+    "service": "",
+    "service_note": "The 'Service:' line is printed with no value in the source image.",
+    "description": "58-Way F Sealed (BK)",
+    "terminal_part_info": [
+     {
+      "pins": "all",
+      "terminal_tray": "See Terminal Repair Kit",
+      "core_insulation_crimp": "See Terminal Repair Kit",
+      "release_tool_test_probe": "See Terminal Repair Kit"
+     }
+    ]
+   },
+   "face": {
+    "description": "Single face drawing of the 58-way harness connector with an isometric 3D thumbnail at upper right. Left/center section: four horizontal rows of small cavities, two rows above a horizontal center bar and two below. Right section: a block of six large (power) cavities arranged 2 columns x 3 rows. Callouts: '58' = left end of the top small row; '46' = right end of the top small row; '45' = left end of the 2nd row; '33' = right end of the 2nd row; '32' = left end of the 3rd row; '20' = right end of the 3rd row; '19' = left end of the bottom row; '7' = right end of the bottom row. Large block: '6' top-left, '5' top-right, '4' middle-left, '3' middle-right, '2' bottom-left, '1' bottom-right. No caption states whether the face or the wire side is shown.",
+    "rows": "4 rows of small cavities + 3 rows of large cavities",
+    "cols": "13 small per row (from end callouts 58..46, 45..33, 32..20, 19..7) + 2 large columns",
+    "callouts": {
+     "58": "top small row, left end",
+     "46": "top small row, right end",
+     "45": "2nd small row, left end",
+     "33": "2nd small row, right end",
+     "32": "3rd small row, left end",
+     "20": "3rd small row, right end",
+     "19": "bottom small row, left end",
+     "7": "bottom small row, right end",
+     "6": "large block, top-left",
+     "5": "large block, top-right",
+     "4": "large block, middle-left",
+     "3": "large block, middle-right",
+     "2": "large block, bottom-left",
+     "1": "large block, bottom-right"
+    },
+    "side_caption": null
+   },
+   "pins": [
+    {
+     "pin": "1",
+     "size": "2.0",
+     "color": "BK/WH",
+     "circuit": "451",
+     "function": "Ground"
+    },
+    {
+     "pin": "2",
+     "size": "2.0",
+     "color": "BK/WH",
+     "circuit": "451",
+     "function": "Ground"
+    },
+    {
+     "pin": "3",
+     "size": "0.8",
+     "color": "PK/BK",
+     "circuit": "5290",
+     "function": "Ignition 1 Voltage"
+    },
+    {
+     "pin": "4",
+     "size": "2.0",
+     "color": "BK/WH",
+     "circuit": "451",
+     "function": "Ground"
+    },
+    {
+     "pin": "5",
+     "size": "0.8",
+     "color": "PK/BK",
+     "circuit": "5290",
+     "function": "Ignition 1 Voltage"
+    },
+    {
+     "pin": "6",
+     "size": "0.8",
+     "color": "PK/BK",
+     "circuit": "5290",
+     "function": "Ignition 1 Voltage"
+    },
+    {
+     "pin": "7",
+     "size": "0.5",
+     "color": "GY/WH",
+     "circuit": "3122",
+     "function": "Heated Oxygen Sensor Heater Low Control Sensor 2"
+    },
+    {
+     "pin": "8",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "9",
+     "size": "0.5",
+     "color": "TN",
+     "circuit": "2759",
+     "function": "Low Reference"
+    },
+    {
+     "pin": "10",
+     "size": "0.5",
+     "color": "D-GN/WH",
+     "circuit": "465",
+     "function": "Fuel Pump Relay Control"
+    },
+    {
+     "pin": "11",
+     "size": "0.35",
+     "color": "TN",
+     "circuit": "5514",
+     "function": "Low Reference (C60)"
+    },
+    {
+     "pin": "12",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "13",
+     "size": "0.35",
+     "color": "YE",
+     "circuit": "492",
+     "function": "Mass Air Flow Sensor Signal"
+    },
+    {
+     "pin": "14",
+     "size": "0.5",
+     "color": "GY",
+     "circuit": "2709",
+     "function": "5-Volt Reference 1"
+    },
+    {
+     "pin": "15",
+     "size": "0.35",
+     "color": "D-BU",
+     "circuit": "1161",
+     "function": "Adjustable Accelerator Position Sensor 1 Signal"
+    },
+    {
+     "pin": "16",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "17",
+     "size": "0.35",
+     "color": "OG/BK",
+     "circuit": "1786",
+     "function": "Transmission Park/Neutral Signal 1"
+    },
+    {
+     "pin": "18",
+     "size": "0.5",
+     "color": "L-GN",
+     "circuit": "24",
+     "function": "Backup Lamp Supply Voltage"
+    },
+    {
+     "pin": "19",
+     "size": "0.5",
+     "color": "WH",
+     "circuit": "1310",
+     "function": "Evaporative Emission Canister Vent Solenoid Control"
+    },
+    {
+     "pin": "20-21",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "22",
+     "size": "0.35",
+     "color": "TN",
+     "circuit": "2760",
+     "function": "Low Reference"
+    },
+    {
+     "pin": "23",
+     "size": "0.5",
+     "color": "TN/WH",
+     "circuit": "3121",
+     "function": "Heated Oxygen Sensor Low Signal Sensor 2"
+    },
+    {
+     "pin": "24",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "25",
+     "size": "0.35",
+     "color": "L-BU",
+     "circuit": "1162",
+     "function": "Adjustable Accelerator Position Sensor 2 Signal"
+    },
+    {
+     "pin": "26",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "27",
+     "size": "0.5",
+     "color": "D-GN",
+     "circuit": "890",
+     "function": "Fuel Tank Pressure Sensor Signal"
+    },
+    {
+     "pin": "28-33",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "34",
+     "size": "0.35",
+     "color": "BN",
+     "circuit": "1271",
+     "function": "Low Reference"
+    },
+    {
+     "pin": "35",
+     "size": "0.35",
+     "color": "GY",
+     "circuit": "2700",
+     "function": "5-Volt Reference 3"
+    },
+    {
+     "pin": "36",
+     "size": "0.5",
+     "color": "PU",
+     "circuit": "1589",
+     "function": "Fuel Level Sensor Signal"
+    },
+    {
+     "pin": "37",
+     "size": "0.35",
+     "color": "L-GN",
+     "circuit": "6338",
+     "function": "Manual Transmission Clutch Position Sensor Signal Position"
+    },
+    {
+     "pin": "38",
+     "size": "0.5",
+     "color": "PU",
+     "circuit": "3120",
+     "function": "Heated Oxygen Sensor High Signal Sensor 2"
+    },
+    {
+     "pin": "39",
+     "size": "0.35",
+     "color": "OG/BK",
+     "circuit": "380",
+     "function": "A/C Refrigerant Pressure Sensor Signal (C60)"
+    },
+    {
+     "pin": "40",
+     "size": "0.5",
+     "color": "PU",
+     "circuit": "401",
+     "function": "Vehicle Speed Sensor Low Signal (MA5)"
+    },
+    {
+     "pin": "41",
+     "size": "0.35",
+     "color": "BN",
+     "circuit": "4",
+     "function": "Accessory Voltage"
+    },
+    {
+     "pin": "42",
+     "size": "0.5",
+     "color": "TN/BK",
+     "circuit": "2500",
+     "function": "High Speed GMLAN Serial Data Bus (+)"
+    },
+    {
+     "pin": "43",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "44",
+     "size": "0.35",
+     "color": "D-GN/WH",
+     "circuit": "459",
+     "function": "A/C Compressor Clutch Relay Control (C60)"
+    },
+    {
+     "pin": "45",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "46",
+     "size": "0.35",
+     "color": "WH",
+     "circuit": "2368",
+     "function": "Cooling Fan Signal Control"
+    },
+    {
+     "pin": "47",
+     "size": "0.35",
+     "color": "PU",
+     "circuit": "1272",
+     "function": "Low Reference"
+    },
+    {
+     "pin": "48",
+     "size": "0.35",
+     "color": "TN",
+     "circuit": "1274",
+     "function": "5-Volt Reference 3"
+    },
+    {
+     "pin": "49",
+     "size": "0.35",
+     "color": "WH/BK",
+     "circuit": "1164",
+     "function": "5-Volt Reference 2"
+    },
+    {
+     "pin": "50",
+     "size": "0.35",
+     "color": "L-BU",
+     "circuit": "6289",
+     "function": "Induction Air Temperature Sensor Signal"
+    },
+    {
+     "pin": "51",
+     "size": "-",
+     "color": "-",
+     "circuit": "-",
+     "function": "Not Used"
+    },
+    {
+     "pin": "52",
+     "size": "0.35",
+     "color": "L-BU",
+     "circuit": "20",
+     "function": "Stop Lamp Supply Voltage (MA5)"
+    },
+    {
+     "pin": "53",
+     "size": "0.5",
+     "color": "YE",
+     "circuit": "400",
+     "function": "Vehicle Speed Sensor High Signal (MA5)"
+    },
+    {
+     "pin": "54",
+     "size": "0.5",
+     "color": "PK",
+     "circuit": "1039",
+     "function": "Ignition 1 Voltage"
+    },
+    {
+     "pin": "55",
+     "size": "0.5",
+     "color": "TN",
+     "circuit": "2501",
+     "function": "High Speed GMLAN Serial Data BUS (-)"
+    },
+    {
+     "pin": "56",
+     "size": "0.5",
+     "color": "RD/WH",
+     "circuit": "840",
+     "function": "Battery Positive Voltage"
+    },
+    {
+     "pin": "57",
+     "size": "0.35",
+     "color": "PU/WH",
+     "circuit": "6386",
+     "function": "Starter Enable Relay Control"
+    },
+    {
+     "pin": "58",
+     "size": "0.35",
+     "color": "YE",
+     "circuit": "5991",
+     "function": "Powertrain Relay Coil Control"
+    }
+   ]
+  },
+  {
+   "id": "X100",
+   "name": "X100 Engine Harness to the Instrument Panel Body Harness",
+   "table_title": "X100 Engine Harness to the Instrument Panel Body Harness",
+   "kind": "inline",
+   "applicability": "All (individual rows carry LNF/LE5/MA5/M82 tags)",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Connectors%20By%20Number/X100%20-%20X199/X100/",
+   "duplicate_page_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Multiple%20Junction%20Connector/X100%20-%20X199/X100/",
+   "page_heading": "X100 > Inline Harness Connector End Views > X100 Engine Harness to the Instrument Panel Body Harness",
+   "image_ids": [
+    "981404232",
+    "981411054",
+    "981418895",
+    "981447893"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/981404232/",
+    "https://charm.li/images/DM16Q313/gm160/981411054/",
+    "https://charm.li/images/DM16Q313/gm160/981418895/",
+    "https://charm.li/images/DM16Q313/gm160/981447893/"
+   ],
+   "sides_note": "The source table has two side-by-side column groups (Pin/Wire/Circuit/Function twice) and two face drawings with two 'Connector Part Information' blocks (left and right). The source does NOT label which group/drawing belongs to which harness; they are recorded here as left_table/right_table and halves.left/halves.right exactly as laid out.",
+   "halves": {
+    "left": {
+     "part_info": {
+      "oem": "15443822",
+      "service": "See Catalog",
+      "description": "40-Way F GT 150, 280 Series Sealed (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "A1-A3, A8, B1-B3, B5-B6, B8-B12, C1-C7, D1, D6-D7",
+        "terminal_tray": "12191819/8",
+        "core_insulation_crimp": "E/A",
+        "release_tool_test_probe": "15315247/J-35616-2A (GY)"
+       },
+       {
+        "pins": "A4, A5, B7",
+        "terminal_tray": "15304716/8",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "15315247/J-35616-4A (PU)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Left drawing (housing with latch on top, isometric thumbnail). Four rows split by a vertical center divider. Row A: 8 cavities (4+4); rows B and C: 12 cavities each (6+6); row D: only 6 cavities drawn (3+3), the two positions next to the divider are not drawn (table lists D4-D5 'Not Available'). Some cavities beside the divider are drawn larger. Callouts: A8 top row left end, A1 top row right end; B12 row B left end, B1 row B right end; C12 row C left end, C1 row C right end; D8 row D left end, D1 row D right end.",
+      "rows": 4,
+      "cols": "8 / 12 / 12 / 8 (row D: 6 drawn)",
+      "callouts": {
+       "A8": "row A left end",
+       "A1": "row A right end",
+       "B12": "row B left end",
+       "B1": "row B right end",
+       "C12": "row C left end",
+       "C1": "row C right end",
+       "D8": "row D left end",
+       "D1": "row D right end"
+      },
+      "side_caption": null
+     }
+    },
+    "right": {
+     "part_info": {
+      "oem": "15317380",
+      "service": "Not Serviced",
+      "description": "40-Way GT 150, 280 Series Sealed (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "A1-A3, A8, B1-B3, B5-B6, B8-B12, C1-C7, D1, D6-D7",
+        "terminal_tray": "15326269/19",
+        "core_insulation_crimp": "E/4",
+        "release_tool_test_probe": "15315247/J-35616-3 (GY)"
+       },
+       {
+        "pins": "A4, A5, B7",
+        "terminal_tray": "15304728/8",
+        "core_insulation_crimp": "2/1",
+        "release_tool_test_probe": "15315247/J-35616-5 (PU)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Right drawing (oval housing, isometric thumbnail). Row A: 8 cavities (4+4); rows B and C: 12 each (6+6); row D: 8 (4+4). Callouts mirror the left drawing: A1 row A left end, A8 row A right end; B1 left, B12 right; C1 left, C12 right; D1 row D left end, D8 row D right end.",
+      "rows": 4,
+      "cols": "8 / 12 / 12 / 8",
+      "callouts": {
+       "A1": "row A left end",
+       "A8": "row A right end",
+       "B1": "row B left end",
+       "B12": "row B right end",
+       "C1": "row C left end",
+       "C12": "row C right end",
+       "D1": "row D left end",
+       "D8": "row D right end"
+      },
+      "side_caption": null
+     }
+    }
+   },
+   "pins": [
+    {
+     "pin": "A1",
+     "left_table": {
+      "size": "0.5",
+      "color": "WH",
+      "circuit": "1310",
+      "function": "Evaporative Emission Canister Vent Solenoid Control"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "WH",
+      "circuit": "1310",
+      "function": "Evaporative Emission Canister Vent Solenoid Control"
+     }
+    },
+    {
+     "pin": "A2",
+     "left_table": {
+      "size": "0.5",
+      "color": "RD/WH",
+      "circuit": "840",
+      "function": "Battery Positive Voltage"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "RD/WH",
+      "circuit": "840",
+      "function": "Battery Positive Voltage"
+     }
+    },
+    {
+     "pin": "A3",
+     "left_table": {
+      "size": "0.35",
+      "color": "TN",
+      "circuit": "1274",
+      "function": "5-Volt Reference 3"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "TN",
+      "circuit": "1274",
+      "function": "5-Volt Reference 3"
+     }
+    },
+    {
+     "pin": "A4",
+     "left_table": {
+      "size": "1.0",
+      "color": "PU",
+      "circuit": "92",
+      "function": "Windshield Wiper Motor High Speed Control"
+     },
+     "right_table": {
+      "size": "1.0",
+      "color": "PU",
+      "circuit": "92",
+      "function": "Windshield Wiper Motor High Speed Control"
+     }
+    },
+    {
+     "pin": "A5",
+     "left_table": {
+      "size": "1.0",
+      "color": "D-GN",
+      "circuit": "95",
+      "function": "Windshield Washer Switch Signal"
+     },
+     "right_table": {
+      "size": "1.0",
+      "color": "D-GN",
+      "circuit": "95",
+      "function": "Windshield Washer Switch Signal"
+     }
+    },
+    {
+     "pin": "A6-A7",
+     "left_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     },
+     "right_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     }
+    },
+    {
+     "pin": "A8",
+     "left_table": {
+      "size": "0.35",
+      "color": "BN",
+      "circuit": "4",
+      "function": "Accessory Voltage"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "BN",
+      "circuit": "4",
+      "function": "Accessory Voltage"
+     }
+    },
+    {
+     "pin": "B1",
+     "left_table": {
+      "size": "0.35",
+      "color": "BN/WH",
+      "circuit": "419",
+      "function": "MIL Control"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "BN/WH",
+      "circuit": "419",
+      "function": "MIL Control"
+     }
+    },
+    {
+     "pin": "B2",
+     "left_table": {
+      "size": "0.5",
+      "color": "TN/BK",
+      "circuit": "2500",
+      "function": "High Speed GMLAN Serial Data (+)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "TN/BK",
+      "circuit": "2500",
+      "function": "High Speed GMLAN Serial Data (+)"
+     }
+    },
+    {
+     "pin": "B3",
+     "left_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "2501",
+      "function": "High Speed GMLAN Serial Data (-)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "2501",
+      "function": "High Speed GMLAN Serial Data (-) (1)"
+     },
+     "note": "Right-table function carries a footnote marker '(1)'; no footnote text appears in any of the page's images."
+    },
+    {
+     "pin": "B4",
+     "left_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     },
+     "right_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     }
+    },
+    {
+     "pin": "B5",
+     "left_table": {
+      "size": "0.5",
+      "color": "RD/WH",
+      "circuit": "840",
+      "function": "Battery Positive Voltage (M82)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "RD/WH",
+      "circuit": "840",
+      "function": "Battery Positive Voltage (M82)"
+     }
+    },
+    {
+     "pin": "B6",
+     "left_table": {
+      "size": "0.35",
+      "color": "PU",
+      "circuit": "1272",
+      "function": "Low Reference"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "PU",
+      "circuit": "1272",
+      "function": "Low Reference"
+     }
+    },
+    {
+     "pin": "B7",
+     "left_table": {
+      "size": "1.0",
+      "color": "BK",
+      "circuit": "250",
+      "function": "Ground"
+     },
+     "right_table": {
+      "size": "1.0",
+      "color": "BK",
+      "circuit": "250",
+      "function": "Ground"
+     }
+    },
+    {
+     "pin": "B8",
+     "left_table": {
+      "size": "0.35",
+      "color": "L-BU",
+      "circuit": "1162",
+      "function": "Accelerator Pedal Position Sensor 2 Signal"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "L-BU",
+      "circuit": "1162",
+      "function": "Accelerator Pedal Position Sensor 2 Signal"
+     }
+    },
+    {
+     "pin": "B9",
+     "left_table": {
+      "size": "0.35",
+      "color": "WH/BK",
+      "circuit": "1164",
+      "function": "5-Volt Reference 2"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "WH/BK",
+      "circuit": "1164",
+      "function": "5-Volt Reference 2"
+     }
+    },
+    {
+     "pin": "B10",
+     "left_table": {
+      "size": "0.35",
+      "color": "BN",
+      "circuit": "1271",
+      "function": "Low Reference"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "BN",
+      "circuit": "1271",
+      "function": "Low Reference"
+     }
+    },
+    {
+     "pin": "B11",
+     "left_table": {
+      "size": "0.35",
+      "color": "D-BU",
+      "circuit": "1161",
+      "function": "Accelerator Pedal Position Sensor 1 Signal"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "D-BU",
+      "circuit": "1161",
+      "function": "Accelerator Pedal Position Sensor 1 Signal"
+     }
+    },
+    {
+     "pin": "B12",
+     "left_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "2759",
+      "function": "Low Reference"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "2759",
+      "function": "Low Reference"
+     }
+    },
+    {
+     "pin": "C1",
+     "left_table": {
+      "size": "0.5",
+      "color": "PU",
+      "circuit": "1589",
+      "function": "Fuel Level Sensor Signal"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "PU",
+      "circuit": "1589",
+      "function": "Fuel Level Sensor Signal"
+     }
+    },
+    {
+     "pin": "C2",
+     "left_table": {
+      "size": "0.5",
+      "color": "D-GN",
+      "circuit": "890",
+      "function": "Fuel Tank Pressure Sensor Signal"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "D-GN",
+      "circuit": "890",
+      "function": "Fuel Tank Pressure Sensor Signal"
+     }
+    },
+    {
+     "pin": "C3",
+     "left_table": {
+      "size": "0.5",
+      "color": "GY",
+      "circuit": "2709",
+      "function": "5-Volt Reference 1"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "GY",
+      "circuit": "2709",
+      "function": "5-Volt Reference 1"
+     }
+    },
+    {
+     "pin": "C4",
+     "left_table": {
+      "size": "0.5",
+      "color": "D-GN/WH",
+      "circuit": "465",
+      "function": "Fuel Pump Relay Control"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "D-GN/WH",
+      "circuit": "465",
+      "function": "Fuel Pump Relay Control"
+     }
+    },
+    {
+     "pin": "C5",
+     "left_table": {
+      "size": "0.35",
+      "color": "YE",
+      "circuit": "196",
+      "function": "Windshield Wiper Motor Park Switch Signal"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "YE",
+      "circuit": "196",
+      "function": "Windshield Wiper Motor Park Switch Signal"
+     }
+    },
+    {
+     "pin": "C6",
+     "left_table": {
+      "size": "0.5",
+      "color": "PK/BK",
+      "circuit": "5291",
+      "function": "Ignition 1 Voltage"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "PK/BK",
+      "circuit": "5291",
+      "function": "Ignition 1 Voltage"
+     }
+    },
+    {
+     "pin": "C7",
+     "left_table": {
+      "size": "0.5",
+      "color": "PK",
+      "circuit": "849",
+      "function": "Brake Fluid Level Sensor Signal"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "PK",
+      "circuit": "849",
+      "function": "Brake Fluid Level Sensor Signal"
+     }
+    },
+    {
+     "pin": "C8-C12",
+     "left_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     },
+     "right_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     }
+    },
+    {
+     "pin": "D1",
+     "left_table": {
+      "size": "0.35",
+      "color": "TN",
+      "circuit": "5514",
+      "function": "Low Reference (LNF + MA5)"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "TN",
+      "circuit": "5514",
+      "function": "Low Reference (LNF + MA5)"
+     },
+     "note": "Cavity D1 has two option-dependent sub-rows in the source; this is sub-row 1."
+    },
+    {
+     "pin": "D1",
+     "left_table": {
+      "size": "0.35",
+      "color": "OG/D-GN",
+      "circuit": "7360",
+      "function": "Manual Transmission Clutch Position Sensor Return (LE5 + MA5)"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "OG/D-GN",
+      "circuit": "7360",
+      "function": "Manual Transmission Clutch Position Sensor Return (LE5 + MA5)"
+     },
+     "note": "Cavity D1 sub-row 2."
+    },
+    {
+     "pin": "D2",
+     "left_table": {
+      "size": "0.35",
+      "color": "GY",
+      "circuit": "2700",
+      "function": "5-Volt Reference (LNF + MA5)"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "GY",
+      "circuit": "2700",
+      "function": "5-Volt Reference (LNF + MA5)"
+     },
+     "note": "Cavity D2 has two option-dependent sub-rows in the source; this is sub-row 1."
+    },
+    {
+     "pin": "D2",
+     "left_table": {
+      "size": "0.35",
+      "color": "D-BU/WH",
+      "circuit": "7361",
+      "function": "Manual Transmission Clutch Position Sensor Supply (LE5 + MA5)"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "D-BU/WH",
+      "circuit": "7361",
+      "function": "Manual Transmission Clutch Position Sensor Supply (LE5 + MA5)"
+     },
+     "note": "Cavity D2 sub-row 2."
+    },
+    {
+     "pin": "D3",
+     "left_table": {
+      "size": "0.35",
+      "color": "L-GN",
+      "circuit": "6338",
+      "function": "Manual Transmission Clutch Position Sensor Signal Position (MA5)"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "L-GN",
+      "circuit": "6338",
+      "function": "Manual Transmission Clutch Position Sensor Signal Position (MA5)"
+     }
+    },
+    {
+     "pin": "D4-D5",
+     "left_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Available"
+     },
+     "right_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Available"
+     }
+    },
+    {
+     "pin": "D6",
+     "left_table": {
+      "size": "0.5",
+      "color": "L-GN",
+      "circuit": "1478",
+      "function": "Coolant Level Switch Signal"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "L-GN",
+      "circuit": "1478",
+      "function": "Coolant Level Switch Signal"
+     }
+    },
+    {
+     "pin": "D7",
+     "left_table": {
+      "size": "0.5",
+      "color": "OG",
+      "circuit": "228",
+      "function": "Windshield Washer Pump Control"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "OG",
+      "circuit": "228",
+      "function": "Windshield Washer Pump Control"
+     }
+    },
+    {
+     "pin": "D8",
+     "left_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     },
+     "right_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     }
+    }
+   ]
+  },
+  {
+   "id": "X101",
+   "name": "X101 Engine Harness to Transmission Harness (M82)",
+   "table_title": "X101 Engine Harness to Transmission Harness (M82)",
+   "kind": "inline",
+   "applicability": "M82 tag = automatic transmission (applies to the 5L40-E/MX0 automatic Sky Red Line per task note)",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Connectors%20By%20Number/X100%20-%20X199/X101/",
+   "duplicate_page_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Multiple%20Junction%20Connector/X100%20-%20X199/X101/",
+   "image_ids": [
+    "981871754",
+    "981882129",
+    "981884266"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/981871754/",
+    "https://charm.li/images/DM16Q313/gm160/981882129/",
+    "https://charm.li/images/DM16Q313/gm160/981884266/"
+   ],
+   "sides_note": "The source table has two side-by-side column groups (Pin/Wire/Circuit/Function twice) and two face drawings with two 'Connector Part Information' blocks (left and right). The source does NOT label which group/drawing belongs to which harness; they are recorded here as left_table/right_table and halves.left/halves.right exactly as laid out. Note the right table uses plain GN/BU/RD (no L-/D- prefix) on several rows; recorded exactly.",
+   "halves": {
+    "left": {
+     "part_info": {
+      "oem": "9432021",
+      "service": "See Catalog",
+      "description": "20-Way F (BK) Locking",
+      "terminal_part_info": []
+     },
+     "face": {
+      "description": "Left drawing: round connector, locking tab at upper left. 13 cavities on an outer ring, 6 on an inner ring, 1 at center. Outer ring clockwise from top: 1 (top, left of center line), 2 (top, right of center), 5, 9, 14, 17, 20, 19 (bottom center), 18, 15, 10, 6, 3. Inner ring clockwise from top: 4 (top), 8, 13, 16 (bottom), 11, 7. Center: 12.",
+      "rows": "circular (outer ring 13, inner ring 6, center 1)",
+      "cols": null,
+      "callouts": {
+       "1": "outer ring, top-left of vertical centerline",
+       "2": "outer ring, top-right of centerline",
+       "3": "outer ring, upper-left",
+       "4": "inner ring, top",
+       "5": "outer ring, upper-right",
+       "6": "outer ring, left-upper",
+       "7": "inner ring, left-upper",
+       "8": "inner ring, right-upper",
+       "9": "outer ring, right-upper",
+       "10": "outer ring, left-lower",
+       "11": "inner ring, left-lower",
+       "12": "center",
+       "13": "inner ring, right-lower",
+       "14": "outer ring, right-lower",
+       "15": "outer ring, lower-left",
+       "16": "inner ring, bottom",
+       "17": "outer ring, lower-right",
+       "18": "outer ring, bottom-left",
+       "19": "outer ring, bottom center",
+       "20": "outer ring, bottom-right"
+      },
+      "side_caption": null
+     }
+    },
+    "right": {
+     "part_info": {
+      "oem": "96042847",
+      "service": "See Catalog",
+      "description": "Tab Pin Housing 20-Way M (BK) with O-rings",
+      "terminal_part_info": []
+     },
+     "face": {
+      "description": "Right drawing: round male housing (isometric thumbnail shows pins); keying tabs at top. Layout is the left-right mirror of the left drawing: 1 top-right of centerline, 2 top-left, 3 upper-right, 5 upper-left, 6 right-upper, 9 left-upper, 4 inner top, 7 inner right-upper, 8 inner left-upper, 12 center, 10 outer right-lower, 14 outer left-lower, 11 inner right-lower, 13 inner left-lower, 15 outer lower-right, 17 outer lower-left, 16 inner bottom, 18 outer bottom-right, 20 outer bottom-left, 19 bottom center.",
+      "rows": "circular (outer ring 13, inner ring 6, center 1)",
+      "cols": null,
+      "callouts": {
+       "1": "outer, top-right of centerline",
+       "2": "outer, top-left of centerline",
+       "19": "bottom center",
+       "12": "center"
+      },
+      "side_caption": null
+     }
+    }
+   },
+   "pins": [
+    {
+     "pin": "1",
+     "left_table": {
+      "size": "0.35",
+      "color": "YE",
+      "circuit": "400",
+      "function": "Vehicle Speed Signal High Signal"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "OG",
+      "circuit": "400",
+      "function": "Vehicle Speed Signal High Signal"
+     }
+    },
+    {
+     "pin": "2",
+     "left_table": {
+      "size": "0.35",
+      "color": "OG/BK",
+      "circuit": "1786",
+      "function": "Ignition Lock Cylinder Control Actuator Signal"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "BN",
+      "circuit": "1786",
+      "function": "Ignition Lock Cylinder Control Actuator Signal"
+     }
+    },
+    {
+     "pin": "3",
+     "left_table": {
+      "size": "0.35",
+      "color": "PU",
+      "circuit": "401",
+      "function": "Vehicle Speed Signal Low Signal"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "WH",
+      "circuit": "401",
+      "function": "Vehicle Speed Signal Low Signal"
+     }
+    },
+    {
+     "pin": "4",
+     "left_table": {
+      "size": "0.5",
+      "color": "BK/WH",
+      "circuit": "451",
+      "function": "Ground"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "GN",
+      "circuit": "451",
+      "function": "Ground"
+     }
+    },
+    {
+     "pin": "5",
+     "left_table": {
+      "size": "0.35",
+      "color": "PU",
+      "circuit": "898",
+      "function": "Shift Solenoid Valve 3 High Control"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "GY",
+      "circuit": "898",
+      "function": "Shift Solenoid Valve 3 High Control"
+     }
+    },
+    {
+     "pin": "6",
+     "left_table": {
+      "size": "0.35",
+      "color": "TN",
+      "circuit": "2762",
+      "function": "Low Reference"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "WH",
+      "circuit": "2762",
+      "function": "Low Reference"
+     }
+    },
+    {
+     "pin": "7",
+     "left_table": {
+      "size": "0.35",
+      "color": "YE",
+      "circuit": "772",
+      "function": "Transmission Range Switch Signal B"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "BK",
+      "circuit": "772",
+      "function": "Transmission Range Switch Signal B"
+     }
+    },
+    {
+     "pin": "8",
+     "left_table": {
+      "size": "0.35",
+      "color": "L-BU/WH",
+      "circuit": "1229",
+      "function": "Pressure Control Solenoid Valve Low Control"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "WH",
+      "circuit": "1229",
+      "function": "Pressure Control Solenoid Valve Low Control"
+     }
+    },
+    {
+     "pin": "9",
+     "left_table": {
+      "size": "0.35",
+      "color": "YE/BK",
+      "circuit": "1223",
+      "function": "2-3 Shift Solenoid Valve Control"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "BU",
+      "circuit": "1223",
+      "function": "2-3 Shift Solenoid Valve Control"
+     }
+    },
+    {
+     "pin": "10",
+     "left_table": {
+      "size": "0.35",
+      "color": "YE/BK",
+      "circuit": "1227",
+      "function": "Transmission Temperature Sensor Signal"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "RD",
+      "circuit": "1227",
+      "function": "Transmission Temperature Sensor Signal"
+     }
+    },
+    {
+     "pin": "11",
+     "left_table": {
+      "size": "0.35",
+      "color": "WH",
+      "circuit": "776",
+      "function": "Transmission Range Switch Signal P"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "GY",
+      "circuit": "776",
+      "function": "Transmission Range Switch Signal P"
+     }
+    },
+    {
+     "pin": "12",
+     "left_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     },
+     "right_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     }
+    },
+    {
+     "pin": "13",
+     "left_table": {
+      "size": "0.35",
+      "color": "OG/BK",
+      "circuit": "1228",
+      "function": "Pressure Control Solenoid Valve High Control"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "GN",
+      "circuit": "1228",
+      "function": "Pressure Control Solenoid Valve High Control"
+     }
+    },
+    {
+     "pin": "14",
+     "left_table": {
+      "size": "0.35",
+      "color": "L-GN",
+      "circuit": "1222",
+      "function": "1-2 Shift Solenoid Valve Control"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "BK",
+      "circuit": "1222",
+      "function": "1-2 Shift Solenoid Valve Control"
+     }
+    },
+    {
+     "pin": "15",
+     "left_table": {
+      "size": "0.35",
+      "color": "D-BU/WH",
+      "circuit": "1231",
+      "function": "Automatic Transmission Input Speed Sensor Low Signal"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "WH",
+      "circuit": "1231",
+      "function": "Automatic Transmission Input Speed Sensor Low Signal"
+     }
+    },
+    {
+     "pin": "16",
+     "left_table": {
+      "size": "0.35",
+      "color": "TN/WH",
+      "circuit": "771",
+      "function": "Transmission Range Switch Signal A"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "RD",
+      "circuit": "771",
+      "function": "Transmission Range Switch Signal A"
+     }
+    },
+    {
+     "pin": "17",
+     "left_table": {
+      "size": "0.8",
+      "color": "OG",
+      "circuit": "1525",
+      "function": "Clutch Pressure Control Solenoid Valve 1 High Control"
+     },
+     "right_table": {
+      "size": "0.8",
+      "color": "WH",
+      "circuit": "1525",
+      "function": "Clutch Pressure Control Solenoid Valve 1 High Control"
+     }
+    },
+    {
+     "pin": "18",
+     "left_table": {
+      "size": "0.35",
+      "color": "OG/BK",
+      "circuit": "1230",
+      "function": "Automatic Transmission Input Speed Sensor High Signal"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "YE",
+      "circuit": "1230",
+      "function": "Automatic Transmission Input Speed Sensor High Signal"
+     }
+    },
+    {
+     "pin": "19",
+     "left_table": {
+      "size": "0.35",
+      "color": "GY",
+      "circuit": "773",
+      "function": "Transmission Range Switch Signal C"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "BU",
+      "circuit": "773",
+      "function": "Transmission Range Switch Signal C"
+     }
+    },
+    {
+     "pin": "20",
+     "left_table": {
+      "size": "0.35",
+      "color": "BN",
+      "circuit": "418",
+      "function": "Torque Convertor Clutch PWM Solenoid Valve Control"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "YE",
+      "circuit": "418",
+      "function": "Torque Convertor Clutch PWM Solenoid Valve Control"
+     }
+    }
+   ]
+  },
+  {
+   "id": "X120",
+   "name": "X120 Instrument Panel Body Harness to the Forward Lamp Harness",
+   "table_title": "X120 Instrument Panel Body Harness to the Forward Lamp Harness",
+   "kind": "inline",
+   "applicability": "All (rows tagged LNF / JL9 as shown)",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Connectors%20By%20Number/X100%20-%20X199/X120/",
+   "duplicate_page_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Multiple%20Junction%20Connector/X100%20-%20X199/X120/",
+   "image_ids": [
+    "983046332",
+    "983050301",
+    "983055743"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/983046332/",
+    "https://charm.li/images/DM16Q313/gm160/983050301/",
+    "https://charm.li/images/DM16Q313/gm160/983055743/"
+   ],
+   "sides_note": "The source table has two side-by-side column groups (Pin/Wire/Circuit/Function twice) and two face drawings with two 'Connector Part Information' blocks (left and right). The source does NOT label which group/drawing belongs to which harness; they are recorded here as left_table/right_table and halves.left/halves.right exactly as laid out. Both column groups are identical row-for-row in this table.",
+   "halves": {
+    "left": {
+     "part_info": {
+      "oem": "15326084",
+      "service": "15306348",
+      "description": "16-Way F GT 150 280 Series Sealed 4.0 5.8 (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "A, B, C, D, E, F, G, H, J, K, L, M, N, P, R, S",
+        "terminal_tray": "12191819/8",
+        "core_insulation_crimp": "E/A",
+        "release_tool_test_probe": "15315247/J-35616-2A (GY)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Left drawing: latch on top; two rows of 8 cavities. A = top row left end, H = top row right end; S = bottom row left end, J = bottom row right end.",
+      "rows": 2,
+      "cols": 8,
+      "callouts": {
+       "A": "top row left end",
+       "H": "top row right end",
+       "S": "bottom row left end",
+       "J": "bottom row right end"
+      },
+      "side_caption": null
+     }
+    },
+    "right": {
+     "part_info": {
+      "oem": "15326085",
+      "service": "15306122",
+      "description": "16-Way M GT 150 280 Series Sealed 4.0 5.8 (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "A, B, C, D, E, F, G, H, J, K, L, M, N, P, R, S",
+        "terminal_tray": "15326269/19",
+        "core_insulation_crimp": "E/4",
+        "release_tool_test_probe": "15315247/J-35616-3 (GY)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Right drawing: two rows of 8. H = top row left end, A = top row right end; J = bottom row left end, S = bottom row right end (mirror of left).",
+      "rows": 2,
+      "cols": 8,
+      "callouts": {
+       "H": "top row left end",
+       "A": "top row right end",
+       "J": "bottom row left end",
+       "S": "bottom row right end"
+      },
+      "side_caption": null
+     }
+    }
+   },
+   "pins": [
+    {
+     "pin": "A",
+     "left_table": {
+      "size": "0.5",
+      "color": "PK/BK",
+      "circuit": "6434",
+      "function": "Can Bus High Serial Data (LNF)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "PK/BK",
+      "circuit": "6434",
+      "function": "Can Bus High Serial Data (LNF)"
+     }
+    },
+    {
+     "pin": "B",
+     "left_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "884",
+      "function": "Left Rear Wheel Speed Sensor Signal (JL9)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "884",
+      "function": "Left Rear Wheel Speed Sensor Signal (JL9)"
+     }
+    },
+    {
+     "pin": "C",
+     "left_table": {
+      "size": "0.5",
+      "color": "OG",
+      "circuit": "885",
+      "function": "Low Reference (JL9)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "OG",
+      "circuit": "885",
+      "function": "Low Reference (JL9)"
+     }
+    },
+    {
+     "pin": "D",
+     "left_table": {
+      "size": "0.5",
+      "color": "BN",
+      "circuit": "882",
+      "function": "Right Rear Wheel Speed Sensor Signal (JL9)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "BN",
+      "circuit": "882",
+      "function": "Right Rear Wheel Speed Sensor Signal (JL9)"
+     }
+    },
+    {
+     "pin": "E",
+     "left_table": {
+      "size": "0.5",
+      "color": "WH",
+      "circuit": "883",
+      "function": "Low Reference (JL9)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "WH",
+      "circuit": "883",
+      "function": "Low Reference (JL9)"
+     }
+    },
+    {
+     "pin": "F",
+     "left_table": {
+      "size": "0.5",
+      "color": "TN/BK",
+      "circuit": "2500",
+      "function": "High Speed GMLAN Serial Data (+)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "TN/BK",
+      "circuit": "2500",
+      "function": "High Speed GMLAN Serial Data (+)"
+     }
+    },
+    {
+     "pin": "G",
+     "left_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "2501",
+      "function": "High Speed GMLAN Serial Data (-)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "2501",
+      "function": "High Speed GMLAN Serial Data (-)"
+     }
+    },
+    {
+     "pin": "H",
+     "left_table": {
+      "size": "0.5",
+      "color": "D-GN",
+      "circuit": "2087",
+      "function": "Combined Vehicle Inertial Sensor Supply Voltage (LNF)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "D-GN",
+      "circuit": "2087",
+      "function": "Combined Vehicle Inertial Sensor Supply Voltage (LNF)"
+     }
+    },
+    {
+     "pin": "J",
+     "left_table": {
+      "size": "0.5",
+      "color": "L-BU",
+      "circuit": "2088",
+      "function": "Low Reference (LNF)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "L-BU",
+      "circuit": "2088",
+      "function": "Low Reference (LNF)"
+     }
+    },
+    {
+     "pin": "K",
+     "left_table": {
+      "size": "0.5",
+      "color": "TN/BK",
+      "circuit": "2500",
+      "function": "High Speed GMLAN Serial Data (+)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "TN/BK",
+      "circuit": "2500",
+      "function": "High Speed GMLAN Serial Data (+)"
+     }
+    },
+    {
+     "pin": "L",
+     "left_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "2501",
+      "function": "High Speed GMLAN Serial Data (-)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "2501",
+      "function": "High Speed GMLAN Serial Data (-)"
+     }
+    },
+    {
+     "pin": "M",
+     "left_table": {
+      "size": "0.5",
+      "color": "YE/BK",
+      "circuit": "2160",
+      "function": "Front End Discriminating Sensor Signal"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "YE/BK",
+      "circuit": "2160",
+      "function": "Front End Discriminating Sensor Signal"
+     }
+    },
+    {
+     "pin": "N",
+     "left_table": {
+      "size": "0.5",
+      "color": "GY",
+      "circuit": "5600",
+      "function": "Low Reference"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "GY",
+      "circuit": "5600",
+      "function": "Low Reference"
+     }
+    },
+    {
+     "pin": "P",
+     "left_table": {
+      "size": "0.5",
+      "color": "YE",
+      "circuit": "1834",
+      "function": "Forward Discriminating Sensor Signal"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "YE",
+      "circuit": "1834",
+      "function": "Forward Discriminating Sensor Signal"
+     }
+    },
+    {
+     "pin": "R",
+     "left_table": {
+      "size": "0.5",
+      "color": "TN/OG",
+      "circuit": "5045",
+      "function": "Low Reference"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "TN/OG",
+      "circuit": "5045",
+      "function": "Low Reference"
+     }
+    },
+    {
+     "pin": "S",
+     "left_table": {
+      "size": "0.5",
+      "color": "GY/BK",
+      "circuit": "6435",
+      "function": "Can Bus Low Serial Data (LNF)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "GY/BK",
+      "circuit": "6435",
+      "function": "Can Bus Low Serial Data (LNF)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "X122",
+   "name": "X122 Forward Lamp Harness to the Outside Air Temperature Sensor Harness (SKY)",
+   "table_title": "X122 Forward Lamp Harness to the Outside Air Temperature Sensor Harness (SKY)",
+   "kind": "inline",
+   "applicability": "SKY",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Connectors%20By%20Number/X100%20-%20X199/X122/",
+   "duplicate_page_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Multiple%20Junction%20Connector/X100%20-%20X199/X122/",
+   "image_ids": [
+    "983091437",
+    "983095248",
+    "983100194"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/983091437/",
+    "https://charm.li/images/DM16Q313/gm160/983095248/",
+    "https://charm.li/images/DM16Q313/gm160/983100194/"
+   ],
+   "sides_note": "The source table has two side-by-side column groups (Pin/Wire/Circuit/Function twice) and two face drawings with two 'Connector Part Information' blocks (left and right). The source does NOT label which group/drawing belongs to which harness; they are recorded here as left_table/right_table and halves.left/halves.right exactly as laid out.",
+   "halves": {
+    "left": {
+     "part_info": {
+      "oem": "12052641",
+      "service": "12052641",
+      "description": "2-Way F Metri-Pack 150 Series Sealed (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "all",
+        "terminal_tray": "See Terminal Repair Kit",
+        "core_insulation_crimp": "See Terminal Repair Kit",
+        "release_tool_test_probe": "See Terminal Repair Kit"
+       }
+      ]
+     },
+     "face": {
+      "description": "Left drawing: latch on top; 1 row x 2 cavities. A = left cavity, B = right cavity.",
+      "rows": 1,
+      "cols": 2,
+      "callouts": {
+       "A": "left",
+       "B": "right"
+      },
+      "side_caption": null
+     }
+    },
+    "right": {
+     "part_info": {
+      "oem": "12162000",
+      "service": "12167120",
+      "description": "2-Way F Metri-Pack 150 Series Sealed (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "all",
+        "terminal_tray": "See Terminal Repair Kit",
+        "core_insulation_crimp": "See Terminal Repair Kit",
+        "release_tool_test_probe": "See Terminal Repair Kit"
+       }
+      ],
+      "note": "Source prints '2-Way F' for this half too (both halves described as F); recorded as printed."
+     },
+     "face": {
+      "description": "Right drawing: 1 row x 2 cavities. B = left cavity, A = right cavity (mirror of left).",
+      "rows": 1,
+      "cols": 2,
+      "callouts": {
+       "B": "left",
+       "A": "right"
+      },
+      "side_caption": null
+     }
+    }
+   },
+   "pins": [
+    {
+     "pin": "A",
+     "left_table": {
+      "size": "0.5",
+      "color": "D-GN/WH",
+      "circuit": "636",
+      "function": "Ambient Air Temperature Sensor Signal"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "D-GN/WH",
+      "circuit": "636",
+      "function": "Ambient Air Temperature Sensor Signal"
+     }
+    },
+    {
+     "pin": "B",
+     "left_table": {
+      "size": "0.5",
+      "color": "YE",
+      "circuit": "61",
+      "function": "Low Reference"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "YE",
+      "circuit": "61",
+      "function": "Low Reference"
+     }
+    }
+   ]
+  },
+  {
+   "id": "X160",
+   "name": "X160 Engine Harness to the Fuel Injector Jumper Harness (LE5)",
+   "table_title": "X160 Engine Harness to the Fuel Injector Jumper Harness (LE5)",
+   "kind": "inline",
+   "applicability": "LE5 ONLY - not present on LNF (LNF uses X162). Transcribed because it was requested.",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Connectors%20By%20Number/X100%20-%20X199/X160/",
+   "duplicate_page_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Multiple%20Junction%20Connector/X100%20-%20X199/X160/",
+   "image_ids": [
+    "983494879",
+    "983499417",
+    "983504377"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/983494879/",
+    "https://charm.li/images/DM16Q313/gm160/983499417/",
+    "https://charm.li/images/DM16Q313/gm160/983504377/"
+   ],
+   "sides_note": "The source table has two side-by-side column groups (Pin/Wire/Circuit/Function twice) and two face drawings with two 'Connector Part Information' blocks (left and right). The source does NOT label which group/drawing belongs to which harness; they are recorded here as left_table/right_table and halves.left/halves.right exactly as laid out.",
+   "halves": {
+    "left": {
+     "part_info": {
+      "oem": "15326835",
+      "service": "88986452",
+      "description": "8-Way F GT 150 Series Sealed 4.0 (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "all",
+        "terminal_tray": "See Terminal Repair Kit",
+        "core_insulation_crimp": "See Terminal Repair Kit",
+        "release_tool_test_probe": "See Terminal Repair Kit"
+       }
+      ]
+     },
+     "face": {
+      "description": "Left drawing: latch on top; two rows of 4. D = top row left end, A = top row right end; H = bottom row left end, E = bottom row right end.",
+      "rows": 2,
+      "cols": 4,
+      "callouts": {
+       "D": "top-left",
+       "A": "top-right",
+       "H": "bottom-left",
+       "E": "bottom-right"
+      },
+      "side_caption": null
+     }
+    },
+    "right": {
+     "part_info": {
+      "oem": "15326840",
+      "service": "See Catalog",
+      "description": "8-Way M GT 150 Series Sealed 4.0 (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "all",
+        "terminal_tray": "See Terminal Repair Kit",
+        "core_insulation_crimp": "See Terminal Repair Kit",
+        "release_tool_test_probe": "See Terminal Repair Kit"
+       }
+      ]
+     },
+     "face": {
+      "description": "Right drawing: two rows of 4. A = top-left, D = top-right; E = bottom-left, H = bottom-right (mirror of left).",
+      "rows": 2,
+      "cols": 4,
+      "callouts": {
+       "A": "top-left",
+       "D": "top-right",
+       "E": "bottom-left",
+       "H": "bottom-right"
+      },
+      "side_caption": null
+     }
+    }
+   },
+   "pins": [
+    {
+     "pin": "A",
+     "left_table": {
+      "size": "0.5",
+      "color": "BK",
+      "circuit": "1744",
+      "function": "Fuel Injector 1 Control"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "BK",
+      "circuit": "1744",
+      "function": "Fuel Injector 1 Control"
+     }
+    },
+    {
+     "pin": "B",
+     "left_table": {
+      "size": "0.5",
+      "color": "L-GN/BK",
+      "circuit": "1745",
+      "function": "Fuel Injector 2 Control"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "L-GN/BK",
+      "circuit": "1745",
+      "function": "Fuel Injector 2 Control"
+     }
+    },
+    {
+     "pin": "C",
+     "left_table": {
+      "size": "0.5",
+      "color": "PK/BK",
+      "circuit": "1746",
+      "function": "Fuel Injector 3 Control"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "PK/BK",
+      "circuit": "1746",
+      "function": "Fuel Injector 3 Control"
+     }
+    },
+    {
+     "pin": "D",
+     "left_table": {
+      "size": "0.5",
+      "color": "L-BU/BK",
+      "circuit": "844",
+      "function": "Fuel Injector 4 Control"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "BU/BK",
+      "circuit": "844",
+      "function": "Fuel Injector 4 Control"
+     }
+    },
+    {
+     "pin": "E",
+     "left_table": {
+      "size": "0.8",
+      "color": "PK/BK",
+      "circuit": "5292",
+      "function": "Ignition 1 Voltage"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "PK",
+      "circuit": "139",
+      "function": "Ignition 1 Voltage"
+     }
+    },
+    {
+     "pin": "F",
+     "left_table": {
+      "size": "0.35",
+      "color": "OG/BK",
+      "circuit": "469",
+      "function": "Low Reference"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "OG/BK",
+      "circuit": "469",
+      "function": "Low Reference"
+     }
+    },
+    {
+     "pin": "G",
+     "left_table": {
+      "size": "0.35",
+      "color": "L-GN",
+      "circuit": "432",
+      "function": "Manifold Absolute Pressure Sensor Signal"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "L-GN",
+      "circuit": "432",
+      "function": "Manifold Absolute Pressure Sensor Signal"
+     }
+    },
+    {
+     "pin": "H",
+     "left_table": {
+      "size": "0.35",
+      "color": "GY",
+      "circuit": "2704",
+      "function": "5-Volt Reference"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "GY",
+      "circuit": "2704",
+      "function": "5-Volt Reference"
+     }
+    }
+   ]
+  },
+  {
+   "id": "X162",
+   "name": "X162 Engine Harness to the Fuel Injector Jumper Harness (LNF)",
+   "table_title": "X162 Engine Harness to the Fuel Injector Jumper Harness (LNF)",
+   "kind": "inline",
+   "applicability": "LNF",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Connectors%20By%20Number/X100%20-%20X199/X162/",
+   "duplicate_page_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Multiple%20Junction%20Connector/X100%20-%20X199/X162/",
+   "image_ids": [
+    "983734080",
+    "983739533",
+    "983744538"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/983734080/",
+    "https://charm.li/images/DM16Q313/gm160/983739533/",
+    "https://charm.li/images/DM16Q313/gm160/983744538/"
+   ],
+   "sides_note": "The source table has two side-by-side column groups (Pin/Wire/Circuit/Function twice) and two face drawings with two 'Connector Part Information' blocks (left and right). The source does NOT label which group/drawing belongs to which harness; they are recorded here as left_table/right_table and halves.left/halves.right exactly as laid out. Left-table colors match the ECM X1 engine-harness colors (except pin 8, see note); right-table injector wires are all TN and the sensor wires all GY.",
+   "halves": {
+    "left": {
+     "part_info": {
+      "oem": "33472-1216",
+      "service": "See Catalog",
+      "description": "12-Way F Sealed (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "See Terminal Repair Kit",
+        "terminal_tray": "See Terminal Repair Kit",
+        "core_insulation_crimp": "See Terminal Repair Kit",
+        "release_tool_test_probe": "See Terminal Repair Kit"
+       }
+      ]
+     },
+     "face": {
+      "description": "Left drawing: latch on top; two rows of 6. 6 = top row left end, 1 = top row right end; 12 = bottom row left end, 7 = bottom row right end.",
+      "rows": 2,
+      "cols": 6,
+      "callouts": {
+       "6": "top-left",
+       "1": "top-right",
+       "12": "bottom-left",
+       "7": "bottom-right"
+      },
+      "side_caption": null
+     }
+    },
+    "right": {
+     "part_info": {
+      "oem": "33482-1206",
+      "service": "See Catalog",
+      "description": "12-Way M Sealed (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "all",
+        "terminal_tray": "See Terminal Repair Kit",
+        "core_insulation_crimp": "See Terminal Repair Kit",
+        "release_tool_test_probe": "See Terminal Repair Kit"
+       }
+      ]
+     },
+     "face": {
+      "description": "Right drawing: two rows of 6 blade terminals with two keying bosses between the rows. 1 = top-left, 6 = top-right; 7 = bottom-left, 12 = bottom-right (mirror of left).",
+      "rows": 2,
+      "cols": 6,
+      "callouts": {
+       "1": "top-left",
+       "6": "top-right",
+       "7": "bottom-left",
+       "12": "bottom-right"
+      },
+      "side_caption": null
+     }
+    }
+   },
+   "pins": [
+    {
+     "pin": "1",
+     "left_table": {
+      "size": "1.0",
+      "color": "BN",
+      "circuit": "4801",
+      "function": "Direct Fuel Injector (DFI) High Voltage Control Cylinder 1"
+     },
+     "right_table": {
+      "size": "1.0",
+      "color": "TN",
+      "circuit": "4801",
+      "function": "Direct Fuel Injector (DFI) High Voltage Control Cylinder 1"
+     }
+    },
+    {
+     "pin": "2",
+     "left_table": {
+      "size": "1.0",
+      "color": "D-BU",
+      "circuit": "4802",
+      "function": "Direct Fuel Injector (DFI) High Voltage Control Cylinder 2"
+     },
+     "right_table": {
+      "size": "1.0",
+      "color": "TN",
+      "circuit": "4802",
+      "function": "Direct Fuel Injector (DFI) High Voltage Control Cylinder 2"
+     }
+    },
+    {
+     "pin": "3",
+     "left_table": {
+      "size": "1.0",
+      "color": "D-GN",
+      "circuit": "4803",
+      "function": "Direct Fuel Injector (DFI) High Voltage Control Cylinder 3"
+     },
+     "right_table": {
+      "size": "1.0",
+      "color": "TN",
+      "circuit": "4803",
+      "function": "Direct Fuel Injector (DFI) High Voltage Control Cylinder 3"
+     }
+    },
+    {
+     "pin": "4",
+     "left_table": {
+      "size": "1.0",
+      "color": "L-BU",
+      "circuit": "4804",
+      "function": "Direct Fuel Injector (DFI) High Voltage Control Cylinder 4"
+     },
+     "right_table": {
+      "size": "1.0",
+      "color": "TN",
+      "circuit": "4804",
+      "function": "Direct Fuel Injector (DFI) High Voltage Control Cylinder 4"
+     }
+    },
+    {
+     "pin": "5",
+     "left_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "808",
+      "function": "Low Reference"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "GY",
+      "circuit": "808",
+      "function": "Low Reference"
+     }
+    },
+    {
+     "pin": "6",
+     "left_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     },
+     "right_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     }
+    },
+    {
+     "pin": "7",
+     "left_table": {
+      "size": "1.0",
+      "color": "BN/WH",
+      "circuit": "4901",
+      "function": "Direct Fuel Injector (DFI) High Voltage Supply Cylinder 1"
+     },
+     "right_table": {
+      "size": "1.0",
+      "color": "TN",
+      "circuit": "4901",
+      "function": "Direct Fuel Injector (DFI) High Voltage Supply Cylinder 1"
+     }
+    },
+    {
+     "pin": "8",
+     "left_table": {
+      "size": "1.0",
+      "color": "D-BU",
+      "circuit": "4902",
+      "function": "Direct Fuel Injector (DFI) High Voltage Supply Cylinder 2"
+     },
+     "right_table": {
+      "size": "1.0",
+      "color": "TN",
+      "circuit": "4902",
+      "function": "Direct Fuel Injector (DFI) High Voltage Supply Cylinder 2"
+     },
+     "note": "Left table prints 1.0 D-BU for circuit 4902, but ECM X1 pin 29 prints 1.0 D-BU/WH for 4902. Recorded as printed; source discrepancy."
+    },
+    {
+     "pin": "9",
+     "left_table": {
+      "size": "1.0",
+      "color": "D-GN/WH",
+      "circuit": "4903",
+      "function": "Direct Fuel Injector (DFI) High Voltage Supply Cylinder 3"
+     },
+     "right_table": {
+      "size": "1.0",
+      "color": "TN",
+      "circuit": "4903",
+      "function": "Direct Fuel Injector (DFI) High Voltage Supply Cylinder 3"
+     }
+    },
+    {
+     "pin": "10",
+     "left_table": {
+      "size": "1.0",
+      "color": "L-BU/WH",
+      "circuit": "4904",
+      "function": "Direct Fuel Injector (DFI) High Voltage Supply Cylinder 4"
+     },
+     "right_table": {
+      "size": "1.0",
+      "color": "TN",
+      "circuit": "4904",
+      "function": "Direct Fuel Injector (DFI) High Voltage Supply Cylinder 4"
+     }
+    },
+    {
+     "pin": "11",
+     "left_table": {
+      "size": "0.5",
+      "color": "GY",
+      "circuit": "598",
+      "function": "5-Volt Reference 1"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "GY",
+      "circuit": "598",
+      "function": "5-Volt Reference 1"
+     }
+    },
+    {
+     "pin": "12",
+     "left_table": {
+      "size": "0.5",
+      "color": "YE",
+      "circuit": "2918",
+      "function": "Fuel Rail Pressure Sensor Signal"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "GY",
+      "circuit": "2918",
+      "function": "Fuel Rail Pressure Sensor Signal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "X207",
+   "name": "X207 Instrument Panel Body Harness to the Console Harness (M82)",
+   "table_title": "X207 Instrument Panel Body Harness to the Console Harness (M82)",
+   "kind": "inline",
+   "applicability": "M82 (automatic) - shifter/PRNDL/shift-lock circuits; included as automatic-transmission powertrain-adjacent",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Connectors%20By%20Number/X200%20-%20X299/X207/",
+   "duplicate_page_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Multiple%20Junction%20Connector/X200%20-%20X299/X207/",
+   "image_ids": [
+    "984667342",
+    "984670316",
+    "984674730"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/984667342/",
+    "https://charm.li/images/DM16Q313/gm160/984670316/",
+    "https://charm.li/images/DM16Q313/gm160/984674730/"
+   ],
+   "sides_note": "The source table has two side-by-side column groups (Pin/Wire/Circuit/Function twice) and two face drawings with two 'Connector Part Information' blocks (left and right). The source does NOT label which group/drawing belongs to which harness; they are recorded here as left_table/right_table and halves.left/halves.right exactly as laid out.",
+   "halves": {
+    "left": {
+     "part_info": {
+      "oem": "E-3581-001",
+      "service": "See Catalog",
+      "description": "12-Way F 1.5 Series (NA)",
+      "terminal_part_info": [
+       {
+        "pins": "all",
+        "terminal_tray": "7116-4100-08/9",
+        "core_insulation_crimp": "E/C",
+        "release_tool_test_probe": "12094430/J-35616-2A (GY)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Left drawing: tall narrow housing, latch at top; two vertical columns of 6 (right column offset slightly lower). 2 = left column top, 1 = right column top; 12 = left column bottom, 11 = right column bottom.",
+      "rows": 6,
+      "cols": 2,
+      "callouts": {
+       "2": "left column top",
+       "1": "right column top",
+       "12": "left column bottom",
+       "11": "right column bottom"
+      },
+      "side_caption": null
+     }
+    },
+    "right": {
+     "part_info": {
+      "oem": "E-3584-003",
+      "service": "88988763",
+      "description": "12-Way M 1.5 Series (NA)",
+      "terminal_part_info": [
+       {
+        "pins": "all",
+        "terminal_tray": "7114-4100-08/9",
+        "core_insulation_crimp": "E/C",
+        "release_tool_test_probe": "15315247/J-35616-3 (GY)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Right drawing: two vertical columns of 6. 1 = left column top, 2 = right column top; 11 = left column bottom, 12 = right column bottom (mirror of left).",
+      "rows": 6,
+      "cols": 2,
+      "callouts": {
+       "1": "left column top",
+       "2": "right column top",
+       "11": "left column bottom",
+       "12": "right column bottom"
+      },
+      "side_caption": null
+     }
+    }
+   },
+   "pins": [
+    {
+     "pin": "1",
+     "left_table": {
+      "size": "0.35",
+      "color": "L-GN/WH",
+      "circuit": "5984",
+      "function": "PRNDL Signal D"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "L-GN/WH",
+      "circuit": "5984",
+      "function": "PRNDL Signal D"
+     }
+    },
+    {
+     "pin": "2",
+     "left_table": {
+      "size": "0.35",
+      "color": "OG/BK",
+      "circuit": "5983",
+      "function": "PRNDL Signal C"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "OG/BK",
+      "circuit": "5983",
+      "function": "PRNDL Signal C"
+     }
+    },
+    {
+     "pin": "3",
+     "left_table": {
+      "size": "0.35",
+      "color": "PK/BK",
+      "circuit": "5982",
+      "function": "PRNDL Signal B"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "PK/BK",
+      "circuit": "5982",
+      "function": "PRNDL Signal B"
+     }
+    },
+    {
+     "pin": "4",
+     "left_table": {
+      "size": "0.35",
+      "color": "PU/WH",
+      "circuit": "5981",
+      "function": "PRNDL Signal A"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "PU/WH",
+      "circuit": "5981",
+      "function": "PRNDL Signal A"
+     }
+    },
+    {
+     "pin": "5",
+     "left_table": {
+      "size": "0.35",
+      "color": "GY",
+      "circuit": "8",
+      "function": "Instrument Panel Lamp Supply Voltage"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "GY",
+      "circuit": "8",
+      "function": "Instrument Panel Lamp Supply Voltage"
+     }
+    },
+    {
+     "pin": "6",
+     "left_table": {
+      "size": "0.35",
+      "color": "BN",
+      "circuit": "4",
+      "function": "Accessory Voltage"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "BN",
+      "circuit": "4",
+      "function": "Accessory Voltage"
+     }
+    },
+    {
+     "pin": "7",
+     "left_table": {
+      "size": "0.35",
+      "color": "D-GN/WH",
+      "circuit": "1135",
+      "function": "A/T Shift Lock Control Solenoid Supply Voltage"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "D-GN/WH",
+      "circuit": "1135",
+      "function": "A/T Shift Lock Control Solenoid Supply Voltage"
+     }
+    },
+    {
+     "pin": "8",
+     "left_table": {
+      "size": "0.35",
+      "color": "BK/WH",
+      "circuit": "651",
+      "function": "Ground"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "BK/WH",
+      "circuit": "651",
+      "function": "Ground"
+     }
+    },
+    {
+     "pin": "9",
+     "left_table": {
+      "size": "0.35",
+      "color": "BN",
+      "circuit": "550",
+      "function": "Ground"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "BK",
+      "circuit": "550",
+      "function": "Ground"
+     }
+    },
+    {
+     "pin": "10",
+     "left_table": {
+      "size": "0.5",
+      "color": "BU",
+      "circuit": "1932",
+      "function": "Ignition Lock Cylinder Control Actuator Signal"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "D-GN/WH",
+      "circuit": "1932",
+      "function": "Ignition Lock Cylinder Control Actuator Signal"
+     }
+    },
+    {
+     "pin": "11-12",
+     "left_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     },
+     "right_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     }
+    }
+   ]
+  },
+  {
+   "id": "X400",
+   "name": "X400 Instrument Panel Body Harness to the Rear Lamp Harness",
+   "table_title": "X400 Instrument Panel Body Harness to the Rear Lamp Harness",
+   "kind": "inline",
+   "applicability": "All. Included because it carries circuits 24 (Backup Lamp Supply Voltage) and 20 (Stop Lamp Supply Voltage), which also appear on ECM X2-18 and X2-52 (MA5).",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Connectors%20By%20Number/X400%20-%20X499/X400/",
+   "duplicate_page_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Multiple%20Junction%20Connector/X400%20-%20X499/X400/",
+   "image_ids": [
+    "988007144",
+    "988010438",
+    "988017110"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/988007144/",
+    "https://charm.li/images/DM16Q313/gm160/988010438/",
+    "https://charm.li/images/DM16Q313/gm160/988017110/"
+   ],
+   "sides_note": "The source table has two side-by-side column groups (Pin/Wire/Circuit/Function twice) and two face drawings with two 'Connector Part Information' blocks (left and right). The source does NOT label which group/drawing belongs to which harness; they are recorded here as left_table/right_table and halves.left/halves.right exactly as laid out.",
+   "halves": {
+    "left": {
+     "part_info": {
+      "oem": "E-3166-000",
+      "service": "88988062",
+      "description": "4-Way F (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "1, 3",
+        "terminal_tray": "7116-4103-08/9",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "12094430/J-35616-2A (GY)"
+       },
+       {
+        "pins": "2, 4",
+        "terminal_tray": "7116-4102-08/9",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "12094430/J-35616-2A (GY)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Left drawing: 1 row of 4 cavities with the numbers printed inside the cavities: 1, 2, 3, 4 from left to right; latch housing drawn at the BOTTOM. No 3D thumbnail.",
+      "rows": 1,
+      "cols": 4,
+      "callouts": {
+       "1": "left end",
+       "2": "2nd from left",
+       "3": "3rd from left",
+       "4": "right end"
+      },
+      "side_caption": null
+     }
+    },
+    "right": {
+     "part_info": {
+      "oem": "E-5345-002",
+      "service": "88988064",
+      "description": "4-Way M 1.5 Series (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "1",
+        "terminal_tray": "7114-4103-08/9",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "12094430/J-35616-3 (GY)"
+       },
+       {
+        "pins": "2, 3, 4",
+        "terminal_tray": "7114-4102-08/9",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "12094430/J-35616-3 (GY)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Right drawing: 1 row of 4 blade terminals, latch on top. 1 = left end, 4 = right end.",
+      "rows": 1,
+      "cols": 4,
+      "callouts": {
+       "1": "left end",
+       "4": "right end"
+      },
+      "side_caption": null
+     }
+    },
+    "note": "Unlike every other pair, the two halves are NOT drawn as mirror images: both show 1 at left and 4 at right (but the left drawing has its latch at the bottom and the right at the top). Do not assume orientation for X400 without checking the part."
+   },
+   "pins": [
+    {
+     "pin": "1",
+     "left_table": {
+      "size": "0.8",
+      "color": "BK",
+      "circuit": "750",
+      "function": "Ground"
+     },
+     "right_table": {
+      "size": "0.8",
+      "color": "BK",
+      "circuit": "750",
+      "function": "Ground"
+     }
+    },
+    {
+     "pin": "2",
+     "left_table": {
+      "size": "0.5",
+      "color": "BN",
+      "circuit": "9",
+      "function": "Tail/License Park Lamps Supply Voltage"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "BN",
+      "circuit": "9",
+      "function": "Tail/License Park Lamps Supply Voltage"
+     }
+    },
+    {
+     "pin": "3",
+     "left_table": {
+      "size": "0.8",
+      "color": "L-GN",
+      "circuit": "24",
+      "function": "Backup Lamp Supply Voltage"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "L-GN",
+      "circuit": "24",
+      "function": "Backup Lamp Supply Voltage"
+     }
+    },
+    {
+     "pin": "4",
+     "left_table": {
+      "size": "0.5",
+      "color": "L-BU",
+      "circuit": "20",
+      "function": "Stop Lamp Supply Voltage"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "L-BU",
+      "circuit": "20",
+      "function": "Stop Lamp Supply Voltage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "X401",
+   "name": "X401 Instrument Panel Body Harness to Digital Radio Receiver (U2K)",
+   "table_title": "X401 Instrument Panel Body Harness to Digital Radio Receiver (U2K)",
+   "kind": "inline",
+   "applicability": "U2K only. Included only because it carries a serial data circuit (Low Speed GMLAN 5060); not an engine circuit.",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Connectors%20By%20Number/X400%20-%20X499/X401/",
+   "duplicate_page_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Multiple%20Junction%20Connector/X400%20-%20X499/X401/",
+   "image_ids": [
+    "988179379",
+    "988182751",
+    "988187453"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/988179379/",
+    "https://charm.li/images/DM16Q313/gm160/988182751/",
+    "https://charm.li/images/DM16Q313/gm160/988187453/"
+   ],
+   "sides_note": "The source table has two side-by-side column groups (Pin/Wire/Circuit/Function twice) and two face drawings with two 'Connector Part Information' blocks (left and right). The source does NOT label which group/drawing belongs to which harness; they are recorded here as left_table/right_table and halves.left/halves.right exactly as laid out.",
+   "halves": {
+    "left": {
+     "part_info": {
+      "oem": "15326924",
+      "service": "15306174",
+      "description": "8-Way F GT 280 (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "A, B, C, D, E, F, G",
+        "terminal_tray": "15304711/8",
+        "core_insulation_crimp": "E/A",
+        "release_tool_test_probe": "15315247/J-35616-4A (PU)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Left drawing: latch on top; two rows of 4. D = top-left, A = top-right; H = bottom-left, E = bottom-right.",
+      "rows": 2,
+      "cols": 4,
+      "callouts": {
+       "D": "top-left",
+       "A": "top-right",
+       "H": "bottom-left",
+       "E": "bottom-right"
+      },
+      "side_caption": null
+     }
+    },
+    "right": {
+     "part_info": {
+      "oem": "15326928",
+      "service": "88988064",
+      "description": "8-Way M GT 280 (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "all",
+        "terminal_tray": "See Terminal Repair Kit",
+        "core_insulation_crimp": "See Terminal Repair Kit",
+        "release_tool_test_probe": "See Terminal Repair Kit"
+       }
+      ]
+     },
+     "face": {
+      "description": "Right drawing: two rows of 4 with three small features between the rows. A = top-left, D = top-right; E = bottom-left, H = bottom-right (mirror of left).",
+      "rows": 2,
+      "cols": 4,
+      "callouts": {
+       "A": "top-left",
+       "D": "top-right",
+       "E": "bottom-left",
+       "H": "bottom-right"
+      },
+      "side_caption": null
+     }
+    }
+   },
+   "pins": [
+    {
+     "pin": "A",
+     "left_table": {
+      "size": "0.5",
+      "color": "BN/WH",
+      "circuit": "367",
+      "function": "Left Audio Signal (+) (UQ3)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "BN/WH",
+      "circuit": "367",
+      "function": "Left Audio Signal (+)"
+     }
+    },
+    {
+     "pin": "B",
+     "left_table": {
+      "size": "0.5",
+      "color": "D-GN/WH",
+      "circuit": "368",
+      "function": "Right Audio Signal (+) (UQ3)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "D-GN/WH",
+      "circuit": "368",
+      "function": "Right Audio Signal (+)"
+     }
+    },
+    {
+     "pin": "C",
+     "left_table": {
+      "size": "0.35",
+      "color": "L-GN/RD",
+      "circuit": "5060",
+      "function": "Low Speed GM LAN Serial Data"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "D-GN",
+      "circuit": "5060",
+      "function": "Low Speed GM LAN Serial Data"
+     }
+    },
+    {
+     "pin": "D",
+     "left_table": {
+      "size": "0.5",
+      "color": "BK/WH",
+      "circuit": "551",
+      "function": "Ground"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "BK/WH",
+      "circuit": "551",
+      "function": "Ground"
+     }
+    },
+    {
+     "pin": "E",
+     "left_table": {
+      "size": "0.5",
+      "color": "TN/WH",
+      "circuit": "372",
+      "function": "Audio Common (UQ3)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "TN/WH",
+      "circuit": "372",
+      "function": "Audio Common"
+     }
+    },
+    {
+     "pin": "F",
+     "left_table": {
+      "size": "0.35",
+      "color": "BK",
+      "circuit": "814",
+      "function": "Drain"
+     },
+     "right_table": {
+      "size": "0.35",
+      "color": "BK",
+      "circuit": "814",
+      "function": "Drain"
+     }
+    },
+    {
+     "pin": "G",
+     "left_table": {
+      "size": "0.5",
+      "color": "RD/WH",
+      "circuit": "1340",
+      "function": "Battery Positive Voltage"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "RD/WH",
+      "circuit": "1340",
+      "function": "Battery Positive Voltage"
+     }
+    },
+    {
+     "pin": "H",
+     "left_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     },
+     "right_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     }
+    }
+   ]
+  },
+  {
+   "id": "X406",
+   "name": "X406 Instrument Panel Body Harness to Chassis Harness",
+   "table_title": "X406 Instrument Panel Body Harness to Chassis Harness",
+   "kind": "inline",
+   "applicability": "All",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Connectors%20By%20Number/X400%20-%20X499/X406/",
+   "duplicate_page_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Multiple%20Junction%20Connector/X400%20-%20X499/X406/",
+   "image_ids": [
+    "988491079",
+    "988495997",
+    "988502785"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/988491079/",
+    "https://charm.li/images/DM16Q313/gm160/988495997/",
+    "https://charm.li/images/DM16Q313/gm160/988502785/"
+   ],
+   "sides_note": "The source table has two side-by-side column groups (Pin/Wire/Circuit/Function twice) and two face drawings with two 'Connector Part Information' blocks (left and right). The source does NOT label which group/drawing belongs to which harness; they are recorded here as left_table/right_table and halves.left/halves.right exactly as laid out. Both column groups identical in this table.",
+   "halves": {
+    "left": {
+     "part_info": {
+      "oem": "E-5225-001",
+      "service": "88988066",
+      "description": "8-Way F Sealed (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "1-3, 6-8",
+        "terminal_tray": "7116-4102-08/9",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "12094430/J-35616-2A (GY)"
+       },
+       {
+        "pins": "4",
+        "terminal_tray": "7116-4103-08/9",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "12094430/J-35616-2A (GY)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Left drawing: latch on top; two rows of 4 small cavities. 4 = top-left, 1 = top-right; 8 = bottom-left, 5 = bottom-right.",
+      "rows": 2,
+      "cols": 4,
+      "callouts": {
+       "4": "top-left",
+       "1": "top-right",
+       "8": "bottom-left",
+       "5": "bottom-right"
+      },
+      "side_caption": null
+     }
+    },
+    "right": {
+     "part_info": {
+      "oem": "E-5222-003",
+      "service": "88988067",
+      "description": "8-Way M Sealed (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "1-3, 6-8",
+        "terminal_tray": "7114-4102-08/9",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "12094430/J-35616-3 (GY)"
+       },
+       {
+        "pins": "4",
+        "terminal_tray": "7114-4103-08/9",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "12094430/J-35616-3 (GY)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Right drawing: two rows of 4 pins on a center insert, latch on top. 1 = top-left, 4 = top-right; 5 = bottom-left, 8 = bottom-right (mirror of left).",
+      "rows": 2,
+      "cols": 4,
+      "callouts": {
+       "1": "top-left",
+       "4": "top-right",
+       "5": "bottom-left",
+       "8": "bottom-right"
+      },
+      "side_caption": null
+     }
+    }
+   },
+   "pins": [
+    {
+     "pin": "1",
+     "left_table": {
+      "size": "0.5",
+      "color": "RD/WH",
+      "circuit": "140",
+      "function": "Battery Positive Voltage"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "RD/WH",
+      "circuit": "140",
+      "function": "Battery Positive Voltage"
+     }
+    },
+    {
+     "pin": "2",
+     "left_table": {
+      "size": "0.5",
+      "color": "WH",
+      "circuit": "1310",
+      "function": "Evaporative Emission Canister Vent Solenoid Control"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "WH",
+      "circuit": "1310",
+      "function": "Evaporative Emission Canister Vent Solenoid Control"
+     }
+    },
+    {
+     "pin": "3",
+     "left_table": {
+      "size": "0.5",
+      "color": "PU",
+      "circuit": "1589",
+      "function": "Fuel Level Sensor Signal"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "PU",
+      "circuit": "1589",
+      "function": "Fuel Level Sensor Signal"
+     }
+    },
+    {
+     "pin": "4",
+     "left_table": {
+      "size": "1.0",
+      "color": "GY",
+      "circuit": "120",
+      "function": "Fuel Pump Supply Voltage"
+     },
+     "right_table": {
+      "size": "1.0",
+      "color": "GY",
+      "circuit": "120",
+      "function": "Fuel Pump Supply Voltage"
+     }
+    },
+    {
+     "pin": "5",
+     "left_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     },
+     "right_table": {
+      "size": "-",
+      "color": "-",
+      "circuit": "-",
+      "function": "Not Used"
+     }
+    },
+    {
+     "pin": "6",
+     "left_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "2759",
+      "function": "Low Reference"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "2759",
+      "function": "Low Reference"
+     }
+    },
+    {
+     "pin": "7",
+     "left_table": {
+      "size": "0.5",
+      "color": "D-GN",
+      "circuit": "890",
+      "function": "Fuel Tank Pressure Sensor Signal"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "D-GN",
+      "circuit": "890",
+      "function": "Fuel Tank Pressure Sensor Signal"
+     }
+    },
+    {
+     "pin": "8",
+     "left_table": {
+      "size": "0.5",
+      "color": "GY",
+      "circuit": "2709",
+      "function": "5-Volt Reference 1"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "GY",
+      "circuit": "2709",
+      "function": "5-Volt Reference 1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "X408",
+   "name": "X408 Chassis Harness to Instrument Panel Body Harness",
+   "table_title": "X408 Chassis Harness to Instrument Panel Body Harness",
+   "kind": "inline",
+   "applicability": "All (wheel speed rows tagged JL9)",
+   "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Connectors%20By%20Number/X400%20-%20X499/X408/",
+   "duplicate_page_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Connector%20Views/Multiple%20Junction%20Connector/X400%20-%20X499/X408/",
+   "image_ids": [
+    "988133235",
+    "988138153",
+    "988144925"
+   ],
+   "image_urls": [
+    "https://charm.li/images/DM16Q313/gm160/988133235/",
+    "https://charm.li/images/DM16Q313/gm160/988138153/",
+    "https://charm.li/images/DM16Q313/gm160/988144925/"
+   ],
+   "sides_note": "The source table has two side-by-side column groups (Pin/Wire/Circuit/Function twice) and two face drawings with two 'Connector Part Information' blocks (left and right). The source does NOT label which group/drawing belongs to which harness; they are recorded here as left_table/right_table and halves.left/halves.right exactly as laid out.",
+   "halves": {
+    "left": {
+     "part_info": {
+      "oem": "E-5225-001",
+      "service": "88988066",
+      "description": "8-Way F Sealed (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "6-8",
+        "terminal_tray": "7116-4102-08/9",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "12094430/J-35616-2A (GY)"
+       },
+       {
+        "pins": "1-5",
+        "terminal_tray": "7116-4103-08/9",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "12094430/J-35616-2A (GY)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Left drawing: latch on top; two rows of 4 small cavities. 4 = top-left, 1 = top-right; 8 = bottom-left, 5 = bottom-right.",
+      "rows": 2,
+      "cols": 4,
+      "callouts": {
+       "4": "top-left",
+       "1": "top-right",
+       "8": "bottom-left",
+       "5": "bottom-right"
+      },
+      "side_caption": null
+     }
+    },
+    "right": {
+     "part_info": {
+      "oem": "E-5222-003",
+      "service": "88988067",
+      "description": "8-Way M Sealed (BK)",
+      "terminal_part_info": [
+       {
+        "pins": "2-6, 8",
+        "terminal_tray": "7114-4102-08/9",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "12094430/J-35616-3 (GY)"
+       },
+       {
+        "pins": "1, 7",
+        "terminal_tray": "7114-4103-08/9",
+        "core_insulation_crimp": "E/1",
+        "release_tool_test_probe": "12094430/J-35616-3 (GY)"
+       }
+      ]
+     },
+     "face": {
+      "description": "Right drawing: two rows of 4 pins on a center insert, latch on top. 1 = top-left, 4 = top-right; 5 = bottom-left, 8 = bottom-right (mirror of left).",
+      "rows": 2,
+      "cols": 4,
+      "callouts": {
+       "1": "top-left",
+       "4": "top-right",
+       "5": "bottom-left",
+       "8": "bottom-right"
+      },
+      "side_caption": null
+     }
+    }
+   },
+   "pins": [
+    {
+     "pin": "1",
+     "left_table": {
+      "size": "0.8",
+      "color": "BK",
+      "circuit": "750",
+      "function": "Ground"
+     },
+     "right_table": {
+      "size": "0.8",
+      "color": "BK",
+      "circuit": "750",
+      "function": "Ground"
+     }
+    },
+    {
+     "pin": "2",
+     "left_table": {
+      "size": "0.8",
+      "color": "TN",
+      "circuit": "884",
+      "function": "Left Rear Wheel Speed Sensor Signal (JL9)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "TN",
+      "circuit": "884",
+      "function": "Left Rear Wheel Speed Sensor Signal (JL9)"
+     }
+    },
+    {
+     "pin": "3",
+     "left_table": {
+      "size": "0.8",
+      "color": "OG",
+      "circuit": "885",
+      "function": "Low Reference (JL9)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "OG",
+      "circuit": "885",
+      "function": "Low Reference (JL9)"
+     }
+    },
+    {
+     "pin": "4",
+     "left_table": {
+      "size": "0.8",
+      "color": "BN",
+      "circuit": "882",
+      "function": "Right Rear Wheel Speed Sensor Signal (JL9)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "BN",
+      "circuit": "882",
+      "function": "Right Rear Wheel Speed Sensor Signal (JL9)"
+     }
+    },
+    {
+     "pin": "5",
+     "left_table": {
+      "size": "0.8",
+      "color": "WH",
+      "circuit": "883",
+      "function": "Low Reference (JL9)"
+     },
+     "right_table": {
+      "size": "0.5",
+      "color": "WH",
+      "circuit": "883",
+      "function": "Low Reference (JL9)"
+     }
+    },
+    {
+     "pin": "6",
+     "left_table": {
+      "size": "0.8",
+      "color": "YE",
+      "circuit": "18",
+      "function": "Left Rear Stop/Turn Lamp Supply Voltage"
+     },
+     "right_table": {
+      "size": "0.8",
+      "color": "YE",
+      "circuit": "18",
+      "function": "Left Rear Stop/Turn Lamp Supply Voltage"
+     }
+    },
+    {
+     "pin": "7",
+     "left_table": {
+      "size": "0.8",
+      "color": "BN",
+      "circuit": "9",
+      "function": "Left Tail Lamp Supply Voltage"
+     },
+     "right_table": {
+      "size": "0.8",
+      "color": "BN",
+      "circuit": "9",
+      "function": "Left Tail Lamp Supply Voltage"
+     }
+    },
+    {
+     "pin": "8",
+     "left_table": {
+      "size": "0.8",
+      "color": "D-GN",
+      "circuit": "19",
+      "function": "Right Rear Stop/Turn Lamp Supply Voltage"
+     },
+     "right_table": {
+      "size": "0.8",
+      "color": "D-GN",
+      "circuit": "19",
+      "function": "Right Rear Stop/Turn Lamp Supply Voltage"
+     }
+    }
+   ]
+  }
+ ],
+ "view_convention": {
+  "quote": "Frontprobe: \"Disconnect the connector and probe the terminals from the mating side (front) of the connector.\" Backprobe: \"Do not disconnect the connector and probe the terminals from the harness side (back) of the connector.\"",
+  "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Diagnostic%20Aids/General%20Electrical%20Diagnostic%20Procedures/Circuit%20Testing/Probing%20Electrical%20Connectors/",
+  "additional_quotes": [
+   {
+    "text": "Backprobe - Important: * Backprobe connector terminals only when specifically required in diagnostic procedures. * Do not backprobe a sealed (Weather Pack(R)) connector, less than a 280 series Metri-Pack connector, a Micro-Pack connector, or a flat wire (dock and lock) connector. * Backprobing can be a source of damage to connector terminals. Use care in order to avoid deforming the terminal, either by forcing the test probe too far into the cavity or by using too large of a test probe. * After backprobing any connector, inspect for terminal damage. If terminal damage is suspected, test for proper terminal contact.",
+    "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Diagnostic%20Aids/General%20Electrical%20Diagnostic%20Procedures/Circuit%20Testing/Probing%20Electrical%20Connectors/"
+   },
+   {
+    "text": "Refer to the J-35616 GM-Approved Terminal Test Kit label on the inside of the J-35616 GM-Approved Terminal Test Kit for the correct adapter along with the connector end view for terminal size.",
+    "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Diagrams/Diagnostic%20Aids/General%20Electrical%20Diagnostic%20Procedures/Circuit%20Testing/Using%20Connector%20Test%20Adapters/"
+   }
+  ],
+  "explicit_end_view_orientation_statement_found": false,
+  "pages_searched": [
+   "Diagrams/Diagram Information and Instructions/Electrical Symbols/ (incl. Harness Components symbol images 209918378, 209922275, 209926238)",
+   "Diagrams/Diagram Information and Instructions/General Electrical Diagnosis/",
+   "Diagrams/Diagram Information and Instructions/Master Electrical Schematic Icons/",
+   "Diagrams/Diagnostic Aids/Arrows and Symbols/",
+   "Diagrams/Diagnostic Aids/General Electrical Diagnostic Procedures/Circuit Testing/Probing Electrical Connectors/",
+   "Diagrams/Diagnostic Aids/General Electrical Diagnostic Procedures/Circuit Testing/Using Connector Test Adapters/",
+   "Diagrams/Diagnostic Aids/General Electrical Diagnostic Procedures/Circuit Testing/Testing for Intermittent Conditions and Poor Connections/",
+   "Diagrams/Diagnostic Aids/General Electrical Diagnostic Procedures/Connector Repairs/Connector Repairs/ and Bosch Connectors (ECM)/",
+   "Testing and Inspection/Initial Inspection and Diagnostic Overview/Diagnostic Procedure Instructions/",
+   "text search of ~2600 cached pages of this manual for 'viewed from', 'as viewed', 'face view', 'terminal side', 'mating side', 'harness side', 'looking into'"
+  ],
+  "captions_seen": {
+   "component_pages": "Section heading 'Component Connector End Views' (no statement of which side is shown).",
+   "inline_pages": "Section heading 'Inline Harness Connector End Views' (no statement of which side is shown).",
+   "elsewhere": "Some component entries are titled '... Wiring Harness Side' (e.g. 'Input Speed Sensor, Wiring Harness Side (M82)' on the Powertrain Management end-view page), i.e. GM names the harness-side connector, but still does not say face vs wire side."
+  },
+  "observation_not_quote": "INFERENCE, not stated by the manual: the drawings show the mating face of each connector (seal rings, latches/CPA, open terminal cavities, and on M halves the pin blades are visible), and for every inline pair except X400 the two halves' numbering is drawn as left-right mirror images, which is what two mating faces look like when each is viewed head-on. Under that reading, to draw a connector as seen from the wire/back side for backprobing, mirror the end view left-to-right (about the vertical axis), keeping the latch at the same top/bottom position. Verify against a real part before relying on it."
+ }
+}

@@ -1,0 +1,186 @@
+import './styles.css';
+import * as THREE from 'three';
+import { createScene, ENGINE_CENTER } from './render/scene.js';
+import { PartsView } from './render/partsView.js';
+import { applyExplode, stageLabel } from './render/explode.js';
+import { Running, sliderToRpm } from './render/running.js';
+import { PARTS } from './data/parts.js';
+import { renderSystems, renderInfo } from './ui/explore.js';
+import { setupSearch } from './ui/search.js';
+import { toast } from './ui/dom.js';
+import { createFlowMode } from './ui/flowMode.js';
+import { createWiringMode } from './ui/wiringMode.js';
+import { createDiagnoseMode } from './ui/diagnoseMode.js';
+import { createQuizMode } from './ui/quizMode.js';
+import { setupScanOverlay } from './render/scan.js';
+import WIRING from './data/generated/wiring.json';
+
+const host = document.getElementById('canvas-host');
+const left = document.getElementById('left');
+const right = document.getElementById('right');
+const ctx = createScene(host);
+const view = new PartsView(ctx, PARTS);
+for (const p of PARTS) if (p.defaultHidden) view.hiddenParts.add(p.id);
+view.applyVisibility();
+
+const partIndex = new Map(PARTS.map((p) => [p.id, p]));
+const groupFirst = new Map();
+for (const p of PARTS) if (p.group && !groupFirst.has(p.group)) groupFirst.set(p.group, p.id);
+
+const app = {
+  ctx, view, parts: PARTS, wiring: WIRING, mode: 'explore', selected: null, modes: {},
+  explodeT: 0,
+  partById(id) { return partIndex.get(id) ?? partIndex.get(groupFirst.get(id)); },
+  resolve(id) { return partIndex.has(id) ? id : groupFirst.get(id) ?? null; },
+  select(id, opts = {}) {
+    const rid = id ? this.resolve(id) : null;
+    this.selected = rid;
+    view.select(rid);
+    if (rid && opts.reveal) {
+      const p = partIndex.get(rid);
+      if (view.hiddenSystems.has(p.system)) { view.setSystemHidden(p.system, false); this.refreshLeft(); }
+      view.hiddenParts.delete(rid); view.applyVisibility();
+    }
+    if (rid && opts.focus) this.focusPart(rid);
+    this.current().onSelect?.(rid, opts);
+  },
+  focusPart(id) {
+    const e = view.get(this.resolve(id));
+    if (!e) return;
+    const box = new THREE.Box3().setFromObject(e.obj);
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    ctx.focusOn(sphere.center, Math.max(380, sphere.radius * 4.2));
+  },
+  hidePart(id) { view.hiddenParts.add(id); view.applyVisibility(); this.select(null); toast('Hidden. Use "Show all" in Systems to bring it back.'); },
+  toggleSystem(sys) { view.setSystemHidden(sys, !view.hiddenSystems.has(sys)); this.refreshLeft(); },
+  isolateSystem(sys) { view.isolate(sys); this.refreshLeft(); },
+  showAllSystems() { view.showAll(); for (const p of PARTS) if (p.defaultHidden) view.hiddenParts.add(p.id); view.applyVisibility(); this.refreshLeft(); },
+  wiringGroupFor(partId) { return WIRING.groups.find((g) => g.partId === partId || (g.id === 'ecm_power' && partId === 'ecm'))?.id ?? null; },
+  showWiringFor(partId) { this.setMode('wiring'); this.modes.wiring.showGroup?.(this.wiringGroupFor(partId)); },
+  current() { return this.modes[this.mode]; },
+  refreshLeft() { this.current().renderLeft?.(left); },
+  refreshRight() { this.current().renderRight?.(right); },
+  setMode(mode) {
+    if (mode === this.mode && this.current().entered) return;
+    this.current().exit?.();
+    this.current().entered = false;
+    this.mode = mode;
+    document.querySelectorAll('#modes button').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+    this.current().enter?.();
+    this.current().entered = true;
+    this.refreshLeft();
+    this.refreshRight();
+  },
+  setExplode(t) {
+    this.explodeT = t;
+    applyExplode(view, t);
+    document.getElementById('explode').value = String(Math.round(t * 100));
+    document.getElementById('explode-val').textContent = `${Math.round(t * 100)}%`;
+    document.getElementById('explode').title = stageLabel(t);
+  },
+};
+
+// ---- Explore mode
+app.modes.explore = {
+  renderLeft: (el) => renderSystems(el, app),
+  renderRight: (el) => renderInfo(el, app, app.selected),
+  onSelect: () => renderInfo(right, app, app.selected),
+  enter() { view.focus(null); },
+};
+app.modes.flow = createFlowMode(app);
+app.modes.wiring = createWiringMode(app);
+app.modes.diagnose = createDiagnoseMode(app);
+app.modes.quiz = createQuizMode(app);
+
+// ---- Picking
+const ray = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+let down = null;
+ctx.renderer.domElement.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
+function pickAt(e) {
+  const r = ctx.renderer.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, ctx.camera);
+  const mode = app.current();
+  if (mode.pick) { const hit = mode.pick(ray); if (hit !== undefined) return hit; }
+  return view.pick(ray)?.id ?? null;
+}
+ctx.renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5 || e.button !== 0) return;
+  const id = pickAt(e);
+  const mode = app.current();
+  if (mode.onPick) mode.onPick(id);
+  else app.select(id);
+});
+ctx.renderer.domElement.addEventListener('dblclick', (e) => {
+  const id = pickAt(e);
+  if (id && partIndex.has(id)) app.focusPart(id);
+});
+
+// ---- Mode tabs, views
+document.querySelectorAll('#modes button').forEach((b) => b.addEventListener('click', () => app.setMode(b.dataset.mode)));
+document.querySelectorAll('#views button').forEach((b) => {
+  b.addEventListener('click', () => ctx.setView(b.dataset.view === 'reset' ? 'iso' : b.dataset.view));
+});
+document.getElementById('axis-legend').textContent = 'Front of car = timing-chain end.  Driver side = intake side.';
+
+// ---- Explode
+document.getElementById('explode').addEventListener('input', (e) => app.setExplode(Number(e.target.value) / 100));
+
+// ---- X-ray and section
+const xray = document.getElementById('xray');
+xray.addEventListener('change', () => view.setXray(xray.checked));
+const secAxis = document.getElementById('section-axis');
+const secVal = document.getElementById('section');
+function updateSection() {
+  const ax = secAxis.value;
+  secVal.disabled = ax === 'off';
+  if (ax === 'off') { view.setClipping([]); return; }
+  const t = Number(secVal.value) / 100;
+  let plane;
+  if (ax === 'x') plane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), -300 + 600 * t);      // keep x <= c (cut away the passenger side)
+  else if (ax === 'z') plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -(-100 + 600 * t)); // keep z >= c (cut away the front)
+  else plane = new THREE.Plane(new THREE.Vector3(0, -1, 0), -150 + 700 * t);                   // keep y <= c (cut away the top)
+  view.setClipping([plane]);
+}
+secAxis.addEventListener('change', () => {
+  if (secAxis.value === 'x') { secVal.value = 50; ctx.setView('right'); }
+  if (secAxis.value === 'z') { secVal.value = 45; ctx.setView('front'); }
+  if (secAxis.value === 'y') { secVal.value = 55; ctx.setView('top'); }
+  updateSection();
+});
+secVal.addEventListener('input', updateSection);
+
+// ---- Running
+const running = new Running(app);
+app.running = running;
+const runBtn = document.getElementById('run-toggle');
+const speed = document.getElementById('run-speed');
+const rpmLbl = document.getElementById('run-rpm');
+speed.value = 42;
+function updateRpm() {
+  running.rpm = sliderToRpm(Number(speed.value));
+  rpmLbl.textContent = `${running.rpm < 10 ? running.rpm.toFixed(1) : Math.round(running.rpm)} rpm`;
+}
+updateRpm();
+speed.addEventListener('input', updateRpm);
+runBtn.addEventListener('click', () => {
+  running.setRunning(!running.running);
+  runBtn.textContent = running.running ? 'Pause' : 'Run';
+  runBtn.classList.toggle('primary', running.running);
+});
+document.getElementById('run-step').addEventListener('click', () => running.step(10));
+
+// ---- LiDAR scan overlay
+setupScanOverlay(app, document.getElementById('scan-toggle'));
+
+setupSearch(app);
+app.setMode('explore');
+
+// Keyboard: Escape clears selection.
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.activeElement?.tagName !== 'INPUT') app.select(null);
+});
+
+window.__app = { ctx, view, app, THREE, ENGINE_CENTER };
+window.__ready = true;

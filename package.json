@@ -1,0 +1,26 @@
+{
+  "name": "lnf-engine",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Interactive 3D teaching model of the GM LNF 2.0L turbo in a 2008 Saturn Sky Red Line",
+  "scripts": {
+    "dev": "vite",
+    "data": "node scripts/build-data.mjs",
+    "build": "node scripts/build-data.mjs && vite build",
+    "preview": "vite preview",
+    "shots": "node scripts/screenshots.cjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

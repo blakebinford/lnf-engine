@@ -1,0 +1,44 @@
+# LNF 2.0L Turbo teaching model (2008 Saturn Sky Red Line)
+
+An interactive 3D model of the GM Ecotec 2.0L turbo (RPO LNF) as installed in our 2008 Saturn Sky Red Line, with wiring diagrams and a P0652 diagnosis guide.
+
+## Opening it (for Levi)
+
+1. Find `release/LNF-Engine.html`.
+2. Double-click it. It opens in your web browser (Chrome, Edge or Firefox). No install, no internet connection and no server needed.
+3. If Windows asks which app to use, pick Chrome or Edge.
+
+The file is about 8 MB because the LiDAR scan of our car is built into it.
+
+## What it does
+
+- **Explore**: orbit (left-drag), pan (right-drag), zoom (scroll). Click a part for what it does, what feeds it and what it feeds (click those to jump), failure symptoms, GM trouble codes, part number and where its position came from. Double-click a part to zoom to it. Preset views: 3D, Top, Front, Rear, Left, Right.
+- **Systems panel**: show, hide or isolate each system.
+- **Search**: type any part name, system, part number or trouble code.
+- **Flow**: air, exhaust, fuel, coolant (main, heater and turbo loops) and oil (bottom end, head, turbo, piston jets), with animated arrows and a Next part button.
+- **Explode** slider: covers and accessories first, then the head lifts off, the cams come out, the pistons rise and the crank drops.
+- **X-ray** and **Section** cut (side, cross or top cut).
+- **Run**: crank, pistons, rods, cams at half speed, valves, followers, springs, the fuel pump lifter on its 3-lobe cam, sparks and injection, firing order 1-3-4-2, a stroke label per cylinder, speed control and a +10 degree step.
+- **Wiring**: every circuit as its own wire on the engine, linked to a 2D schematic. Click a wire in either view to see every connector and splice it passes through. Connector face views show pin numbers and wire colors from the wire side (where you backprobe) or the terminal side (as GM draws it).
+- **Diagnose**: the three 5-volt reference circuits, the P0652 test sequence with test points marked on the engine, expected readings, and C0561.
+- **Quiz**: names a part, you click it, it keeps score.
+- **LiDAR scan** toggle: overlays the scan of our engine bay, with opacity and nudge controls.
+
+## Where the information comes from
+
+See `SOURCES.md`. Pin numbers, wire colors and circuit numbers come only from the GM service information for this car (transcriptions in `research/`). Anything GM's own tables disagree on is marked "unverified" and drawn dashed.
+
+## For development
+
+```
+npm install
+npm run dev      # development server at http://127.0.0.1:5173
+npm run build    # rebuilds data from research/ and writes dist/index.html (copy to release/LNF-Engine.html)
+node scripts/check-data.mjs   # checks part links and that every trouble code is in GM's list for this car
+```
+
+- `src/data/parts.js`: all part data (one file): ids, names, systems, shapes, positions, explode moves, feeds, descriptions, symptoms, codes, part numbers, sources, confidence.
+- `src/data/engine.js`: dimensions and valve timing. `src/data/flows.js`: flow paths. `src/data/diagnosis.js`: P0652 steps.
+- `scripts/wiring-transform.mjs` builds `src/data/generated/wiring.json` from the factory-manual transcriptions in `research/`.
+- `src/render/`: three.js rendering. `src/ui/`: panels and modes.
+- `public/redline-scan.glb` is the original scan (development only). `src/assets/redline-scan-lite.glb` is the reduced copy built into the release (`scripts/make-scan-lite.mjs`).

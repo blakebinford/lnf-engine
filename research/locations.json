@@ -1,0 +1,1871 @@
+{
+  "items": [
+    {
+      "id": "engine_orientation",
+      "name": "Engine orientation in the car",
+      "where": "Longitudinal, timing chain and accessory belt drive at the FRONT (toward the radiator), flexplate and 5L40-E at the REAR. Intake manifold, throttle body, fuel rail, injectors, high-pressure pump, generator, A/C compressor, starter, CKP, knock sensors, oil pressure switch and dipstick are on the LEFT (driver) side. Exhaust manifold, turbocharger, wastegate solenoid, catalytic converter, both HO2S, thermostat housing/ECT and heater hose outlets are on the RIGHT (passenger) side.",
+      "side": "intake left (driver) / exhaust + turbo right (passenger) / timing + accessory drive front",
+      "confidence": "sourced",
+      "evidence": "Powertrain Component Views titles the LNF views 'Left Side of Engine (LNF)' (MAP, throttle body, starter, A/C compressor, generator, EVAP purge) and 'Right Side of Engine (LNF)' (turbocharger, wastegate solenoid, HO2S 1 and 2, ECT, exhaust CMP). In 1500406636 the vehicle-front arrow points to the end carrying the pulleys; in 398411479 the cam phasers sit at the arrow (front) end. Turbo and catalytic converter appear only in the right-side view.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/Powertrain%20Component%20Views/",
+      "image_ids": [
+        "1500406636",
+        "235679867",
+        "288694539",
+        "398411479"
+      ],
+      "approx_mm": {
+        "x": null,
+        "y": null,
+        "z": null
+      }
+    },
+    {
+      "id": "timing_drive",
+      "name": "Timing chain / front cover",
+      "where": "Front face of the engine, behind the crank pulley; the chain also drives the water pump, which is reached through an access plate in the front cover.",
+      "side": "front",
+      "confidence": "sourced",
+      "evidence": "Water pump procedure: 'Remove the water pump access plate from the front cover' and 'Remove the 3 inner water pump sprocket to water pump bolts' (chain-driven pump). Cam phasers are at the arrow (front) end in 398411479.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Water%20Pump/Service%20and%20Repair/",
+      "image_ids": [
+        "427447005",
+        "398411479"
+      ],
+      "approx_mm": {
+        "x": 0,
+        "y": 25,
+        "z": 200
+      }
+    },
+    {
+      "id": "crank_pulley",
+      "name": "Crankshaft balancer / accessory drive pulley",
+      "where": "Front of the crankshaft; drives the serpentine belt (generator, A/C) and a separate power steering belt.",
+      "side": "front, center",
+      "confidence": "sourced",
+      "evidence": "Drive belt views 330960383 and 331731222 show the crank pulley at the front with the generator and A/C belt and the separate PS pump belt.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belts%2C%20Mounts%2C%20Brackets%20and%20Accessories/Drive%20Belt/Service%20and%20Repair/Drive%20Belt%20Replacement/",
+      "image_ids": [
+        "330960383",
+        "331731222"
+      ],
+      "approx_mm": {
+        "x": 0,
+        "y": 80,
+        "z": 0
+      }
+    },
+    {
+      "id": "intake_manifold",
+      "name": "Intake manifold",
+      "where": "Left side of the head, plenum running front-to-rear alongside the cylinder head; throttle body on its front end; MAP sensor and EVAP purge solenoid bolted to its top.",
+      "side": "left",
+      "confidence": "sourced",
+      "evidence": "Left Side of Engine (LNF) shows MAP (1) and throttle body (2) on the intake side; intake manifold replacement image 415224196 shows the MAP sensor and purge solenoid mounted on the manifold.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/Intake%20Manifold%20Replacement/",
+      "image_ids": [
+        "235679867",
+        "415124035",
+        "415160370",
+        "415224196"
+      ],
+      "approx_mm": {
+        "x": -200,
+        "y": -215,
+        "z": 260
+      }
+    },
+    {
+      "id": "exhaust_manifold",
+      "name": "Exhaust manifold",
+      "where": "Right side of the cylinder head; the turbocharger bolts to it.",
+      "side": "right",
+      "confidence": "sourced",
+      "evidence": "Right Side of Engine (LNF) 1500406636 shows the turbo/manifold assembly on the right face below the cam cover; the thermostat housing procedure has to remove the exhaust manifold first.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat%20Housing/Service%20and%20Repair/",
+      "image_ids": [
+        "1500406636"
+      ],
+      "approx_mm": {
+        "x": 170,
+        "y": -215,
+        "z": 280
+      }
+    },
+    {
+      "id": "engine_top_insulator_cover",
+      "name": "Intake manifold (engine) cover and top insulator",
+      "where": "Plastic cover over the top of the engine held on studs left and right; a foam insulator underneath, with the oil fill cap passing through it.",
+      "side": "top",
+      "confidence": "sourced",
+      "evidence": "'Grasp the intake manifold cover in the middle of the right side and pull up... Grasp the intake manifold cover in the middle of the left side'; 'Remove the oil fill cap. Remove the insulator.'",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/Intake%20Manifold%20Cover%20Replacement/",
+      "image_ids": [
+        "414725726",
+        "414739642"
+      ],
+      "approx_mm": {
+        "x": 0,
+        "y": -200,
+        "z": 480
+      }
+    },
+    {
+      "id": "cmp_intake",
+      "name": "Camshaft position sensor - intake",
+      "where": "Rear face of the cylinder head on the intake (left) side, top rear; reached after removing the fuel feed intermediate pipe at the rear of the head.",
+      "side": "left, rear, top",
+      "confidence": "sourced",
+      "evidence": "A-Z Index: intake CMP at the top left rear of the engine. Procedure: 'Remove the fuel feed intermediate pipe' then 'Disconnect the engine wiring harness electrical connector (2) from the intake camshaft position (CMP) sensor' (image 289338903, rear of head next to the HPFP).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Camshaft%20Position%20Sensor/Service%20and%20Repair/Camshaft%20Position%20Sensor%20Replacement%20-%20Intake/",
+      "image_ids": [
+        "289338903",
+        "289320162"
+      ],
+      "approx_mm": {
+        "x": -55,
+        "y": -445,
+        "z": 350
+      }
+    },
+    {
+      "id": "cmp_exhaust",
+      "name": "Camshaft position sensor - exhaust",
+      "where": "Rear face of the cylinder head on the exhaust (right) side, top rear.",
+      "side": "right, rear, top",
+      "confidence": "sourced",
+      "evidence": "Right Side of Engine (LNF) callout 6 'Camshaft Position (CMP) Sensor - Exhaust' at the rear end of the head; A-Z: top right rear.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Camshaft%20Position%20Sensor/Service%20and%20Repair/Camshaft%20Position%20Sensor%20Replacement%20-%20Exhaust/",
+      "image_ids": [
+        "1500406636",
+        "274202767"
+      ],
+      "approx_mm": {
+        "x": 55,
+        "y": -445,
+        "z": 345
+      }
+    },
+    {
+      "id": "cmp_actuator_solenoid_intake",
+      "name": "Camshaft position actuator (phaser) solenoid - intake",
+      "where": "Front of the cylinder head/cam cover, top, on the intake (left) side of the pair, just ahead of coil 1.",
+      "side": "left of center, front, top",
+      "confidence": "sourced",
+      "evidence": "VVT solenoid image 389646978 shows exhaust (1) and intake (2) solenoids at the front top of the cam cover; Left Side of Engine (2 of 2) lists both actuator solenoids (16, 17); A-Z: top front, left of ignition coil 1.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Actuators%20and%20Solenoids%20-%20Engine/Variable%20Valve%20Timing%20Solenoid/Service%20and%20Repair/",
+      "image_ids": [
+        "389646978",
+        "288694539"
+      ],
+      "approx_mm": {
+        "x": -35,
+        "y": 15,
+        "z": 420
+      }
+    },
+    {
+      "id": "cmp_actuator_solenoid_exhaust",
+      "name": "Camshaft position actuator (phaser) solenoid - exhaust",
+      "where": "Front of the cylinder head/cam cover, top, on the exhaust (right) side of the pair.",
+      "side": "right of center, front, top",
+      "confidence": "sourced",
+      "evidence": "Image 389646978 callout 1 (exhaust) beside callout 2 (intake) at the front top of the cam cover.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Actuators%20and%20Solenoids%20-%20Engine/Variable%20Valve%20Timing%20Solenoid/Service%20and%20Repair/",
+      "image_ids": [
+        "389646978",
+        "288694539"
+      ],
+      "approx_mm": {
+        "x": 35,
+        "y": 15,
+        "z": 420
+      }
+    },
+    {
+      "id": "ckp",
+      "name": "Crankshaft position sensor",
+      "where": "Left (intake) side of the block at the rear, just above the oil pan rail, behind the starter (starter must come off first).",
+      "side": "left, rear, low",
+      "confidence": "sourced",
+      "evidence": "Procedure: '1. Remove the starter... 2. Disconnect the engine wiring harness electrical connector (1) from the crankshaft position (CKP) sensor'. Left Side of Engine (2 of 2) callout 12. A-Z: lower left rear of the block near the starter.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Crankshaft%20Position%20Sensor/Service%20and%20Repair/",
+      "image_ids": [
+        "276122730",
+        "288694539"
+      ],
+      "approx_mm": {
+        "x": -115,
+        "y": -395,
+        "z": -20
+      }
+    },
+    {
+      "id": "knock_sensor_1",
+      "name": "Knock sensor 1 (front)",
+      "where": "Left side of the block below the intake manifold, front half (between cylinders 1 and 2); its harness clips to the oil level indicator (dipstick) tube.",
+      "side": "left, front, mid-block",
+      "confidence": "sourced",
+      "evidence": "'Remove the front knock sensor clip (1) from the oil level indicator tube'; dipstick tube procedure: 'Remove the number 1 knock sensor (2) clip from the oil level indicator tube bracket'. A-Z: lower left front of engine.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Knock%20Sensor/Service%20and%20Repair/",
+      "image_ids": [
+        "293703756",
+        "293723275",
+        "293742123"
+      ],
+      "approx_mm": {
+        "x": -115,
+        "y": -118,
+        "z": 90
+      }
+    },
+    {
+      "id": "knock_sensor_2",
+      "name": "Knock sensor 2 (rear)",
+      "where": "Left side of the block below the intake manifold, rear half (between cylinders 3 and 4); harness clips to the intake manifold brace.",
+      "side": "left, rear, mid-block",
+      "confidence": "sourced",
+      "evidence": "'Remove the rear knock sensor clip (2) from the intake manifold brace'. Left Side of Engine (2 of 2) callout 13 'Knock Sensor (KS) 2'. A-Z: lower left rear.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Knock%20Sensor/Service%20and%20Repair/",
+      "image_ids": [
+        "293703756",
+        "293742123",
+        "288694539"
+      ],
+      "approx_mm": {
+        "x": -115,
+        "y": -310,
+        "z": 90
+      }
+    },
+    {
+      "id": "hpfp",
+      "name": "High-pressure fuel pump",
+      "where": "Rear of the cylinder head on the intake (left) side, standing up from a bore in the head (driven by a cam lobe through a roller lifter), under a domed plastic cover; at the cowl, reached after removing the air inlet grille panel.",
+      "side": "left, rear, top",
+      "confidence": "sourced",
+      "evidence": "'Push the pump into the cylinder head bore by hand'; 'Remove the high pressure fuel pump roller lifter'. Fuel feed intermediate pipe procedure starts with 'Remove the air inlet grille panel'. A-Z: top left of engine near injector 4. Left Side of Engine (2 of 2) callout 5.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/High%20Pressure%20Fuel%20Pump%20Replacement/",
+      "image_ids": [
+        "289338903",
+        "653012151",
+        "653031383",
+        "456663281",
+        "288694539"
+      ],
+      "approx_mm": {
+        "x": -55,
+        "y": -440,
+        "z": 430
+      }
+    },
+    {
+      "id": "hpfp_connector",
+      "name": "High-pressure fuel pump electrical connector",
+      "where": "On top of the HPFP at the left rear of the head; the engine harness is also clipped to the pump cover.",
+      "side": "left, rear, top",
+      "confidence": "sourced",
+      "evidence": "'Disconnect the engine wiring harness electrical connector (1) from the high pressure fuel pump. Remove the engine wiring harness clip (3) from the high pressure fuel pump cover.' (image 289338903).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/High%20Pressure%20Fuel%20Pump%20Replacement/",
+      "image_ids": [
+        "289338903"
+      ],
+      "approx_mm": {
+        "x": -55,
+        "y": -440,
+        "z": 490
+      }
+    },
+    {
+      "id": "fuel_feed_intermediate_pipe",
+      "name": "Fuel feed intermediate pipe (low pressure)",
+      "where": "Runs from the chassis fuel line at the rear left of the engine to the HPFP, under the cowl air inlet panel; bolted to the intake manifold.",
+      "side": "left, rear",
+      "confidence": "sourced",
+      "evidence": "Procedure removes the air inlet grille panel and HPFP cover first; HPFP procedure: 'Remove the fuel feed pipe from the intake manifold.'",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Supply%20Line/Service%20and%20Repair/Fuel%20Feed%20Intermediate%20Pipe%20Replacement/",
+      "image_ids": [
+        "415193105"
+      ],
+      "approx_mm": {
+        "x": -120,
+        "y": -470,
+        "z": 400
+      }
+    },
+    {
+      "id": "hp_fuel_pipe",
+      "name": "High-pressure fuel pipe (pump to rail)",
+      "where": "Short pipe from the HPFP outlet at the rear of the head down to the rear end of the fuel rail on the left side.",
+      "side": "left, rear",
+      "confidence": "sourced",
+      "evidence": "'Loosen the high pressure fuel pipe fitting at the fuel pump. Loosen the high pressure fuel pipe fitting at the fuel rail.' (image 653031383).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/High%20Pressure%20Fuel%20Pump%20Replacement/",
+      "image_ids": [
+        "653031383"
+      ],
+      "approx_mm": {
+        "x": -110,
+        "y": -420,
+        "z": 330
+      }
+    },
+    {
+      "id": "fuel_rail",
+      "name": "Fuel rail (direct injection)",
+      "where": "Left (intake) side of the cylinder head, below the intake manifold runners, running front to rear along the four injectors.",
+      "side": "left",
+      "confidence": "sourced",
+      "evidence": "Left Side of Engine (2 of 2) shows injectors 1-4 (callouts 6-9) in a row on the intake side; fuel rail service images 653043404 / 657655040.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Rail/Service%20and%20Repair/",
+      "image_ids": [
+        "653043404",
+        "657655040",
+        "288694539"
+      ],
+      "approx_mm": {
+        "x": -140,
+        "y": -215,
+        "z": 250
+      }
+    },
+    {
+      "id": "frp_sensor",
+      "name": "Fuel rail pressure sensor",
+      "where": "Front end of the fuel rail at the left front of the head, near injector 1, above the generator; reached with a socket through an opening in the foam insulator.",
+      "side": "left, front",
+      "confidence": "sourced",
+      "evidence": "A-Z: on the fuel rail near injector 1, top left. Procedure: 'Insert a 27 mm socket through the opening in the foam insulator (2) onto the fuel injection fuel rail fuel pressure sensor (1)' and a towel is placed to protect the generator below. Left Side of Engine Compartment (LNF) callout 1.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pressure%20Sensor%2FSwitch/Service%20and%20Repair/",
+      "image_ids": [
+        "302722917",
+        "1500378132"
+      ],
+      "approx_mm": {
+        "x": -140,
+        "y": -40,
+        "z": 270
+      }
+    },
+    {
+      "id": "injectors",
+      "name": "Fuel injectors 1-4",
+      "where": "Left side of the cylinder head below the intake ports, one per cylinder (1 at the front, 4 at the rear), fed by the fuel rail.",
+      "side": "left",
+      "confidence": "sourced",
+      "evidence": "Left Side of Engine (2 of 2) (LNF) callouts 6-9 'Fuel Injector 1'...'4'; A-Z: left side on the fuel rail at each cylinder.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Injector/Service%20and%20Repair/",
+      "image_ids": [
+        "288694539"
+      ],
+      "approx_mm": {
+        "x": -125,
+        "y": -214,
+        "z": 255
+      }
+    },
+    {
+      "id": "ignition_coils",
+      "name": "Ignition coils 1-4 (coil-on-plug)",
+      "where": "Top center of the cam cover, one directly over each spark plug, coil 1 at the front and coil 4 at the rear; under the engine cover.",
+      "side": "center, top",
+      "confidence": "sourced",
+      "evidence": "Left Side of Engine (2 of 2) callouts 1-4; coil procedure begins 'Remove the intake manifold cover'. A-Z: coils 1-2 top front, 3-4 top rear. Cylinder Y values used: -70, -166, -262, -358.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Ignition%20Coil/Service%20and%20Repair/",
+      "image_ids": [
+        "449542814",
+        "322103730",
+        "288694539"
+      ],
+      "approx_mm": {
+        "x": 0,
+        "y": -214,
+        "z": 455
+      }
+    },
+    {
+      "id": "air_cleaner",
+      "name": "Air cleaner housing",
+      "where": "Front of the engine compartment, above the radiator, ahead of the engine.",
+      "side": "front, ahead of engine (lateral offset not determined)",
+      "confidence": "sourced",
+      "evidence": "Front of Vehicle/Engine Compartment Component Views 'Above the Radiator': 1 - Air Cleaner.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/Front%20of%20Vehicle%2FEngine%20Compartment%20Component%20Views/",
+      "image_ids": [
+        "286466269",
+        "286759582"
+      ],
+      "approx_mm": {
+        "x": -50,
+        "y": 480,
+        "z": 330
+      }
+    },
+    {
+      "id": "maf_iat",
+      "name": "MAF / IAT sensor",
+      "where": "In the air cleaner outlet at the rear corner of the air cleaner housing, on its right side, feeding the outlet duct that runs over the front of the engine to the turbo inlet.",
+      "side": "front, right of center",
+      "confidence": "sourced",
+      "evidence": "'Above the Radiator': 2 - Mass Air Flow (MAF)/Intake Air Temperature (IAT) Sensor, at the outlet of the box; also callout 12 in 237189280. Right-of-center placement read from the view orientation (estimate).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/Front%20of%20Vehicle%2FEngine%20Compartment%20Component%20Views/",
+      "image_ids": [
+        "286466269",
+        "237189280",
+        "286771346"
+      ],
+      "approx_mm": {
+        "x": 120,
+        "y": 400,
+        "z": 340
+      }
+    },
+    {
+      "id": "air_cleaner_outlet_duct",
+      "name": "Air cleaner outlet duct (to turbo inlet)",
+      "where": "From the MAF at the air cleaner, rearward and to the right over the front of the engine, down to the turbo compressor inlet on the right side.",
+      "side": "front / right",
+      "confidence": "estimated",
+      "evidence": "Generator and A/C procedures require removing the air cleaner outlet duct first (it lies over the front of the engine). Right Side of Engine (LNF) shows the compressor inlet elbow rising at the front right.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Alternator/Service%20and%20Repair/",
+      "image_ids": [
+        "961931001",
+        "1500406636"
+      ],
+      "approx_mm": {
+        "x": 150,
+        "y": 150,
+        "z": 380
+      }
+    },
+    {
+      "id": "turbocharger",
+      "name": "Turbocharger (twin-scroll, integral bypass valve)",
+      "where": "Right side of the engine on the exhaust manifold, about mid-length of the block and below head level; turbine at the rear of the unit feeding the converter, compressor at the front.",
+      "side": "right",
+      "confidence": "sourced",
+      "evidence": "Right Side of Engine (LNF) callout 1 'Turbocharger', with the catalytic converter hanging below and behind it.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Service%20and%20Repair/",
+      "image_ids": [
+        "1500406636",
+        "456745189",
+        "663917557",
+        "449573958",
+        "411507066",
+        "536731999",
+        "449612702",
+        "411519601"
+      ],
+      "approx_mm": {
+        "x": 240,
+        "y": -180,
+        "z": 190
+      }
+    },
+    {
+      "id": "wastegate_actuator",
+      "name": "Wastegate actuator",
+      "where": "On the turbocharger, right side of the engine (mounted to the turbo housing with a rod to the wastegate valve).",
+      "side": "right",
+      "confidence": "estimated",
+      "evidence": "Turbocharger replacement images show the actuator as part of the turbo assembly. Exact mounting face not determined from the line art.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Service%20and%20Repair/",
+      "image_ids": [
+        "449573958",
+        "411507066"
+      ],
+      "approx_mm": {
+        "x": 290,
+        "y": -130,
+        "z": 150
+      }
+    },
+    {
+      "id": "wastegate_solenoid",
+      "name": "Turbocharger wastegate solenoid",
+      "where": "Right side of the engine, just forward of the turbocharger at about turbo height.",
+      "side": "right",
+      "confidence": "sourced",
+      "evidence": "Right Side of Engine (LNF) callout 2 'Turbocharger Wastegate Solenoid', beside the compressor end of the turbo. A-Z gives 'top right'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/Powertrain%20Component%20Views/",
+      "image_ids": [
+        "1500406636"
+      ],
+      "approx_mm": {
+        "x": 230,
+        "y": -60,
+        "z": 170
+      }
+    },
+    {
+      "id": "bypass_valve",
+      "name": "Charge air bypass (recirculation) valve",
+      "where": "Integral to the turbocharger compressor housing on the right side; vacuum-operated through a hose from the bypass solenoid.",
+      "side": "right",
+      "confidence": "sourced",
+      "evidence": "Bypass solenoid procedure: 'Reposition the charge air bypass solenoid vacuum hose clamp (5) at the turbocharger and remove the hose.'",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Intercooler/Service%20and%20Repair/Charge%20Air%20Bypass%20Valve%20Solenoid%20Replacement/",
+      "image_ids": [
+        "449603767",
+        "663427172"
+      ],
+      "approx_mm": {
+        "x": 260,
+        "y": -110,
+        "z": 190
+      }
+    },
+    {
+      "id": "bypass_valve_solenoid",
+      "name": "Charge air bypass valve solenoid",
+      "where": "Top of the engine under the engine cover, left front near the intake manifold and throttle body; hoses go to the intake manifold, the CAC outlet pipe and the turbo, the turbo hose running along the turbo coolant feed pipe.",
+      "side": "left, front, top",
+      "confidence": "sourced",
+      "evidence": "Procedure starts 'Remove the intake manifold cover'; hose clamps at the turbocharger (5), turbocharger coolant feed hose clamps (4), CAC outlet pipe (3) and intake manifold (1). A-Z lists it as 'top right' (conflicts with the procedure images).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Intercooler/Service%20and%20Repair/Charge%20Air%20Bypass%20Valve%20Solenoid%20Replacement/",
+      "image_ids": [
+        "449603767",
+        "663427172"
+      ],
+      "approx_mm": {
+        "x": -150,
+        "y": -20,
+        "z": 330
+      }
+    },
+    {
+      "id": "charge_air_cooler",
+      "name": "Charge air cooler (intercooler)",
+      "where": "Low at the very front, behind the front bumper fascia and ahead of the radiator, crossflow with inlet on the right and outlet on the left.",
+      "side": "front, center",
+      "confidence": "sourced",
+      "evidence": "Removal requires 'Remove the front radiator air deflector' and 'Remove the front bumper fascia air deflector' after removing the inlet and outlet pipes.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Intercooler/Service%20and%20Repair/Charge%20Air%20Cooler%20Replacement/",
+      "image_ids": [
+        "663842705"
+      ],
+      "approx_mm": {
+        "x": 0,
+        "y": 560,
+        "z": -80
+      }
+    },
+    {
+      "id": "cac_inlet_pipe",
+      "name": "Charge air cooler inlet pipe (turbo to CAC)",
+      "where": "From the turbo compressor outlet on the right side, forward and down the right front of the engine compartment to the right end of the CAC; front and rear brackets.",
+      "side": "right, front",
+      "confidence": "sourced",
+      "evidence": "Procedure removes the hood and the horn first, then 'charge air cooler inlet pipe bolt (3) at the rear bracket ... bolt (1) at the front bracket'. Side from routing images (estimated).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Intercooler/Intercooler%20Duct/Service%20and%20Repair/Charge%20Air%20Cooler%20Inlet%20Pipe%20Replacement/",
+      "image_ids": [
+        "663448377"
+      ],
+      "approx_mm": {
+        "x": 300,
+        "y": 300,
+        "z": 50
+      }
+    },
+    {
+      "id": "cac_outlet_pipe",
+      "name": "Charge air cooler outlet pipe and hose (CAC to throttle body)",
+      "where": "From the left end of the CAC up the left front of the engine compartment to a hose on the throttle body at the left front of the intake manifold; carries the boost (IAP/T) sensor.",
+      "side": "left, front",
+      "confidence": "sourced",
+      "evidence": "Procedure: 'Disconnect the engine wiring harness electrical connector (2) from the intake air pressure and temperature sensor'; dipstick tube procedure: 'Loosen the CAC outlet hose clamp (1) at the throttle body'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Intercooler/Intercooler%20Duct/Service%20and%20Repair/Charge%20Air%20Cooler%20Outlet%20Pipe%20Replacement/",
+      "image_ids": [
+        "663475118",
+        "293145540"
+      ],
+      "approx_mm": {
+        "x": -320,
+        "y": 300,
+        "z": 120
+      }
+    },
+    {
+      "id": "boost_sensor",
+      "name": "Intake air pressure and temperature (boost) sensor",
+      "where": "On the CAC outlet pipe at the left front of the engine compartment, near knock sensor 1 and the throttle body.",
+      "side": "left, front",
+      "confidence": "sourced",
+      "evidence": "CAC outlet pipe procedure (connector 2 on the pipe); Left Side of Engine Compartment (LNF) callout 2; A-Z: left side near knock sensor 1; splice J120 is about 4 cm from this sensor's breakout 'to knock sensor 1'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Turbocharger/Intercooler/Intercooler%20Duct/Service%20and%20Repair/Charge%20Air%20Cooler%20Outlet%20Pipe%20Replacement/",
+      "image_ids": [
+        "663475118",
+        "1500378132"
+      ],
+      "approx_mm": {
+        "x": -280,
+        "y": 80,
+        "z": 200
+      }
+    },
+    {
+      "id": "throttle_body",
+      "name": "Throttle body (electronic throttle control)",
+      "where": "Front end of the intake manifold on the left side, facing forward toward the CAC outlet hose; the brake booster auxiliary pump connector is next to it.",
+      "side": "left, front",
+      "confidence": "sourced",
+      "evidence": "Left Side of Engine (LNF) callout 2; procedure: 'Remove the charge air cooler outlet pipe' then 'Disconnect ... (1) from the electronic throttle control (ETC)' and from the brake booster auxiliary pump. The A-Z text for the throttle body is wrong (says above the exhaust manifold).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Throttle%20Body/Service%20and%20Repair/Removal%20and%20Replacement/",
+      "image_ids": [
+        "235679867",
+        "456549761",
+        "449476360"
+      ],
+      "approx_mm": {
+        "x": -210,
+        "y": -30,
+        "z": 230
+      }
+    },
+    {
+      "id": "map_sensor",
+      "name": "Manifold absolute pressure (MAP) sensor",
+      "where": "On top of the intake manifold on the left side, roughly at intake port 3; held by bolts with an O-ring into the manifold.",
+      "side": "left, mid, top of manifold",
+      "confidence": "sourced",
+      "evidence": "'Remove the MAP sensor and O-ring seal from the intake manifold.' Left Side of Engine (LNF) callout 1; A-Z: near the throttle body at intake port 3.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Manifold%20Pressure%2FVacuum%20Sensor/Service%20and%20Repair/",
+      "image_ids": [
+        "295157995",
+        "235679867",
+        "415224196"
+      ],
+      "approx_mm": {
+        "x": -220,
+        "y": -250,
+        "z": 330
+      }
+    },
+    {
+      "id": "oil_pressure_switch",
+      "name": "Engine oil pressure (EOP) switch",
+      "where": "Lower left side of the block toward the rear, just above the starter.",
+      "side": "left, rear, low",
+      "confidence": "sourced",
+      "evidence": "Left Side of Engine (2 of 2) callout 11 'Engine Oil Pressure (EOP) Switch'; A-Z: lower left of engine near the starter.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Pressure%20Sensor/Service%20and%20Repair/",
+      "image_ids": [
+        "276122730",
+        "288694539"
+      ],
+      "approx_mm": {
+        "x": -130,
+        "y": -360,
+        "z": 20
+      }
+    },
+    {
+      "id": "oil_filter",
+      "name": "Oil filter (cartridge in housing, cap with 32 mm hex on top)",
+      "where": "Left side of the engine, rear half, in a housing with a top-access cap.",
+      "side": "left, rear",
+      "confidence": "sourced",
+      "evidence": "'Use a 32 mm (1 1/4 in) socket on the hex on top of the oil filter cap'. Overhaul image 456416690 and service image 333071218 place the housing on the intake side.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Filter/Service%20and%20Repair/",
+      "image_ids": [
+        "333071218",
+        "456416690"
+      ],
+      "approx_mm": {
+        "x": -150,
+        "y": -320,
+        "z": 60
+      }
+    },
+    {
+      "id": "oil_cooler",
+      "name": "Engine oil cooler",
+      "where": "Left rear of the block, near the oil filter.",
+      "side": "left, rear",
+      "confidence": "sourced",
+      "evidence": "Engine oil cooler replacement images 410840901, 410856938, 410818982.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Cooler/Service%20and%20Repair/Engine%20Oil%20Cooler%20Replacement/",
+      "image_ids": [
+        "410840901",
+        "410856938",
+        "410818982"
+      ],
+      "approx_mm": {
+        "x": -140,
+        "y": -420,
+        "z": 30
+      }
+    },
+    {
+      "id": "dipstick",
+      "name": "Oil level indicator (dipstick) and tube",
+      "where": "Left front of the engine: tube rises from the block/pan up beside the throttle body; its bracket carries engine harness clips, the knock sensor 1 clip and a battery cable clip.",
+      "side": "left, front",
+      "confidence": "sourced",
+      "evidence": "Dipstick tube procedure: loosen the CAC outlet hose at the throttle body, then 'Remove the engine wiring harness clip (1) from the oil level indicator tube bracket. Remove the number 1 knock sensor (2) clip...'. Battery cable procedure: 'Remove the negative battery cable clip (4) from the oil level indicator tube bracket.'",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Engine%20Oil%20Dip%20Stick%20-%20Dip%20Stick%20Tube/Service%20and%20Repair/",
+      "image_ids": [
+        "409655052",
+        "406828060"
+      ],
+      "approx_mm": {
+        "x": -170,
+        "y": -60,
+        "z": 150
+      }
+    },
+    {
+      "id": "oil_fill",
+      "name": "Oil fill cap",
+      "where": "On top of the cam cover at the REAR end, passing through the foam top insulator; probably right of the HPFP (near the centerline or slightly right).",
+      "side": "rear, top (lateral position estimated)",
+      "confidence": "estimated",
+      "evidence": "Intake manifold cover procedure: 'Remove the oil fill cap. Remove the insulator.' Image 414739642 (front-left view) shows the cap at the rear end of the insulator; cam cover image 398411479 shows a round filler neck at the rear end. The lateral offset cannot be read reliably from the line art.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/Service%20and%20Repair/Intake%20Manifold%20Cover%20Replacement/",
+      "image_ids": [
+        "414739642",
+        "398411479"
+      ],
+      "approx_mm": {
+        "x": 30,
+        "y": -390,
+        "z": 465
+      }
+    },
+    {
+      "id": "oil_level_sensor",
+      "name": "Oil level sensor",
+      "where": "Not found for this vehicle/engine. The manual's 'oil level indicator' is the dipstick; no electrical oil level sensor appears in the location views, the A-Z index or the LNF procedures.",
+      "side": "n/a",
+      "confidence": "estimated",
+      "evidence": "No oil level sensor entry in the A-Z Index or the Powertrain Component Views; 'Oil Level Indicator and Tube' overhaul pages refer to the dipstick.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Service%20and%20Repair/Overhaul/Repair%20Instructions/6.%20Oil%20Level%20Indicator%20and%20Tube%20Removal/",
+      "image_ids": [],
+      "approx_mm": {
+        "x": null,
+        "y": null,
+        "z": null
+      }
+    },
+    {
+      "id": "oil_pan",
+      "name": "Oil pan and drain plug",
+      "where": "Bottom of the engine.",
+      "side": "bottom",
+      "confidence": "sourced",
+      "evidence": "Oil change procedure: 'Place a drain pan under the oil drain plug.'",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Filter/Service%20and%20Repair/",
+      "image_ids": [],
+      "approx_mm": {
+        "x": 0,
+        "y": -220,
+        "z": -200
+      }
+    },
+    {
+      "id": "thermostat_housing",
+      "name": "Thermostat housing (inlet side)",
+      "where": "Right rear of the block, under/behind the exhaust manifold and turbo. Receives the radiator outlet hose and the turbo coolant return, and carries the heater inlet and outlet pipes; a water transfer pipe runs forward to the water pump. Access is from the cowl (air inlet grille panel).",
+      "side": "right, rear",
+      "confidence": "sourced",
+      "evidence": "Procedure: 'Remove the air inlet grille panel'; 'Disconnect ... (3) from the engine coolant temperature (ECT) sensor'; 'Reposition the radiator outlet hose clamp (2) at the thermostat housing'; 'Remove the exhaust manifold'; 'Disconnect the heater inlet (2) and outlet (1) hoses from the thermostat housing pipes'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat%20Housing/Service%20and%20Repair/",
+      "image_ids": [
+        "536387010",
+        "449458322",
+        "274219517"
+      ],
+      "approx_mm": {
+        "x": 140,
+        "y": -420,
+        "z": 120
+      }
+    },
+    {
+      "id": "ect_sensor",
+      "name": "Engine coolant temperature (ECT) sensor",
+      "where": "In the thermostat housing at the right rear of the block, below the exhaust manifold.",
+      "side": "right, rear",
+      "confidence": "sourced",
+      "evidence": "Right Side of Engine (LNF) callout 5 'Engine Coolant Temperature (ECT) Sensor' at the rear; thermostat housing procedure disconnects the ECT. The A-Z text 'left rear' conflicts with the LNF view and procedure.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat%20Housing/Service%20and%20Repair/",
+      "image_ids": [
+        "1500406636",
+        "536387010"
+      ],
+      "approx_mm": {
+        "x": 150,
+        "y": -410,
+        "z": 140
+      }
+    },
+    {
+      "id": "water_pump",
+      "name": "Water pump",
+      "where": "Front of the block behind an access plate in the front (timing) cover, driven by the timing chain; drain plug at its bottom.",
+      "side": "front (right of center)",
+      "confidence": "sourced",
+      "evidence": "'Remove the water pump access plate from the front cover'; 'Drain the coolant from the water pump using the plug at the bottom of the pump'; the thermostat housing must be removed first (water transfer pipe). Lateral offset estimated.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Water%20Pump/Service%20and%20Repair/",
+      "image_ids": [
+        "427447005"
+      ],
+      "approx_mm": {
+        "x": 80,
+        "y": 15,
+        "z": 110
+      }
+    },
+    {
+      "id": "water_transfer_pipe",
+      "name": "Water transfer pipe (thermostat housing to water pump)",
+      "where": "Along the right side of the block from the thermostat housing at the rear forward to the water pump.",
+      "side": "right",
+      "confidence": "estimated",
+      "evidence": "Water pump removal requires thermostat housing removal first; routing not shown in detail.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Water%20Pump/Service%20and%20Repair/",
+      "image_ids": [
+        "427447005"
+      ],
+      "approx_mm": {
+        "x": 130,
+        "y": -200,
+        "z": 100
+      }
+    },
+    {
+      "id": "surge_tank",
+      "name": "Coolant surge tank",
+      "where": "Left rear corner of the engine compartment next to the brake master cylinder and ECM, with the coolant level switch on it.",
+      "side": "left, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "Front Engine Compartment 237189280: 2/10 - Coolant Surge Tank, 9 - Engine Coolant Level Switch, near the ECM (4) and washer container (8). A-Z: left rear next to the master cylinder.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir/Service%20and%20Repair/Radiator%20Surge%20Tank%20Replacement/",
+      "image_ids": [
+        "530314733",
+        "237189280"
+      ],
+      "approx_mm": {
+        "x": -400,
+        "y": -500,
+        "z": 380
+      }
+    },
+    {
+      "id": "radiator",
+      "name": "Radiator",
+      "where": "Front of the vehicle behind the charge air cooler, below the air cleaner; drain on the right tank.",
+      "side": "front",
+      "confidence": "sourced",
+      "evidence": "Radiator hose images show the radiator outlet at the radiator; air cleaner is 'Above the Radiator'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Hose/Service%20and%20Repair/Radiator%20Outlet%20Hose%20Replacement/",
+      "image_ids": [
+        "343501260",
+        "286466269"
+      ],
+      "approx_mm": {
+        "x": 0,
+        "y": 470,
+        "z": 150
+      }
+    },
+    {
+      "id": "radiator_outlet_hose",
+      "name": "Radiator outlet hose (to thermostat housing) with surge tank branch",
+      "where": "From the radiator outlet at the front rearward to the thermostat housing at the right rear of the block; a branch goes to the surge tank outlet at the left rear.",
+      "side": "front to right rear",
+      "confidence": "sourced",
+      "evidence": "Thermostat housing procedure: 'Remove the radiator outlet hose from the thermostat housing'. Image 343501260 shows the branched hose (radiator, engine and surge tank ends). The exact path along the engine is not determined.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Hose/Service%20and%20Repair/Radiator%20Outlet%20Hose%20Replacement/",
+      "image_ids": [
+        "343501260"
+      ],
+      "approx_mm": {
+        "x": null,
+        "y": null,
+        "z": null
+      }
+    },
+    {
+      "id": "radiator_inlet_hose",
+      "name": "Radiator inlet hose",
+      "where": "From the coolant outlet on the cylinder head (right inset of 342781086) forward to the radiator inlet.",
+      "side": "front",
+      "confidence": "estimated",
+      "evidence": "Image 342781086 shows both ends of the hose. The engine-side fitting is on the cylinder head beside the cam cover, but its side and fore/aft position are not clear from the line art.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Hose/Service%20and%20Repair/Radiator%20Inlet%20Hose%20Replacement/",
+      "image_ids": [
+        "342781086"
+      ],
+      "approx_mm": {
+        "x": null,
+        "y": null,
+        "z": null
+      }
+    },
+    {
+      "id": "heater_hoses",
+      "name": "Heater inlet and outlet hoses (LNF)",
+      "where": "From the two heater pipes on the thermostat housing at the right rear of the engine, up and back to the heater core connections on the dash panel, right of center.",
+      "side": "right, rear",
+      "confidence": "sourced",
+      "evidence": "'Disconnect the heater inlet (2) and outlet (1) hoses from the thermostat housing pipes'; images 336923697 / 336977864 show the hoses rising from beside the turbo to the dash panel.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Heater%20Hose/Service%20and%20Repair/Heater%20Inlet%20Hose%20Replacement%20%28LNF%29/",
+      "image_ids": [
+        "336923697",
+        "336977864"
+      ],
+      "approx_mm": {
+        "x": 180,
+        "y": -540,
+        "z": 260
+      }
+    },
+    {
+      "id": "turbo_coolant_feed",
+      "name": "Turbocharger coolant feed pipe",
+      "where": "From a fitting on the cylinder head (with a hose from the surge tank), clipped along the cam cover, to the turbo center housing on the right side. The bypass solenoid hose is clipped to it.",
+      "side": "right, top to turbo",
+      "confidence": "sourced",
+      "evidence": "'Remove the radiator surge tank hose from the turbocharger coolant feed pipe fitting'; 'Remove the turbocharger coolant feed pipe fitting (2) from the cylinder head'; 'Remove the turbocharger coolant feed pipe clips from the camshaft cover'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Turbocharger%20Coolant%20Line/Service%20and%20Repair/Turbocharger%20Coolant%20Feed%20Pipe%20Replacement%20%28LNF%29/",
+      "image_ids": [],
+      "approx_mm": {
+        "x": 150,
+        "y": -200,
+        "z": 380
+      }
+    },
+    {
+      "id": "turbo_coolant_return",
+      "name": "Turbocharger coolant return pipe",
+      "where": "Banjo at the turbo center housing to a banjo on the thermostat housing, below/behind the turbo at the right rear; reached after removing the catalytic converter.",
+      "side": "right, rear",
+      "confidence": "sourced",
+      "evidence": "'Remove the turbocharger coolant return pipe bolt at the turbocharger. Remove the turbocharger coolant return pipe bolt at the thermostat housing.'",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Turbocharger%20Coolant%20Line/Service%20and%20Repair/Turbocharger%20Coolant%20Return%20Pipe%20Replacement%20%28LNF%29/",
+      "image_ids": [],
+      "approx_mm": {
+        "x": 200,
+        "y": -320,
+        "z": 140
+      }
+    },
+    {
+      "id": "turbo_oil_feed",
+      "name": "Turbocharger oil feed pipe",
+      "where": "From the block oil gallery on the right side up to the turbo center housing; behind the catalytic converter.",
+      "side": "right",
+      "confidence": "sourced",
+      "evidence": "Procedure starts 'Remove the catalytic converter', then 'Remove the turbocharger oil feed pipe bolts and pipe'. Block-end position estimated.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Line/Service%20and%20Repair/Turbocharger%20Oil%20Feed%20Pipe%20Replacement/",
+      "image_ids": [],
+      "approx_mm": {
+        "x": 180,
+        "y": -210,
+        "z": 120
+      }
+    },
+    {
+      "id": "turbo_oil_return",
+      "name": "Turbocharger oil return hose",
+      "where": "From the bottom of the turbo center housing down to the block/oil pan on the right side.",
+      "side": "right",
+      "confidence": "sourced",
+      "evidence": "'Remove the turbocharger oil return hose bolts (2) and hose from the turbocharger.' Lower end estimated.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Line/Service%20and%20Repair/Turbocharger%20Oil%20Return%20Pipe%20Replacement/",
+      "image_ids": [],
+      "approx_mm": {
+        "x": 190,
+        "y": -190,
+        "z": 40
+      }
+    },
+    {
+      "id": "evap_purge_solenoid",
+      "name": "EVAP canister purge solenoid valve",
+      "where": "Bolted to the top of the intake manifold at its rear (left rear top of the engine), with a quick-connect to the chassis EVAP line.",
+      "side": "left, rear, top",
+      "confidence": "sourced",
+      "evidence": "Left Side of Engine (LNF) callout 6; intake manifold image 415224196 (solenoid 5, bolt 6, O-ring 4 on the manifold); procedure: 'Disconnect the chassis evaporative emission (EVAP) line quick connect fitting (2) from the purge solenoid'. A-Z: top left rear corner.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Emission%20Control%20Systems/Evaporative%20Emissions%20System/Canister%20Purge%20Solenoid/Service%20and%20Repair/",
+      "image_ids": [
+        "415224196",
+        "235679867",
+        "288694539"
+      ],
+      "approx_mm": {
+        "x": -200,
+        "y": -360,
+        "z": 330
+      }
+    },
+    {
+      "id": "evap_canister",
+      "name": "EVAP canister",
+      "where": "Not in the engine compartment: mounted in a bracket at the fuel tank (behind the seats); removing it requires removing the fuel tank.",
+      "side": "rear of vehicle (far from engine)",
+      "confidence": "sourced",
+      "evidence": "'1. Remove the fuel tank... 3. Slide the EVAP canister upward from the bracket.'",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Emission%20Control%20Systems/Evaporative%20Emissions%20System/Evaporative%20Emission%20Control%20Canister/Service%20and%20Repair/",
+      "image_ids": [
+        "648850815"
+      ],
+      "approx_mm": {
+        "x": null,
+        "y": null,
+        "z": null
+      }
+    },
+    {
+      "id": "ho2s1",
+      "name": "Heated oxygen sensor 1 (pre-cat)",
+      "where": "In the turbine outlet / converter inlet on the right side, rear of the turbo, above the catalytic converter; its connector is clipped to the right side of the cam cover.",
+      "side": "right, rear",
+      "confidence": "sourced",
+      "evidence": "Right Side of Engine (LNF) callout 4; catalytic converter procedure removes HO2S 1 before the 'catalytic converter to turbocharger nuts'; image 297995723 shows the connector clipped to the cam cover. A-Z: at the exhaust manifold above the catalytic converter.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Oxygen%20Sensor/Service%20and%20Repair/Heated%20Oxygen%20Sensor%201%20Replacement/",
+      "image_ids": [
+        "297995723",
+        "1500406636"
+      ],
+      "approx_mm": {
+        "x": 190,
+        "y": -370,
+        "z": 110
+      }
+    },
+    {
+      "id": "ho2s2",
+      "name": "Heated oxygen sensor 2 (post-cat)",
+      "where": "Below the catalytic converter outlet under the right rear of the engine; pigtail runs up to a connector reached from above.",
+      "side": "right, rear, low",
+      "confidence": "sourced",
+      "evidence": "Right Side of Engine (LNF) callout 3 at the converter outlet / exhaust pipe; HO2S 2 procedure begins 'Open the hood' then disconnects the HO2S connector (4) from the engine harness connector (2).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Oxygen%20Sensor/Service%20and%20Repair/Heated%20Oxygen%20Sensor%202%20Replacement/",
+      "image_ids": [
+        "298330897",
+        "1500406636"
+      ],
+      "approx_mm": {
+        "x": 180,
+        "y": -430,
+        "z": -220
+      }
+    },
+    {
+      "id": "catalytic_converter",
+      "name": "Catalytic converter (close-coupled)",
+      "where": "Bolted directly to the turbocharger outlet on the right side, running down and rearward along the right side of the block to the exhaust pipe under the car.",
+      "side": "right, rear half",
+      "confidence": "sourced",
+      "evidence": "'Remove the turbocharger heat shield bolts (1) and shield... Remove the catalytic converter to turbocharger nuts (2)... Remove the catalytic converter to muffler nuts.' Right Side of Engine (LNF) shows the shielded converter below and behind the turbo.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Exhaust%20System/Catalytic%20Converter/Service%20and%20Repair/",
+      "image_ids": [
+        "449631856",
+        "1500406636"
+      ],
+      "approx_mm": {
+        "x": 230,
+        "y": -320,
+        "z": -30
+      }
+    },
+    {
+      "id": "generator",
+      "name": "Generator",
+      "where": "Upper left front of the engine, above the A/C compressor, driven by the serpentine belt; held by 3 bolts. The engine harness ground terminal is at the generator.",
+      "side": "left, front, upper",
+      "confidence": "sourced",
+      "evidence": "Left Side of Engine (LNF) callout 5; generator procedure image 961910853 (removing the air cleaner outlet duct and drive belt first); callouts '1 Engine Harness Generator Connector', '4 Engine Harness Ground Terminal', '5 Generator Bolt (Qty: 3)'. A-Z: left front of engine.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Alternator/Service%20and%20Repair/",
+      "image_ids": [
+        "961910853",
+        "961931001",
+        "235679867"
+      ],
+      "approx_mm": {
+        "x": -190,
+        "y": 20,
+        "z": 170
+      }
+    },
+    {
+      "id": "ac_compressor",
+      "name": "A/C compressor",
+      "where": "Lower left front of the engine, below the generator, on the same serpentine belt.",
+      "side": "left, front, lower",
+      "confidence": "sourced",
+      "evidence": "Left Side of Engine (LNF) callout 4; compressor replacement (LNF) image 1084946981; A-Z for the compressor clutch: left front corner of the engine.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Compressor%20HVAC/Service%20and%20Repair/Air%20Conditioning%20Compressor%20Replacement/",
+      "image_ids": [
+        "1084946981",
+        "235679867"
+      ],
+      "approx_mm": {
+        "x": -190,
+        "y": 20,
+        "z": -60
+      }
+    },
+    {
+      "id": "starter",
+      "name": "Starter motor",
+      "where": "Left side of the engine at the rear, low, bolted to the transmission flange with its pinion toward the flexplate; positive battery cable on its solenoid.",
+      "side": "left, rear, low",
+      "confidence": "sourced",
+      "evidence": "Left Side of Engine (LNF) callout 3 and (2 of 2) callout 14; starter image 963916655 shows it below and behind the generator/A/C on the left side; CKP procedure removes the starter first.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Starter%20Motor/Service%20and%20Repair/",
+      "image_ids": [
+        "963916655",
+        "235679867",
+        "288694539"
+      ],
+      "approx_mm": {
+        "x": -165,
+        "y": -380,
+        "z": -50
+      }
+    },
+    {
+      "id": "belt_tensioner",
+      "name": "Serpentine (accessory) belt tensioner",
+      "where": "Front of the engine, left of center, between the crank pulley and the generator.",
+      "side": "front, left of center",
+      "confidence": "sourced",
+      "evidence": "Drive belt and tensioner images 330960383 / 404460978 show the automatic tensioner on the front of the engine beside the generator. No separate idler pulley was seen on the main belt.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belts%2C%20Mounts%2C%20Brackets%20and%20Accessories/Drive%20Belt%20Tensioner/Service%20and%20Repair/Drive%20Belt%20Tensioner%20Replacement/",
+      "image_ids": [
+        "330960383",
+        "404460978"
+      ],
+      "approx_mm": {
+        "x": -80,
+        "y": 65,
+        "z": 130
+      }
+    },
+    {
+      "id": "ps_pump_and_belt",
+      "name": "Power steering pump, belt and tensioner pulley",
+      "where": "Separate short belt from the crank pulley to the power steering pump at the lower right front of the engine, with its own tensioner pulley.",
+      "side": "right, front, low",
+      "confidence": "sourced",
+      "evidence": "'Power Steering Pump Belt Tensioner Pulley Replacement' and PS belt images 331731222 / 404789010 show the pump at the low right front.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belts%2C%20Mounts%2C%20Brackets%20and%20Accessories/Drive%20Belt%20Tensioner/Service%20and%20Repair/Power%20Steering%20Pump%20Belt%20Tensioner%20Pulley%20Replacement/",
+      "image_ids": [
+        "331731222",
+        "404789010"
+      ],
+      "approx_mm": {
+        "x": 170,
+        "y": 40,
+        "z": -60
+      }
+    },
+    {
+      "id": "ecm",
+      "name": "Engine control module (ECM)",
+      "where": "Left rear corner of the engine compartment, outboard behind the left front wheelhouse, clipped into a bracket (TCM on the same bracket) above the windshield washer container, near the master cylinder and surge tank.",
+      "side": "left, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "ECM procedure: 'Remove the left front fender... Remove the windshield washer solvent container... Release the engine control module (ECM) bracket upper and lower retaining tabs'. Control Module Location 237174251; Front Engine Compartment 237189280 callouts 3/4. A-Z: left rear corner near the master cylinder and coolant reservoir.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Engine%20Control%20Module/Service%20and%20Repair/",
+      "image_ids": [
+        "237174251",
+        "237189280",
+        "238354018",
+        "238363532"
+      ],
+      "approx_mm": {
+        "x": -560,
+        "y": -430,
+        "z": 250
+      }
+    },
+    {
+      "id": "fuse_block_underhood",
+      "name": "Underhood fuse block (bussed electrical center, BEC)",
+      "where": "Right rear corner of the engine compartment on a bracket on the right frame rail, above the battery; X100/X120/X122 and G106 are below it.",
+      "side": "right, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "Engine Harness Routing Views 1 of 2 callout 1 and 2 of 2 callout 6 'Fuse Block - Underhood'; battery cable image 958355065 shows the fuse block directly above/inboard of the battery.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Harness%20Locations/Engine%20Harness%20Routing%20Views%201%20of%202%20%28LNF%29/",
+      "image_ids": [
+        "675762739",
+        "675792396",
+        "362103629",
+        "958355065"
+      ],
+      "approx_mm": {
+        "x": 520,
+        "y": -480,
+        "z": 330
+      }
+    },
+    {
+      "id": "battery",
+      "name": "Battery (NOT in the trunk on this vehicle)",
+      "where": "In the engine compartment at the right rear corner, on a tray off the outboard side of the right frame rail below the underhood fuse block; reached through the right front wheelhouse after removing the liner and the front fender rear bracket.",
+      "side": "right, rear (vehicle), low outboard",
+      "confidence": "sourced",
+      "evidence": "Battery replacement: '2. Remove the wheelhouse liner... 7. Remove the front fender rear bracket to side rail bolts... 10. Remove the battery hold down retainer bolt and retainer. 11. Remove the battery.' Images 958345820 and 958355065 show the battery beside and below the fuse block. A-Z: engine compartment, right rear corner near the underhood fuse block. This contradicts the 'battery in the trunk' premise.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Battery/Service%20and%20Repair/Battery%20Replacement/",
+      "image_ids": [
+        "958345820",
+        "960957594",
+        "958355065"
+      ],
+      "approx_mm": {
+        "x": 600,
+        "y": -520,
+        "z": 120
+      }
+    },
+    {
+      "id": "battery_cables",
+      "name": "Battery positive and negative cable assembly (LNF)",
+      "where": "From the battery at the right rear the positive cable goes to the BEC stud on the fuse block, and the negative ground goes to a stud on the right side rail. The cables then run forward along the right side rail and wheelhouse liner (clips), cross in front of the engine tied to the engine harness, and ground at an engine lift bracket on the front of the engine. They continue rearward along the left side, clipped to the dipstick tube bracket, to the starter solenoid at the left rear, low.",
+      "side": "right rear to front to left rear",
+      "confidence": "sourced",
+      "evidence": "Cable procedure (LNF): 'negative battery cable ground nut (4) at the side rail stud'; 'positive battery cable nut (1) from the bussed electrical center (BEC) stud'; 'battery cable clip stud (3) at the side rail'; 'battery cable clip (4) from the wheelhouse liner'; 'Cut the tie straps (1) securing the battery cables to the engine wiring harness'; 'negative battery cable ground bolt (6) at the engine lift bracket'; 'negative battery cable clip (4) from the oil level indicator tube bracket'; 'positive battery cable to starter nut (2)'. Images 958355065 (forward along the right rail) and 405927643 (across the front, down the left side to the starter). The exact path across the front is drawn but not dimensioned.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Starting%20and%20Charging/Battery/Battery%20Cable/Positive/Service%20and%20Repair/Battery%20Positive%20and%20Negative%20Cable%20Replacement/",
+      "image_ids": [
+        "958345820",
+        "958355065",
+        "405927643"
+      ],
+      "approx_mm": {
+        "x": null,
+        "y": null,
+        "z": null
+      }
+    },
+    {
+      "id": "ebcm",
+      "name": "Electronic brake control module (EBCM) with BPMV",
+      "where": "Left side of the engine compartment on the inner side of the left frame rail, ahead of the master cylinder. The locator view puts it about at the left front wheelhouse, behind the bumper beam. The replacement procedure works around the master cylinder and booster connectors.",
+      "side": "left, front-to-mid (vehicle)",
+      "confidence": "sourced",
+      "evidence": "Front Engine Compartment 223208255 callout 3 (EBCM on the left rail, front arrow up); Forward Lamp harness view callout 16, with J130 '21 cm from the left front wheel speed sensor breakout, towards the EBCM'. The replacement procedure disconnects the brake fluid level switch and booster vacuum sensor and frees the harness from the master cylinder stud (image 223468316 shows the EBCM beside the booster). Fore/aft is therefore uncertain.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/Front%20of%20Vehicle%2FEngine%20Compartment%20Component%20Views/",
+      "image_ids": [
+        "223208255",
+        "1499177896",
+        "223468316"
+      ],
+      "approx_mm": {
+        "x": -430,
+        "y": 20,
+        "z": 80
+      }
+    },
+    {
+      "id": "app_sensor",
+      "name": "Accelerator pedal position (APP) sensor",
+      "where": "In the driver footwell on the accelerator pedal bracket, under the left side of the instrument panel (behind the knee bolster); not on the engine.",
+      "side": "left (driver), cabin",
+      "confidence": "sourced",
+      "evidence": "Procedure: '1. Remove the knee bolster... 2. Disconnect the accelerator pedal position (APP) sensor electrical connector... 3. Remove the APP sensor nuts.'",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Accelerator%20Pedal%20Position%20Sensor/Service%20and%20Repair/",
+      "image_ids": [
+        "285799443",
+        "285813971"
+      ],
+      "approx_mm": {
+        "x": -380,
+        "y": -850,
+        "z": 100
+      }
+    },
+    {
+      "id": "tcm",
+      "name": "Transmission control module (TCM, M82)",
+      "where": "On the ECM bracket at the left rear of the engine compartment, below the ECM.",
+      "side": "left, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "Control Module Location 237174251: 4 - TCM bolt, 5 - TCM; Front Engine Compartment 237189280 callouts 5/6.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/Powertrain%20Component%20Views/",
+      "image_ids": [
+        "237174251",
+        "237189280"
+      ],
+      "approx_mm": {
+        "x": -560,
+        "y": -430,
+        "z": 180
+      }
+    },
+    {
+      "id": "engine_harness",
+      "name": "Engine harness (LNF) main routing",
+      "where": "Starts at X100 below the underhood fuse block (right rear). One trunk runs up over the top of the engine along the coil rail (coil, HO2S1 and G103 branches at the right rear, G104 branch at the right front). A second trunk runs along the left side of the engine past the intake manifold (X162, knock sensors, MAP, generator, boost sensor) and back to the ECM, brake fluid level switch, coolant level switch and washer pump at the left rear.",
+      "side": "both sides",
+      "confidence": "sourced",
+      "evidence": "Engine Harness Routing Views 1 of 2 (LNF) shows the left-side trunk with X162 (2), J137 (5), J142 (6), J120 (8), harness (9) and the ECM bracket (4); 2 of 2 (LNF) shows the right/top trunk with J123 (1), J124 (2), J121 (4), X100 (5), G103 (7), J140 (8), J107 (9).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Harness%20Locations/Engine%20Harness%20Routing%20Views%201%20of%202%20%28LNF%29/",
+      "image_ids": [
+        "675762739",
+        "675792396"
+      ],
+      "approx_mm": {
+        "x": null,
+        "y": null,
+        "z": null
+      }
+    },
+    {
+      "id": "X100",
+      "name": "X100 (38-cavity) IP body harness to engine harness",
+      "where": "Right rear of the engine compartment, below the underhood fuse block.",
+      "side": "right, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'Instrument panel body harness to the engine harness, right rear of the engine compartment, below the fuse block underhood'. Routing view 2 of 2 callout 5.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490695888",
+        "675792396",
+        "1499210312",
+        "1499229586"
+      ],
+      "approx_mm": {
+        "x": 480,
+        "y": -470,
+        "z": 200
+      }
+    },
+    {
+      "id": "X101",
+      "name": "X101 (20-cavity, M82) automatic transmission harness to engine harness",
+      "where": "On the 5L40-E automatic transmission case, behind the engine.",
+      "side": "rear (transmission), side not determined",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'Automatic transmission harness to the engine harness'. Routing view 2 of 2 callout 10 shows it on the side of the transmission case.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490695888",
+        "675792396"
+      ],
+      "approx_mm": {
+        "x": null,
+        "y": null,
+        "z": null
+      }
+    },
+    {
+      "id": "X120",
+      "name": "X120 (16-cavity) IP body harness to forward lamp harness",
+      "where": "Right rear of the engine compartment, below the underhood fuse block (not an engine-harness connector).",
+      "side": "right, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'Instrument Panel body harness to the forward lamp harness, right rear of the engine compartment below fuse block underhood'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490722038",
+        "1499177896",
+        "1499229586"
+      ],
+      "approx_mm": {
+        "x": 500,
+        "y": -490,
+        "z": 180
+      }
+    },
+    {
+      "id": "X122",
+      "name": "X122 (2-cavity, Sky) IP body harness to forward lamp harness",
+      "where": "Under the underhood fuse block, about 30 cm from X100.",
+      "side": "right, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'Instrument panel body harness to the forward lamp harness, under the underhood fuse block, approximately 30 cm (11.8 in) from X100'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490722038",
+        "1499229586"
+      ],
+      "approx_mm": {
+        "x": 520,
+        "y": -450,
+        "z": 160
+      }
+    },
+    {
+      "id": "X160",
+      "name": "X160 (8-cavity) fuel injector harness to engine harness - LE5 ONLY",
+      "where": "Not present on the LNF. On the LE5 it is at the top rear of the engine.",
+      "side": "n/a for LNF",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'X160 (8 Cavities) (LE5) Fuel injector harness to the engine harness, top rear of engine'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490722038"
+      ],
+      "approx_mm": {
+        "x": null,
+        "y": null,
+        "z": null
+      }
+    },
+    {
+      "id": "X162",
+      "name": "X162 (12-cavity, LNF) engine harness to IP body harness",
+      "where": "Left side of the engine in the left-side harness trunk, near knock sensor 1, about 16.5 cm from the main breakout.",
+      "side": "left, front-mid, low",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'X162 (12 Cavities) (LNF) Engine harness to the instrument panel body harness, approximately 16.5 cm (6.5 in) from the main breakout, near knock sensor 1'. Routing view 1 of 2 callout 2.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490722038",
+        "675762739"
+      ],
+      "approx_mm": {
+        "x": -170,
+        "y": -130,
+        "z": 130
+      }
+    },
+    {
+      "id": "X406",
+      "name": "X406 (8-cavity) IP body harness to rear chassis harness",
+      "where": "Rear of the vehicle, not part of the engine harness: about 16 cm from the X408 breakout.",
+      "side": "rear of vehicle",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'Instrument panel body harness to the rear chassis harness, approximately 16 cm (6.3 in) from the X408 breakout'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490722038"
+      ],
+      "approx_mm": {
+        "x": null,
+        "y": null,
+        "z": null
+      }
+    },
+    {
+      "id": "X408",
+      "name": "X408 (8-cavity) rear chassis harness to IP body harness",
+      "where": "Rear of the vehicle, not part of the engine harness: about 19 cm from the X409 breakout.",
+      "side": "rear of vehicle",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'Rear chassis harness to the instrument panel body harness, approximately 19 cm (7.5 in) from the breakout for X409'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490722038"
+      ],
+      "approx_mm": {
+        "x": null,
+        "y": null,
+        "z": null
+      }
+    },
+    {
+      "id": "X500_X501_X600",
+      "name": "X500/X501 (left hood hinge) and X600 (right hood hinge) door harness connectors",
+      "where": "Under the hood at the left hood hinge (X500, X501) and the right hood hinge (X600); body connectors, not engine.",
+      "side": "left and right rear corners (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'under hood at left hood hinge' (X500, X501); 'under hood at right hood hinge' (X600).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490752113"
+      ],
+      "approx_mm": {
+        "x": null,
+        "y": null,
+        "z": null
+      }
+    },
+    {
+      "id": "G101",
+      "name": "Ground G101",
+      "where": "Left front corner of the engine compartment on the frame rail, rearward of G105.",
+      "side": "left, front (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'At the left front corner of the engine compartment, mounted on the frame rail, rearward of G105'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490752113",
+        "1499177896",
+        "1008851317"
+      ],
+      "approx_mm": {
+        "x": -460,
+        "y": 550,
+        "z": 100
+      }
+    },
+    {
+      "id": "G102",
+      "name": "Ground G102",
+      "where": "Right front corner of the engine compartment on the frame rail.",
+      "side": "right, front (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'At the right front corner of the engine compartment, mounted on the frame rail'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490752113",
+        "1499177896",
+        "1008851317"
+      ],
+      "approx_mm": {
+        "x": 460,
+        "y": 600,
+        "z": 100
+      }
+    },
+    {
+      "id": "G103",
+      "name": "Ground G103 (engine)",
+      "where": "On the engine at the right rear corner. The A-Z says lower right rear; the routing view draws it at the right rear of the head/block, fed from the coil-4 end of the top harness.",
+      "side": "right, rear",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'On the engine, at the lower right rear corner'. Routing view 2 of 2 callout 7; splice J140 is '5 cm from ignition coil 4 breakout towards G103'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490752113",
+        "675792396"
+      ],
+      "approx_mm": {
+        "x": 120,
+        "y": -430,
+        "z": 200
+      }
+    },
+    {
+      "id": "G104",
+      "name": "Ground G104 (engine)",
+      "where": "On the right front corner of the engine.",
+      "side": "right, front",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'On the right front corner of the engine'. J121 and J126 are each about 4.5 cm from the G104 breakout.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490752113"
+      ],
+      "approx_mm": {
+        "x": 110,
+        "y": 20,
+        "z": 250
+      }
+    },
+    {
+      "id": "G105",
+      "name": "Ground G105",
+      "where": "Left front corner of the engine compartment on the frame rail, forward of G101.",
+      "side": "left, front (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'At the left front corner of the engine compartment, mounted on the frame rail, forward of G101'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490752113",
+        "1499177896",
+        "1008851317"
+      ],
+      "approx_mm": {
+        "x": -460,
+        "y": 650,
+        "z": 100
+      }
+    },
+    {
+      "id": "G106",
+      "name": "Ground G106",
+      "where": "Under the underhood fuse block on the outside of the right frame rail, beside the battery.",
+      "side": "right, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z: 'In the engine compartment, under the underhood fuse block, mounted on the outside of the frame rail'.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490752113",
+        "362076368",
+        "362103629"
+      ],
+      "approx_mm": {
+        "x": 560,
+        "y": -470,
+        "z": 150
+      }
+    },
+    {
+      "id": "J102",
+      "name": "Splice J102 (LNF) (engine harness)",
+      "where": "In the engine harness, about 15 cm from the brake fluid level switch towards the ECM breakout (CKT 2700). Coordinates are estimated from the named breakout.",
+      "side": "left, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 15 cm from the brake fluid level switch towards the ECM breakout (CKT 2700).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490752113"
+      ],
+      "approx_mm": {
+        "x": -430,
+        "y": -500,
+        "z": 350
+      }
+    },
+    {
+      "id": "J104",
+      "name": "Splice J104 (engine harness)",
+      "where": "In the engine harness, about 12 cm from the generator breakout towards the EVAP canister purge solenoid (CKT 250). Coordinates are estimated from the named breakout.",
+      "side": "left, front-mid",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 12 cm from the generator breakout towards the EVAP canister purge solenoid (CKT 250).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490778696"
+      ],
+      "approx_mm": {
+        "x": -230,
+        "y": -30,
+        "z": 250
+      }
+    },
+    {
+      "id": "J107",
+      "name": "Splice J107 (engine harness)",
+      "where": "In the engine harness, about 3 cm from the HO2S 1 breakout towards ignition coil 3 (CKT 450). Coordinates are estimated from the named breakout.",
+      "side": "right/top, rear",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 3 cm from the HO2S 1 breakout towards ignition coil 3 (CKT 450). Also called out in the LNF engine harness routing view.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490778696",
+        "675792396"
+      ],
+      "approx_mm": {
+        "x": 90,
+        "y": -280,
+        "z": 430
+      }
+    },
+    {
+      "id": "J108",
+      "name": "Splice J108 (engine harness)",
+      "where": "In the engine harness, about 5 cm from the brake fluid level switch breakout towards the ECM (CKT 451). Coordinates are estimated from the named breakout.",
+      "side": "left, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 5 cm from the brake fluid level switch breakout towards the ECM (CKT 451).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490778696"
+      ],
+      "approx_mm": {
+        "x": -440,
+        "y": -500,
+        "z": 340
+      }
+    },
+    {
+      "id": "J110",
+      "name": "Splice J110 (LNF) (engine harness)",
+      "where": "In the engine harness, about 10 cm from the brake fluid level switch breakout towards the ECM (CKT 5514). Coordinates are estimated from the named breakout.",
+      "side": "left, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 10 cm from the brake fluid level switch breakout towards the ECM (CKT 5514).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490778696"
+      ],
+      "approx_mm": {
+        "x": -460,
+        "y": -490,
+        "z": 330
+      }
+    },
+    {
+      "id": "J116",
+      "name": "Splice J116 (MA5 + LNF) (engine harness)",
+      "where": "In the engine harness, about 13.5 cm from X100 towards the G104 breakout (CKT 24). Coordinates are estimated from the named breakout.",
+      "side": "right, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 13.5 cm from X100 towards the G104 breakout (CKT 24).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490778696"
+      ],
+      "approx_mm": {
+        "x": 420,
+        "y": -460,
+        "z": 170
+      }
+    },
+    {
+      "id": "J117",
+      "name": "Splice J117 (engine harness)",
+      "where": "In the engine harness, about 11.5 cm from the ignition coil 1 breakout to X100 (CKT 5292). Coordinates are estimated from the named breakout.",
+      "side": "top, front",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 11.5 cm from the ignition coil 1 breakout to X100 (CKT 5292).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490778696"
+      ],
+      "approx_mm": {
+        "x": 40,
+        "y": -50,
+        "z": 450
+      }
+    },
+    {
+      "id": "J120",
+      "name": "Splice J120 (LNF) (engine harness)",
+      "where": "In the engine harness, about 4 cm from the intake air pressure and temperature sensor breakout to knock sensor 1 (CKT 20). Coordinates are estimated from the named breakout.",
+      "side": "left, front",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 4 cm from the intake air pressure and temperature sensor breakout to knock sensor 1 (CKT 20). Also called out in the LNF engine harness routing view.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490778696",
+        "675762739"
+      ],
+      "approx_mm": {
+        "x": -260,
+        "y": 60,
+        "z": 180
+      }
+    },
+    {
+      "id": "J121",
+      "name": "Splice J121 (LNF) (engine harness)",
+      "where": "In the engine harness, about 4.5 cm from the G104 breakout towards X100 (CKT 5293). Coordinates are estimated from the named breakout.",
+      "side": "right, front",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 4.5 cm from the G104 breakout towards X100 (CKT 5293). Also called out in the LNF engine harness routing view.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490778696",
+        "675792396"
+      ],
+      "approx_mm": {
+        "x": 120,
+        "y": 0,
+        "z": 250
+      }
+    },
+    {
+      "id": "J123",
+      "name": "Splice J123 (LNF) (engine harness)",
+      "where": "In the engine harness, about 3 cm from the ignition coil 3 breakout towards ignition coil 4 (CKT 2130). Coordinates are estimated from the named breakout.",
+      "side": "top, rear",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 3 cm from the ignition coil 3 breakout towards ignition coil 4 (CKT 2130). Also called out in the LNF engine harness routing view.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490778696",
+        "675792396"
+      ],
+      "approx_mm": {
+        "x": 40,
+        "y": -290,
+        "z": 450
+      }
+    },
+    {
+      "id": "J124",
+      "name": "Splice J124 (LNF) (engine harness)",
+      "where": "In the engine harness, about 3 cm from the ignition coil 3 breakout towards ignition coil 2 (CKT 2129). Coordinates are estimated from the named breakout.",
+      "side": "top, rear-mid",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 3 cm from the ignition coil 3 breakout towards ignition coil 2 (CKT 2129). Also called out in the LNF engine harness routing view.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490778696",
+        "675792396"
+      ],
+      "approx_mm": {
+        "x": 40,
+        "y": -235,
+        "z": 450
+      }
+    },
+    {
+      "id": "J126",
+      "name": "Splice J126 (LNF) (engine harness)",
+      "where": "In the engine harness, about 4.5 cm from the G104 breakout towards the intake air pressure and temperature sensor breakout (CKT 705). Coordinates are estimated from the named breakout.",
+      "side": "right, front",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 4.5 cm from the G104 breakout towards the intake air pressure and temperature sensor breakout (CKT 705).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490778696"
+      ],
+      "approx_mm": {
+        "x": 100,
+        "y": 40,
+        "z": 250
+      }
+    },
+    {
+      "id": "J137",
+      "name": "Splice J137 (LNF) (engine harness)",
+      "where": "In the engine harness, about 4 cm from the engine coolant level switch breakout towards the windshield washer fluid pump (CKT 5290). Coordinates are estimated from the named breakout.",
+      "side": "left, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 4 cm from the engine coolant level switch breakout towards the windshield washer fluid pump (CKT 5290). Also called out in the LNF engine harness routing view.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490806066",
+        "675762739"
+      ],
+      "approx_mm": {
+        "x": -480,
+        "y": -500,
+        "z": 300
+      }
+    },
+    {
+      "id": "J140",
+      "name": "Splice J140 (LNF) (engine harness)",
+      "where": "In the engine harness, about 5 cm from the ignition coil 4 breakout towards G103 (CKT 552). Coordinates are estimated from the named breakout.",
+      "side": "top/right, rear",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 5 cm from the ignition coil 4 breakout towards G103 (CKT 552). Also called out in the LNF engine harness routing view.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490806066",
+        "675792396"
+      ],
+      "approx_mm": {
+        "x": 60,
+        "y": -380,
+        "z": 440
+      }
+    },
+    {
+      "id": "J141",
+      "name": "Splice J141 (LNF) (engine harness)",
+      "where": "In the engine harness, about 15 cm from the windshield washer fluid pump towards the brake fluid switch (CKT 407). Coordinates are estimated from the named breakout.",
+      "side": "left, rear (vehicle)",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 15 cm from the windshield washer fluid pump towards the brake fluid switch (CKT 407).",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490806066"
+      ],
+      "approx_mm": {
+        "x": -520,
+        "y": -480,
+        "z": 150
+      }
+    },
+    {
+      "id": "J142",
+      "name": "Splice J142 (LNF) (engine harness)",
+      "where": "In the engine harness, about 7 cm from the manifold absolute pressure sensor breakout towards the generator breakout. Coordinates are estimated from the named breakout.",
+      "side": "left, mid",
+      "confidence": "sourced",
+      "evidence": "A-Z Index (paraphrased; inch values omitted): in the engine harness, about 7 cm from the manifold absolute pressure sensor breakout towards the generator breakout. Also called out in the LNF engine harness routing view.",
+      "source_url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Locations/Component%20Locations/A%20-%20Z%20Index/",
+      "image_ids": [
+        "1490806066",
+        "675762739"
+      ],
+      "approx_mm": {
+        "x": -230,
+        "y": -230,
+        "z": 320
+      }
+    }
+  ]
+}

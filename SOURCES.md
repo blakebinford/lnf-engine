@@ -1,0 +1,289 @@
+# Sources: LNF 2.0L Turbo in the 2008 Saturn Sky Red Line
+
+Research date: 2026-12-06. The detailed evidence (quotes, image ids, page URLs, conflicts) is in `research/`. This file is the index and the confidence register for the model.
+
+## 1. Source list
+
+| Key | Source | Type | Date |
+|---|---|---|---|
+| **SM** | Operation CHARM, *2008 Saturn Sky L4-2.0L Turbo*, Repair and Diagnosis. GM service information for this exact vehicle: specifications, descriptions, removal procedures, component and harness location views, connector end views, electrical schematics, DTC procedures. https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/ | Factory (GM SI) | MY2008, accessed 2026-12-06 |
+| **PL** | Operation CHARM, same vehicle, Parts and Labor (OEM part numbers, labor times). https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/ | Factory | MY2008, accessed 2026-12-06 |
+| **OM** | GM, *2007 Saturn Sky Owner's Manual*, pp. 244-245 (2.0L engine compartment overview), p. 271 (battery). Mirror: https://www.manualsdir.com/manuals/147413/saturn-2007-sky.html?page=244 | Factory | MY2007 (printed 2006) |
+| **GMPK** | GM press kit and GM Powertrain spec sheet, "New Ecotec 2.0-liter Direct Injection Turbo Engine". http://www.autoinfo.jp/release/060101_Solstice_GXP.pdf | Factory | 2006-01-01 |
+| **SAT08** | Saturn.com 2008 Sky spec pages (Red Line). Copy: https://allcarcentral.com/Saturn_pdf/saturn_Sky_2008_specs.pdf | Factory | printed 2008-04-20 |
+| **GMPC** | GM parts catalog diagrams for the 2008 Sky 2.0L (gmpartsgiant.com, gmpartsdirect.com) | Factory catalog (dealer sites) | accessed 2026-12-06 |
+| **SAAB** | Saab WIS, 9-3 MY2008 B207 technical data (sibling Ecotec 2.0 turbo). https://saabwisonline.com/9-3-9440/2008/2-engine/4-cyl-petrol-e85/basic-engine/technical-data/general-data | Factory, sibling engine | MY2008 |
+| **GMR** | GM Racing, *ECOTEC Racing Engine Handbook* (Gen I block deck height). https://www.dfkitcar.com/forum/attachments/ecotec-engine-handbook-pdf.20794/ | Factory, sibling block | c. 2003 |
+| **GMCAM** | GM "ECOtec Camshaft Info" sheet: LNF cam lift, valve lift, duration, lobe centers (cited in `research/web.md` section 1.4) | Factory | 2006 |
+| **SCAN** | Our LiDAR scan of the engine bay (`redline-scan.glb`, Scaniverse, meters). Notes in `research/scan.md` | Measured, our car | 2026 |
+| **OWNER** | Owner confirmation: battery is under the underhood fuse block on the passenger side; the black box in the scan is the fuse block | Our car | 2026-12-06 |
+| **FORUM** | solsticeforum.com, saturnsky.net, cobaltss.net and similar owner threads (URLs in `research/web.md`) | Anecdotal | various |
+
+Research files:
+- `research/mechanical.md`, `research/mechanical.json`: specs, construction, oil/coolant/air/fuel paths (from SM).
+- `research/locations.md`, `research/locations.json`: installed position of 104 items (from SM, with image ids).
+- `research/web.md`: web facts, dimensions from sibling engines, Kappa layout, known issues.
+- `research/partnumbers.md`, `research/partnumbers.json`: part numbers (PL, GMPC).
+- `research/pinouts_ecm_inline.md/.json`, `research/pinouts_components.md/.json`, `research/circuits.md/.json`: wiring (section 6).
+- `research/diagnostics.md`: P0652, P0343, P0368, C0561 procedures and TSBs (from SM).
+- `research/scan.md`: scan axes and landmarks.
+- `research/dtc_list.json`, `research/dtc_list.md`: GM trouble code list for this car.
+
+## 2. Model coordinate system
+
+Units are millimeters. Origin is the crankshaft centerline at the front face of the block.
+- **+X** = vehicle right (passenger side). **-X** = vehicle left (driver side).
+- **+Y** = up.
+- **+Z** = toward the rear of the car (firewall, flexplate). The timing and accessory drive end is at Z < 0.
+
+## 3. Orientation and layout (all sourced)
+
+| Fact | Source | Confidence |
+|---|---|---|
+| Engine longitudinal; timing chain and accessory drive face the radiator; flexplate and 5L40-E at the rear | SM, OM, SCAN | sourced |
+| Intake manifold, throttle body, fuel rail, injectors, HPFP on the **driver (left)** side | SM (procedures, location views), OM, SCAN | sourced |
+| Exhaust manifold, turbo, catalytic converter, O2 sensors on the **passenger (right)** side | SM, OM, SCAN | sourced |
+| Engine sits mostly behind the front axle ("front-mid") | FORUM (GM quote), OM drawing | sourced |
+| Battery under the hood, passenger-side rear, below the underhood fuse block (not in the trunk) | SM (battery replacement procedure), OM p. 245, OWNER, SCAN | sourced |
+| Crank turns clockwise viewed from the front; firing order 1-3-4-2; cylinder 1 at the front | SM (rotation, firing order); cylinder 1 at front is GM convention | sourced |
+
+## 4. Engine specifications
+
+| Spec | Value | Source | Confidence |
+|---|---|---|---|
+| Bore x stroke | 86.0 x 86 mm (1998 cc) | SM, GMPK | sourced |
+| Compression ratio | 9.2:1 | SM, GMPK, SAT08 | sourced |
+| Valves | 16 (2 intake, 2 exhaust per cylinder), DOHC | SM | sourced |
+| Firing order | 1-3-4-2 | SM, GMPK | sourced |
+| Main bearings | 5, thrust on #2; bedplate lower crankcase | SM | sourced |
+| Balance shafts | 2, block-mounted either side of the crankcase below the bores, single chain, hydraulic tensioner; chain also drives the water pump | SM | sourced |
+| Balance shaft speed | 2x crank assumed (normal for an I4); tooth counts not given | none | estimated |
+| Timing drive | single-row roller chain; tensioner + adjustable guide on the slack side, fixed guide, upper guide between cams, oil nozzle | SM | sourced |
+| Cam phasers | hydraulic, intake and exhaust; solenoids at the front of the head. Range: SM says 50 deg on two pages and 25 deg on another (likely crank vs cam degrees) | SM | sourced (conflict noted) |
+| Valvetrain | roller finger followers, hydraulic lash adjusters, intake valve rotators | SM | sourced |
+| Valve lift / duration / lobe centers | 10.30 mm both; 203.6 / 194.0 deg at 1 mm; intake 126 deg, exhaust -120 deg | GMCAM | sourced (web, GM sheet) |
+| Valve head diameters | 35.1 intake / 30.1 exhaust (Gen I head data) | SAAB | estimated |
+| Connecting rod length | 145.5 mm | SAAB, FORUM | estimated |
+| Deck height | ~221 mm (Gen I race block) | GMR, cross-checked by stack-up | estimated |
+| Bore spacing | 96 mm | FORUM only | estimated |
+| Head height | modeled at 154 mm so the published 10.3 mm lift valvetrain fits (SAAB Gen I head is 129 mm; LNF head differs) | SAAB, derived | estimated |
+| Overall envelope | ~665 x 642 x 655 mm (Gen I Ecotec, accessories not defined) | Wikipedia | estimated |
+| Crank reluctor | 58X (60-2) | SM | sourced |
+| Cam reluctors | 4 teeth of different widths, at the rear ends of the camshafts | SM (images; text says sprockets, images show rear) | sourced (conflict noted) |
+| HPFP drive | 3-lobe cam on the intake camshaft (inferred from the intake cam procedure), roller lifter | SM | sourced (camshaft inferred) |
+| Fuel pressure | low side 395-464 kPa; rail 3.5-5.5 MPa at idle (3.8 desired) | SM | sourced |
+| Boost | up to 20 psi; MAP up to 240 kPa; 140 kPa with wastegate solenoid off | SM | sourced |
+| Oil pressure | 345-552 kPa at 1000 rpm; 137-193 kPa hot idle | SM | sourced |
+| Oil pump | gerotor in the front cover, driven by the crank | SM | sourced |
+| Thermostat | inlet-side (in the radiator-outlet path), housing at the right rear of the block with the ECT sensor; opening temperature not in SM | SM | sourced (temp not found) |
+
+## 5. Parts list with position source and confidence
+
+"Sourced" means the position (side, end, height band) comes from SM, OM, SCAN or OWNER. Sizes and exact coordinates of every part are modeled from the specs above and are within a few centimeters at best. "Estimated" means the position itself is inferred. Image ids refer to SM pages listed in `research/locations.md`.
+
+### Core and rotating assembly
+| Part | Position | Source | Confidence |
+|---|---|---|---|
+| Cylinder block (aluminum, iron liners) | center | SM | sourced |
+| Bedplate (lower crankcase with integral main caps) | below block | SM | sourced |
+| Oil pan | bottom | SM | sourced |
+| Crankshaft (5 mains) | crank centerline | SM | sourced |
+| Connecting rods (4) | in bores | SM; length from SAAB | sourced (length estimated) |
+| Pistons with rings (4) | in bores | SM | sourced |
+| Flexplate (automatic) | rear of crank | SM | sourced |
+| Harmonic balancer / crank pulley (two grooves: main belt, PS belt) | front of crank | SM | sourced |
+| Balance shafts (2) | block, left and right of crankcase below bores | SM | sourced |
+| Rear main seal | rear of block | SM | sourced |
+| Head gasket | block deck | SM | sourced |
+| Cylinder head | on block | SM | sourced |
+| Cam cover (with PCV baffle and orifice) | top of head | SM | sourced |
+| Front (timing) cover with water pump access plate | front | SM | sourced |
+| Engine top cover / insulator | top | SM | sourced |
+
+### Valvetrain and timing
+| Part | Position | Source | Confidence |
+|---|---|---|---|
+| Intake camshaft | head, left | SM | sourced |
+| Exhaust camshaft | head, right | SM | sourced |
+| Intake cam phaser (actuator) | front of intake cam | SM | sourced |
+| Exhaust cam phaser (actuator) | front of exhaust cam | SM | sourced |
+| Valves (8 intake, 8 exhaust), springs, retainers | head | SM | sourced |
+| Roller finger followers (16) | head | SM | sourced |
+| Hydraulic lash adjusters (16) | head | SM | sourced |
+| Timing chain | front | SM | sourced |
+| Timing chain guides (adjustable, fixed, upper) | front | SM | sourced |
+| Timing chain tensioner (threads into head) | front | SM | sourced |
+| Balance shaft chain, guides, tensioner | front, lower | SM | sourced |
+| Cam phaser solenoids, intake and exhaust | front top of head, intake on the left of the pair | SM | sourced |
+
+### Ignition
+| Part | Position | Source | Confidence |
+|---|---|---|---|
+| Ignition coils 1-4 (individual coil-on-plug) | top center of cam cover, 1 at front | SM, SCAN | sourced |
+| Spark plugs 1-4 | center of each chamber | SM | sourced |
+
+### Fuel
+| Part | Position | Source | Confidence |
+|---|---|---|---|
+| Fuel feed line from tank (with pulse dampener, service valve) | chassis line to left rear of engine | SM | sourced |
+| In-tank pump module (ghost) | fuel tank behind the seats | SM | sourced |
+| High-pressure fuel pump | rear of head, intake (left) side, standing up from a head bore | SM, SCAN | sourced |
+| HPFP roller lifter (cam follower) | under the pump, on the intake cam's 3-lobe cam | SM | sourced |
+| HPFP connector | on top of the pump; engine harness clipped to the pump cover | SM | sourced |
+| High-pressure line (fuel feed intermediate pipe) | HPFP down to rear of rail | SM | sourced |
+| Fuel rail | left side of head below the intake runners | SM | sourced |
+| Fuel rail pressure sensor | front end of rail, left front | SM | sourced |
+| Direct injectors 1-4 | left side of head below the intake ports | SM | sourced |
+| EVAP purge solenoid | top rear of intake manifold, left | SM | sourced |
+| EVAP canister (ghost) | at the fuel tank behind the seats | SM | sourced |
+
+### Air and boost
+| Part | Position | Source | Confidence |
+|---|---|---|---|
+| Air cleaner box and filter | front of bay, ahead of engine, above radiator | SM, OM, SCAN | sourced |
+| MAF/IAT sensor | air cleaner outlet, right rear corner of the box | SM | sourced |
+| Intake duct (air cleaner to turbo) | over the front of the engine to the right side | SM, SCAN | sourced (path estimated) |
+| Turbocharger (compressor side), closed unit | right side, below head level; SM says mid-length, the scan puts the inlet elbow about 5 cm further back, so the model splits the difference | SM, SCAN | sourced (fore-aft estimated) |
+| Compressor bypass valve (on the turbo) | compressor housing, right | SM | sourced |
+| Bypass valve solenoid | top of engine, left front near the throttle body | SM | sourced |
+| Charge pipe, turbo to intercooler | down the right front to the intercooler | SM | sourced (path estimated) |
+| Intercooler (air-to-air, crossflow) | low at the very front, ahead of the radiator; inlet right, outlet left | SM | sourced |
+| Charge pipe, intercooler to throttle body | up the left front to the throttle body | SM, SCAN | sourced (path estimated) |
+| Boost pressure / IAT2 sensor | on the intercooler outlet pipe, left front | SM | sourced |
+| Throttle body | front end of the intake manifold, left, facing forward | SM, SCAN | sourced |
+| Intake manifold (cast aluminum) | left side of head | SM, GMPK | sourced |
+| MAP sensor | top of intake manifold near port 3 | SM | sourced |
+| Intake ports | head, left | SM | sourced |
+
+### Exhaust
+| Part | Position | Source | Confidence |
+|---|---|---|---|
+| Exhaust ports | head, right | SM | sourced |
+| Exhaust manifold (dual-plane, separate from turbo) | right side of head | SM | sourced |
+| Turbocharger (turbine side), closed unit | right side | SM | sourced |
+| Wastegate actuator | on the turbo | SM (shown as part of turbo) | estimated (mounting face) |
+| Wastegate solenoid | right side, just ahead of the turbo at turbo height | SM | sourced |
+| Downpipe / exhaust pipe | from converter rearward under the car | SM | sourced (path estimated) |
+| Catalytic converter (bolted to turbine outlet) | right side, down and rearward | SM | sourced |
+| Upstream O2 sensor (HO2S 1) | turbine outlet / converter inlet | SM | sourced |
+| Downstream O2 sensor (HO2S 2) | converter outlet, under right rear of engine | SM | sourced |
+
+### Cooling
+| Part | Position | Source | Confidence |
+|---|---|---|---|
+| Water pump (closed unit, chain-driven by balance shaft chain) | front of block behind the front-cover access plate, right of center | SM | sourced |
+| Thermostat and housing | right rear of block | SM | sourced |
+| ECT sensor | in the thermostat housing, right rear | SM | sourced |
+| Water transfer pipe (thermostat housing to pump) | along right side of block | SM | estimated (path) |
+| Radiator | front, behind the intercooler | SM | sourced |
+| Upper (inlet) hose | head coolant outlet to radiator inlet | SM | estimated (engine-end side not clear) |
+| Lower (outlet) hose | radiator outlet to thermostat housing, branch to surge tank | SM | sourced (path estimated) |
+| Heater hoses to firewall | from thermostat housing pipes, right rear, to the heater core | SM | sourced |
+| Coolant surge tank | left rear corner of the bay, outboard behind the wheel well (position measured from SCAN) | SM, OM, SCAN | sourced |
+| Turbo coolant feed and return lines | head fitting to turbo; turbo to thermostat housing | SM | sourced |
+| Engine oil cooler (coolant-fed) | left rear of block | SM | sourced |
+| Cooling fan (2-speed, ECM-controlled) | behind radiator | SM | sourced |
+
+### Lubrication
+| Part | Position | Source | Confidence |
+|---|---|---|---|
+| Oil pump (gerotor, closed unit) | in the front cover, on the crank | SM | sourced |
+| Oil pickup and screen | in the pan | SM | sourced (shape estimated) |
+| Oil filter (cartridge in block-cast housing, top access) | left side, rear half | SM, FORUM | sourced |
+| Oil pressure sensor | lower left rear of block above the starter | SM | sourced |
+| Dipstick | left side; SM puts the tube at the left front by the throttle body, OM drawing shows it in the rear half | SM vs OM | sourced (conflict: will check against SCAN) |
+| Oil fill cap | rear end of the cam cover | SM, OM | sourced (lateral offset estimated) |
+| PCV system (cam cover orifice, one-way valve, hose to turbo inlet) | cam cover and intake manifold | SM | sourced |
+| Turbo oil feed and return | block right side to turbo center housing and back | SM, SCAN | sourced |
+| Piston oil jets (4) | bolted into block from below | SM | sourced |
+| Oil level sensor | **not fitted**: SM's "oil level indicator" is the dipstick | SM, PL, GMPC | sourced (absent) |
+
+### Accessories
+| Part | Position | Source | Confidence |
+|---|---|---|---|
+| Generator (Valeo TG15, 140 A) | upper left front | SM | sourced |
+| A/C compressor | lower left front, below generator | SM | sourced |
+| Starter | left side, rear, low, on the transmission flange | SM | sourced |
+| Serpentine belt (crank, tensioner, generator, A/C) | front | SM | sourced |
+| Belt tensioner | front, left of center | SM | sourced |
+| Idler pulleys | **none on this engine** (no idler on the main belt) | SM, GMPC | sourced (absent) |
+| Power steering pump, belt and tensioner (separate short belt) | lower right front | SM | sourced |
+
+### Electrical
+| Part | Position | Source | Confidence |
+|---|---|---|---|
+| Engine control module (with TCM on the same bracket) | left rear corner of the bay, outboard behind the left wheelhouse, near the surge tank and washer bottle (not visible in SCAN; exact spot estimated) | SM, FORUM | sourced (exact spot estimated) |
+| Engine harness trunks (top trunk along the coil rail; left trunk along the intake manifold to the ECM) | see section 6 | SM (routing views 675762739, 675792396) | sourced (paths estimated) |
+| Inline connector X100 (engine to body), X162 (engine to injector jumper) | X100 right rear below fuse block; X162 left side near knock sensor 1 | SM | sourced |
+| CKP sensor | left rear of block, just above the pan rail, behind the starter | SM | sourced |
+| CMP sensor, intake | rear face of head, left, next to the HPFP | SM | sourced |
+| CMP sensor, exhaust | rear face of head, right | SM | sourced |
+| Knock sensors (2) | left side of block under the intake manifold, front (cyl 1-2) and rear (cyl 3-4) | SM | sourced |
+| Underhood fuse block | right rear corner of the bay | SM, OM, SCAN, OWNER | sourced |
+| Battery and cables | under the fuse block, right rear; cables forward along the right rail, across the front, down the left side to the starter | SM, OWNER | sourced (path estimated) |
+| Engine grounds G103 (right rear of engine), G104 (right front of engine) | engine | SM | sourced |
+| Gas pedal position sensor (ghost) | driver footwell, on the pedal bracket | SM | sourced |
+| EBCM / ABS module (ghost, for the serial data circuit) | left frame rail; fore-aft position conflicts between two SM views | SM | sourced (fore-aft estimated) |
+| Brake booster vacuum sensor, A/C refrigerant pressure sensor, fuel tank pressure sensor (ghosts, they share 5 V references) | per SM locations | SM | sourced |
+
+### Context ghosts (not selectable)
+| Part | Position | Source | Confidence |
+|---|---|---|---|
+| Firewall / cowl | behind the engine | OM, SCAN | sourced (shape estimated) |
+| Front frame rails | either side | SM, FORUM | estimated (shape) |
+| Strut / spring towers | ahead of the engine | OM drawing | estimated (shape) |
+| 5L40-E bellhousing outline | behind the block | SM | estimated (shape) |
+
+## 6. Wiring sources
+
+All pin numbers, wire colors and circuit numbers come from SM. Nothing was taken from forums. Where SM disagrees with itself, the wire is drawn dashed and labeled **unverified**, and both values are shown.
+
+| Data | SM pages | Research file |
+|---|---|---|
+| ECM X1 (96-way) and X2 (58-way) pin tables | Diagrams > Connector Views > Component Connector End Views > Powertrain Management (images 1525901639, 1525918233, 1525935067, 1525941034, 1525957463) | `pinouts_ecm_inline.json` |
+| Inline connectors X100, X101, X120, X122, X162, X400, X401, X406, X408 | Diagrams > Connector Views > Connectors By Number | `pinouts_ecm_inline.json` |
+| Component connectors (39: sensors, injectors, coils, HPFP, solenoids, throttle body, O2 sensors, generator, fan, EBCM, DLC, underhood fuse block X1-X4) | Component Connector End Views (Powertrain; Engine, Cooling and Exhaust; HVAC; Starting and Charging; Brakes; Fuse Block) | `pinouts_components.json` |
+| Circuit paths (140 circuits: splices, inline cavities, fuses, relays, grounds) | Engine Controls Schematics (images 680241620 power/ground/data, 680251494 5-volt and low reference, 680264507, 680273010, 680281284, 680287667, 680300921, 680314036, 680322258, 680330145), Starting, Charging, Cooling Fan, Power Distribution 1-9, Ground Distribution, ABS | `circuits.json` |
+| Connector and splice locations | Locations > Harness Locations (Engine Harness Routing Views 1 and 2 of 2 (LNF)), A-Z Index | `locations.json` |
+| P0652, P0343, P0368, C0561 procedures and readings | A L L Diagnostic Trouble Codes > P0652 etc. | `diagnostics.md` |
+
+### Items that will be marked unverified (dashed)
+- **Gas pedal (APP) sensor and starter connector faces.** SM has no end view for either. Pin letters for the APP sensor come from the schematic only.
+- **Splice on circuit 705** (cam sensor 5 V reference): J126 in the 5-volt schematic, J129 in the ignition sensor schematic.
+- **Injector cylinder 2 supply, circuit 4902**: D-BU at X162 pin 8, D-BU/WH at ECM X1-29 (verified by eye on both images).
+- **Ignition coil 2 and 4 low reference**: circuit 2129 BN vs 2130 BN/WH tags conflict between the coil end views and the ignition schematic.
+- **Starter relay control**: the schematics show ECM X2-12 (447 YE); the pin tables show X2-57 (6386 PU/WH).
+- **MAF low reference 2760**: BK in the schematics, TN in the end views. **FRP low reference 808** sensor side: TN vs GY.
+- **HO2S 2 ECM pins X2-23 and X2-7**: captions swapped between schematic and pin table.
+- **Brake booster vacuum sensor signal (X2-29)** and vacuum pump relay (X2-20): in schematics, "Not Used" in the ECM pin table.
+- **Connector face orientation.** SM never states which side its end views show. The drawings look like the mating (terminal) face; the backprobe (wire-side) view is drawn as its mirror image and labeled as derived.
+- The full list of 23 source conflicts is in `research/circuits.md`.
+
+### Other wiring facts that shape the model
+- 5 V reference 2 = ECM X1-15 (705 GY) to both cam sensors pin A through one splice, and ECM X2-49 (1164 WH/BK) through X100 B9 to APP sensor 1 pin F. Shared cam sensor low reference X1-41 (552 TN) through J140.
+- The HPFP connector carries only its own two wires (X1-73 7300 PU, X1-5 7301 YE). No 5 V reference passes through it. The engine harness is clipped to the HPFP cover, and the intake cam sensor connector sits beside the pump.
+- There is no direct ECM-to-ABS wire. High-speed GMLAN runs ECM to TCM to X100 B2/B3 to the EBCM, on to the BCM and the DLC. One 120-ohm terminator is in the ECM, the other is external.
+- The LNF cooling fan has no relay: Fuse 1 (60 A) feeds it and ECM X2-46 (2368 WH) controls its speed.
+
+## 6a. Trouble codes
+
+Every code shown in the app is checked against GM's DTC list for this vehicle (P Code List and C Code List pages of SM, transcribed in `research/dtc_list.json`; 228 codes apply to the 2.0L). Descriptors are GM's wording. `scripts/check-data.mjs` fails a code that is not on the list. Some generic codes I first assumed were replaced: for example the LNF coils use P2300-P2310, not P0351-P0354 (2.4L only), and the LNF fan uses P0691/P0692.
+
+## 6b. LiDAR scan alignment
+
+The scan (`research/scan.md`) is rotated -90 degrees about the vertical axis, scaled 1000 (meters to mm) and offset (-160, 174, 54) mm so its coil row and cam cover top sit on the model's. Checked against: air cleaner box (scan and model agree within a few cm), intake duct path, coil connectors, intake runners, fuse block. Positions moved to match the scan: coolant surge tank, brake booster and master cylinder ghost, turbo fore-aft. The app's scan panel has nudge buttons for fine alignment.
+
+## 7. Part numbers
+
+From PL where listed (45 parts), from GMPC otherwise (13 parts). Six PL entries are wrong for this engine (purge solenoid, catalytic converter, ECT sensor, knock sensor year range, "boost solenoid" naming, turbo oil return) and use the GMPC number. Details and alternates in `research/partnumbers.md`.
+
+## 8. Corrections to the original brief
+- Battery: under the hood at the passenger-side rear, below the fuse block (SM, OM, OWNER). Not in the trunk.
+- Idler pulleys: none on this engine. The main belt has only the tensioner; the power steering pump has its own belt and tensioner.
+- Knock sensors: two (front and rear), not one.
+- Exhaust manifold and turbo are separate parts (the turbo is not cast into the manifold).
+- Water pump is chain-driven inside the front cover, not belt-driven.
+- Oil level sensor: not fitted.
+- EVAP canister is at the fuel tank, not under the hood.
+- P0652 procedure in SM gives no order for unplugging sensors. The order shown in the app is ours and is labeled that way.
+- SM warns against backprobing sealed connectors of the type used for the cam sensors and ECM; its tests are done with the connector unplugged using test adapters on the terminal face.

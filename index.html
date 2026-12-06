@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LNF 2.0L Turbo, 2008 Saturn Sky Red Line</title>
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand">
+        <div class="brand-title">LNF 2.0L Turbo</div>
+        <div class="brand-sub">2008 Saturn Sky Red Line</div>
+      </div>
+      <nav id="modes" aria-label="Modes">
+        <button data-mode="explore" class="active">Explore</button>
+        <button data-mode="flow">Flow</button>
+        <button data-mode="wiring">Wiring</button>
+        <button data-mode="diagnose">Diagnose</button>
+        <button data-mode="quiz">Quiz</button>
+      </nav>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Find a part" autocomplete="off" spellcheck="false" />
+        <div id="search-results" hidden></div>
+      </div>
+    </header>
+
+    <aside id="left"></aside>
+    <main id="viewport">
+      <div id="canvas-host"></div>
+      <div id="views">
+        <button data-view="iso">3D</button>
+        <button data-view="top">Top</button>
+        <button data-view="front">Front</button>
+        <button data-view="rear">Rear</button>
+        <button data-view="left">Left</button>
+        <button data-view="right">Right</button>
+        <button data-view="reset" title="Reset view">Reset</button>
+      </div>
+      <div id="axis-legend" class="mono"></div>
+      <div id="toast" hidden></div>
+    </main>
+    <aside id="right"></aside>
+
+    <footer id="bottombar">
+      <div class="ctl">
+        <label class="lbl">Explode</label>
+        <input id="explode" type="range" min="0" max="100" value="0" />
+        <span id="explode-val" class="mono val">0%</span>
+      </div>
+      <div class="ctl">
+        <label class="lbl"><input id="xray" type="checkbox" /> X-ray</label>
+      </div>
+      <div class="ctl">
+        <label class="lbl">Section</label>
+        <select id="section-axis">
+          <option value="off">Off</option>
+          <option value="x">Side cut</option>
+          <option value="z">Cross cut</option>
+          <option value="y">Top cut</option>
+        </select>
+        <input id="section" type="range" min="0" max="100" value="50" disabled />
+      </div>
+      <div class="ctl run">
+        <button id="run-toggle" class="btn">Run</button>
+        <label class="lbl">Speed</label>
+        <input id="run-speed" type="range" min="1" max="100" value="12" />
+        <span id="run-rpm" class="mono val">10 rpm</span>
+        <button id="run-step" class="btn ghost" title="Advance 10 crank degrees">+10&deg;</button>
+      </div>
+      <div class="ctl">
+        <label class="lbl"><input id="scan-toggle" type="checkbox" /> LiDAR scan</label>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
