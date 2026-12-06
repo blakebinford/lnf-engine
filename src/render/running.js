@@ -99,7 +99,7 @@ export class Running {
       } else if (an.type === 'hpfpLifter') {
         const psi = (a / 2) * D2R;
         const r = 16 + 5 * Math.cos((3 * -psi) / 2) ** 2;
-        e.animPos.y = r - 21;
+        e.animPos.set(0, r - 21, 0).applyQuaternion(e.baseQuat);
       }
       view.compose(e);
     }

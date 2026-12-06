@@ -35,3 +35,10 @@ Units: meters (glTF). Bounds: X -0.622..0.575 (1.20 m), Y -0.054..0.365 (0.42 m,
 - Overlay transform: rotate so scan -X maps to model front and scan -Z to model right, then translate so the scanned cam cover top and coil row line up with the modeled cam cover. Fine-tune by eye in the app.
 - The mesh edges are distorted (typical for phone LiDAR). Trust the engine-top region, not the outer edges.
 - A tire appears beside the passenger side rear of the engine; it does not line up with the driver-side wheel well, so it may be a loose tire next to the car. Not used for positioning.
+
+## Registration and fitting (2026-12-06)
+
+- Final overlay transform: rotate -85.7 degrees about vertical, scale 1000, offset (-119, 230, 20) mm (`src/render/scan.js`).
+- Fitted on the four coil connectors (dark blobs at model Z 75, 171, 267, 363) and the flat cam cover top (model Y about 416 to 420).
+- Identified with the owner's photos: passenger hose marked ENG = turbo-to-intercooler charge hose (aluminum elbow rises off the compressor); the hose under it from the MAF = intake duct; round cap with a steering-wheel symbol = power steering reservoir; round silver disc at the rear of the intake side = high-pressure fuel pump head (GM 12590703, Bosch F 00H F00 135); thick corrugated harness along the passenger fender = body harness from the fuse block.
+- Method: orthographic top-down renders of scan height and model height, per-part comparison (scratch scripts, not part of the app).

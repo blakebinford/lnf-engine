@@ -6,7 +6,9 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import scanUrl from '../assets/redline-scan-lite.glb?url';
 
-export const SCAN_TRANSFORM = { rotY: -90, scale: 1000, offset: [-160, 174, 54] };
+// Registered on the engine itself: the four coil connectors (side to side, front to back and a 2.8 degree twist)
+// and the flat top of the cam cover (height). Everything mounted to the body is then fitted to the scan.
+export const SCAN_TRANSFORM = { rotY: -85.7, scale: 1000, offset: [-119, 230, 20] };
 
 export function setupScanOverlay(app, checkbox) {
   let root = null;

@@ -16,7 +16,7 @@ Research date: 2026-12-06. The detailed evidence (quotes, image ids, page URLs, 
 | **GMR** | GM Racing, *ECOTEC Racing Engine Handbook* (Gen I block deck height). https://www.dfkitcar.com/forum/attachments/ecotec-engine-handbook-pdf.20794/ | Factory, sibling block | c. 2003 |
 | **GMCAM** | GM "ECOtec Camshaft Info" sheet: LNF cam lift, valve lift, duration, lobe centers (cited in `research/web.md` section 1.4) | Factory | 2006 |
 | **SCAN** | Our LiDAR scan of the engine bay (`redline-scan.glb`, Scaniverse, meters). Notes in `research/scan.md` | Measured, our car | 2026 |
-| **OWNER** | Owner confirmation: battery is under the underhood fuse block on the passenger side; the black box in the scan is the fuse block | Our car | 2026-12-06 |
+| **OWNER** | Owner confirmation: battery is under the underhood fuse block on the passenger side; the black box in the scan is the fuse block. Owner photos of the engine bay (14 photos, both sides): turbo charge hose marked ENG over the turbo, power steering reservoir beside the turbo, passenger-side harness along the fender, high-pressure fuel pump (labels GM 12590703, Bosch F 00H F00 135), oil fill cap, dipstick, brake reservoir and booster, surge tank, intercooler-to-throttle pipe | Our car | 2026-12-06 |
 | **FORUM** | solsticeforum.com, saturnsky.net, cobaltss.net and similar owner threads (URLs in `research/web.md`) | Anecdotal | various |
 
 Research files:
@@ -96,7 +96,7 @@ Units are millimeters. Origin is the crankshaft centerline at the front face of 
 | Rear main seal | rear of block | SM | sourced |
 | Head gasket | block deck | SM | sourced |
 | Cylinder head | on block | SM | sourced |
-| Cam cover (with PCV baffle and orifice) | top of head | SM | sourced |
+| Cam cover (with PCV baffle and orifice) | top of head; height, raised intake-side rail and coil channel from SCAN and OWNER photos | SM, SCAN, OWNER | sourced |
 | Front (timing) cover with water pump access plate | front | SM | sourced |
 | Engine top cover / insulator | top | SM | sourced |
 
@@ -127,7 +127,7 @@ Units are millimeters. Origin is the crankshaft centerline at the front face of 
 |---|---|---|---|
 | Fuel feed line from tank (with pulse dampener, service valve) | chassis line to left rear of engine | SM | sourced |
 | In-tank pump module (ghost) | fuel tank behind the seats | SM | sourced |
-| High-pressure fuel pump | rear of head, intake (left) side, standing up from a head bore | SM, SCAN | sourced |
+| High-pressure fuel pump | rear of head, intake (left) side near injector 4; the round pump head leans outward beside the head under the cam cover rail (SCAN, OWNER photos). Tilt angle and drive-lobe position estimated | SM, SCAN, OWNER | sourced (tilt estimated) |
 | HPFP roller lifter (cam follower) | under the pump, on the intake cam's 3-lobe cam | SM | sourced |
 | HPFP connector | on top of the pump; engine harness clipped to the pump cover | SM | sourced |
 | High-pressure line (fuel feed intermediate pipe) | HPFP down to rear of rail | SM | sourced |
@@ -140,16 +140,16 @@ Units are millimeters. Origin is the crankshaft centerline at the front face of 
 ### Air and boost
 | Part | Position | Source | Confidence |
 |---|---|---|---|
-| Air cleaner box and filter | front of bay, ahead of engine, above radiator | SM, OM, SCAN | sourced |
-| MAF/IAT sensor | air cleaner outlet, right rear corner of the box | SM | sourced |
-| Intake duct (air cleaner to turbo) | over the front of the engine to the right side | SM, SCAN | sourced (path estimated) |
-| Turbocharger (compressor side), closed unit | right side, below head level; SM says mid-length, the scan puts the inlet elbow about 5 cm further back, so the model splits the difference | SM, SCAN | sourced (fore-aft estimated) |
+| Air cleaner box and filter | front of bay, ahead of engine, above radiator; footprint and lid height from SCAN | SM, OM, SCAN | sourced |
+| MAF/IAT sensor | air cleaner outlet, right rear corner of the box | SM, SCAN, OWNER | sourced |
+| Intake duct (air cleaner to turbo) | from the MAF back along the right side, under the ENG charge hose, through a ribbed section into the compressor inlet | SM, SCAN, OWNER | sourced |
+| Turbocharger (compressor side), closed unit | right side, below head level; side, height and fore-aft from SCAN (compressor outlet flange and elbow, heat shield). The outlet points straight up into an aluminum elbow (OWNER photos) | SM, SCAN, OWNER | sourced |
 | Compressor bypass valve (on the turbo) | compressor housing, right | SM | sourced |
 | Bypass valve solenoid | top of engine, left front near the throttle body | SM | sourced |
-| Charge pipe, turbo to intercooler | down the right front to the intercooler | SM | sourced (path estimated) |
+| Charge pipe, turbo to intercooler | aluminum elbow up off the compressor, rubber hose marked ENG forward over the turbo at cam cover height, aluminum pipe down at the front to the intercooler | SM, SCAN, OWNER | sourced (path below the scan's front edge estimated) |
 | Intercooler (air-to-air, crossflow) | low at the very front, ahead of the radiator; inlet right, outlet left | SM | sourced |
-| Charge pipe, intercooler to throttle body | up the left front to the throttle body | SM, SCAN | sourced (path estimated) |
-| Boost pressure / IAT2 sensor | on the intercooler outlet pipe, left front | SM | sourced |
+| Charge pipe, intercooler to throttle body | aluminum pipe up the left front, outboard of the air cleaner, then a rubber hose to the throttle body | SM, SCAN, OWNER | sourced (rubber hose path estimated) |
+| Boost pressure / IAT2 sensor | on top of the intercooler outlet pipe, left front, just before the rubber hose | SM, SCAN, OWNER | sourced |
 | Throttle body | front end of the intake manifold, left, facing forward | SM, SCAN | sourced |
 | Intake manifold (cast aluminum) | left side of head | SM, GMPK | sourced |
 | MAP sensor | top of intake manifold near port 3 | SM | sourced |
@@ -180,7 +180,7 @@ Units are millimeters. Origin is the crankshaft centerline at the front face of 
 | Upper (inlet) hose | head coolant outlet to radiator inlet | SM | estimated (engine-end side not clear) |
 | Lower (outlet) hose | radiator outlet to thermostat housing, branch to surge tank | SM | sourced (path estimated) |
 | Heater hoses to firewall | from thermostat housing pipes, right rear, to the heater core | SM | sourced |
-| Coolant surge tank | left rear corner of the bay, outboard behind the wheel well (position measured from SCAN) | SM, OM, SCAN | sourced |
+| Coolant surge tank | left rear corner of the bay, outboard behind the wheel well (position and height measured from SCAN) | SM, OM, SCAN, OWNER | sourced |
 | Turbo coolant feed and return lines | head fitting to turbo; turbo to thermostat housing | SM | sourced |
 | Engine oil cooler (coolant-fed) | left rear of block | SM | sourced |
 | Cooling fan (2-speed, ECM-controlled) | behind radiator | SM | sourced |
@@ -192,9 +192,9 @@ Units are millimeters. Origin is the crankshaft centerline at the front face of 
 | Oil pickup and screen | in the pan | SM | sourced (shape estimated) |
 | Oil filter (cartridge in block-cast housing, top access) | left side, rear half | SM, FORUM | sourced |
 | Oil pressure sensor | lower left rear of block above the starter | SM | sourced |
-| Dipstick | left side; SM puts the tube at the left front by the throttle body, OM drawing shows it in the rear half | SM vs OM | sourced (conflict: will check against SCAN) |
-| Oil fill cap | rear end of the cam cover | SM, OM | sourced (lateral offset estimated) |
-| PCV system (cam cover orifice, one-way valve, hose to turbo inlet) | cam cover and intake manifold | SM | sourced |
+| Dipstick | left side; handle beside the intake manifold plenum at mid-length (SCAN and OWNER photos settle the SM/OM conflict) | SCAN, OWNER | sourced |
+| Oil fill cap | rear end of the cam cover, on the intake-side rail | SM, OM, SCAN, OWNER | sourced |
+| PCV system (cam cover orifice, one-way valve, hose to turbo inlet) | cam cover and intake manifold; fresh-air hose loops over the front of the cam cover to the intake duct | SM, SCAN, OWNER | sourced |
 | Turbo oil feed and return | block right side to turbo center housing and back | SM, SCAN | sourced |
 | Piston oil jets (4) | bolted into block from below | SM | sourced |
 | Oil level sensor | **not fitted**: SM's "oil level indicator" is the dipstick | SM, PL, GMPC | sourced (absent) |
@@ -209,6 +209,7 @@ Units are millimeters. Origin is the crankshaft centerline at the front face of 
 | Belt tensioner | front, left of center | SM | sourced |
 | Idler pulleys | **none on this engine** (no idler on the main belt) | SM, GMPC | sourced (absent) |
 | Power steering pump, belt and tensioner (separate short belt) | lower right front | SM | sourced |
+| Power steering fluid reservoir | on a bracket beside the turbo, outboard, passenger side (cap with steering-wheel symbol, label PS Fluid) | SCAN, OWNER | sourced (feed hose path estimated) |
 
 ### Electrical
 | Part | Position | Source | Confidence |
@@ -220,8 +221,9 @@ Units are millimeters. Origin is the crankshaft centerline at the front face of 
 | CMP sensor, intake | rear face of head, left, next to the HPFP | SM | sourced |
 | CMP sensor, exhaust | rear face of head, right | SM | sourced |
 | Knock sensors (2) | left side of block under the intake manifold, front (cyl 1-2) and rear (cyl 3-4) | SM | sourced |
-| Underhood fuse block | right rear corner of the bay | SM, OM, SCAN, OWNER | sourced |
-| Battery and cables | under the fuse block, right rear; cables forward along the right rail, across the front, down the left side to the starter | SM, OWNER | sourced (path estimated) |
+| Underhood fuse block | right rear corner of the bay, high on the apron; position, height and angle from SCAN | SM, OM, SCAN, OWNER | sourced |
+| Passenger-side body harness | corrugated harness from the fuse block along the inner fender, around the front of the spring tower, forward to the front of the car | SCAN, OWNER | sourced (path past the scan's front edge estimated) |
+| Battery and cables | under the fuse block, right rear; the starter cable path is not visible in the scan (no loop around the front of the engine shows there), so it is drawn under the rear of the engine | SM, OWNER | sourced (cable path estimated) |
 | Engine grounds G103 (right rear of engine), G104 (right front of engine) | engine | SM | sourced |
 | Gas pedal position sensor (ghost) | driver footwell, on the pedal bracket | SM | sourced |
 | EBCM / ABS module (ghost, for the serial data circuit) | left frame rail; fore-aft position conflicts between two SM views | SM | sourced (fore-aft estimated) |
@@ -272,7 +274,11 @@ Every code shown in the app is checked against GM's DTC list for this vehicle (P
 
 ## 6b. LiDAR scan alignment
 
-The scan (`research/scan.md`) is rotated -90 degrees about the vertical axis, scaled 1000 (meters to mm) and offset (-160, 174, 54) mm so its coil row and cam cover top sit on the model's. Checked against: air cleaner box (scan and model agree within a few cm), intake duct path, coil connectors, intake runners, fuse block. Positions moved to match the scan: coolant surge tank, brake booster and master cylinder ghost, turbo fore-aft. The app's scan panel has nudge buttons for fine alignment.
+The scan (`research/scan.md`) is rotated -85.7 degrees about the vertical axis, scaled 1000 (meters to mm) and offset (-119, 230, 20) mm. It is registered on the engine itself: the four coil connectors set side-to-side, fore-aft and the small twist; the flat top of the cam cover sets the height. With that fixed, every part that bolts to the body (fuse block, surge tank, brake reservoir, air cleaner) was moved to where the scan shows it, instead of moving the scan to fit them.
+
+Checked with a top-down height comparison of the scan against the model (share of each part's visible top surface within 40 mm of the scan): cam cover 94%, oil fill cap 97%, charge pipe turbo to intercooler 91%, air cleaner 85%, wastegate actuator 84%, surge tank 76%, fuse block 74%, turbo compressor 72%. Parts that sit under hoses and wiring in the real car read lower than the scan by design. The app's scan panel has nudge buttons for fine alignment.
+
+Corrections made from the scan and owner photos: cam cover and coils were 55 to 65 mm too high; the turbo, its outlet and the charge pipe over it were rebuilt to the real layout; the intake duct now runs under that pipe; a power steering reservoir and the passenger-side body harness were added; the high-pressure fuel pump, oil fill cap and dipstick handle moved to where they are on the car; the battery cable no longer loops around the front of the engine.
 
 ## 7. Part numbers
 

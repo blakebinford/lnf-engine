@@ -390,10 +390,10 @@ B.coil = () => {
   p.push(T(boxAt(10, 3, 10, -30, 43.5, 0), 'dark'));                      // latch ramp
   for (let i = 0; i < 4; i++) p.push(T(boxAt(1, 2, 1.2, -39.8, 30, -6 + i * 4), 'brass')); // pins
   // Body tube with ribs, then rubber boot
-  p.push(T(at(cylY(12.5, 100, 20), 0, -40, 0), 'mainDark'));
+  p.push(T(at(cylY(12.5, 60, 20), 0, -20, 0), 'mainDark'));
   for (const y of [-6, -22, -38]) p.push(T(at(cylY(13.6, 2, 20), 0, y, 0), 'main'));
-  p.push(T(at(cylY(9.6, 44, 16), 0, -112, 0), 'rubber'));
-  p.push(T(at(cylY(9.6, 8, 16, 7.5), 0, -138, 0), 'rubber'));
+  p.push(T(at(cylY(9.6, 44, 16), 0, -72, 0), 'rubber'));
+  p.push(T(at(cylY(9.6, 8, 16, 7.5), 0, -98, 0), 'rubber'));
   return M(p);
 };
 
@@ -681,19 +681,22 @@ B.airbox = (s) => {
   for (let i = 0; i < 12; i++) p.push(T(boxAt(w * 0.7, 6, 5, -w * 0.08, h * 0.5 + 2, -d * 0.38 + i * (d * 0.065)), 'mainDark'));
   for (const [x, z] of [[-w / 2 - 3, -d * 0.3], [-w / 2 - 3, d * 0.3], [w / 2 + 3, -d * 0.3], [w / 2 + 3, d * 0.3]]) p.push(T(boxAt(6, 26, 18, x, 4, z), 'black'));
   p.push(T(rboxAt(120, 50, 70, 12, -w * 0.25, -h * 0.1, -d / 2 - 30), 'mainDark'));                   // snorkel
+  if (s.outlet) p.push(T(rboxAt(84, 76, 44, 12, s.outlet[0], s.outlet[1], s.outlet[2]), 'mainDark'));      // outlet collar
   return M(p);
 };
 
 // Camshaft cover: body, coil wells, perimeter bolts, longitudinal ribs, PCV nipple, oil fill neck.
 B.camCover = () => {
   const p = [];
-  p.push(T(rboxAt(200, 62, 450, 14, 0, 0, 0), 'main'));
-  p.push(T(boxAt(70, 8, 400, 0, 33, 10), 'mainLight'));
-  for (const x of [-62, 62]) p.push(T(boxAt(6, 6, 380, x, 30, 0), 'mainDark'));
+  p.push(T(rboxAt(236, 62, 470, 14, -8, 0, 0), 'main'));
+  p.push(T(rboxAt(70, 34, 430, 10, -82, 40, 0), 'main'));                                            // raised intake-side rail
+  for (let i = 0; i < 6; i++) p.push(T(boxAt(4, 10, 26, -118, 32, -120 + i * 44), 'mainDark'));       // ECOTEC lettering band
+  p.push(T(rboxAt(50, 14, 420, 6, 72, 34, 0), 'mainLight'));                                          // exhaust-side ledge
+  for (const x of [-38, 40]) p.push(T(boxAt(5, 6, 400, x, 32, 0), 'mainDark'));                      // coil channel walls
   for (let i = 0; i < 4; i++) p.push(T(at(cylY(22, 6, 24), 0, 32, -140 + i * 96), 'mainDark'));      // coil wells
-  for (let i = 0; i < 7; i++) for (const x of [-94, 94]) p.push(T(at(hexY(5, 6), x, 30, -200 + i * 66), 'metal')); // bolts
-  p.push(T(at(cylY(22, 26, 24), 42, 40, 205), 'main'));                                               // oil fill neck
-  p.push(T(at(cylY(6, 22, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate(100, 18, -170), 'dark'));    // PCV nipple
+  for (let i = 0; i < 7; i++) for (const x of [-120, 104]) p.push(T(at(hexY(5, 6), x, 30, -200 + i * 66), 'metal')); // bolts
+  p.push(T(at(cylY(22, 26, 24), -100, 52, 210), 'main'));                                            // oil fill neck on the rail
+  p.push(T(at(cylY(6, 22, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate(-128, 22, -175), 'dark'));   // PCV fresh-air nipple
   return M(p);
 };
 
@@ -823,7 +826,8 @@ function bladeSheet(P, nu = 12, nv = 5, thick = 0.9) {
 const polar = (r, th, z, dt) => new THREE.Vector3(r * Math.cos(th + dt / Math.max(r, 1)), r * Math.sin(th + dt / Math.max(r, 1)), z);
 
 // Compressor wheel (spins): hub plus 6 full blades and 6 splitter blades, air enters at -Z and leaves radially.
-B.compressorWheel = () => {
+B.compressorWheel = (s = {}) => {
+  const dir = s.dir ?? -1;
   const p = [];
   p.push(T(latheY([[0, -26], [5, -26], [8, -22], [10, -16], [15, -9], [24, -4], [38, 0], [43, 2], [43, 6], [0, 6]], 28).rotateX(Math.PI / 2), 'metal'));
   p.push(T(at(hexY(6, 6), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -29), 'steel'));
@@ -834,7 +838,7 @@ B.compressorWheel = () => {
       const uu = u0 + (1 - u0) * u;
       const rh = 8 + 34 * uu * uu, zh = -24 + 26 * uu;
       const rs = 29 + 15 * uu * uu, zs = -24 + 22 * uu;
-      const th = th0 + 0.9 * (1 - uu) ** 2 * (0.45 + 0.55 * v) - 0.35 * uu ** 3;
+      const th = th0 + dir * (0.9 * (1 - uu) ** 2 * (0.45 + 0.55 * v) - 0.35 * uu ** 3);
       return polar(rh + (rs - rh) * v, th, zh + (zs - zh) * v, dt);
     }, 12, 4), 'metal'));
   }
@@ -842,15 +846,16 @@ B.compressorWheel = () => {
 };
 
 // Turbine wheel (spins) with the shaft and floating bearings: exhaust enters radially, leaves toward +Z.
-B.turbineWheel = (s) => {
+B.turbineWheel = (s = {}) => {
   const p = [];
+  const dir = s.dir ?? -1;
   p.push(T(latheY([[0, -8], [33, -8], [36, -5], [31, 2], [17, 10], [10, 19], [7, 24], [0, 24]], 28).rotateX(Math.PI / 2), 'steel'));
   for (let k = 0; k < 11; k++) {
     const th0 = (k / 11) * Math.PI * 2;
     p.push(T(bladeSheet((u, v, dt) => {
       const rh = 36 - 27 * u ** 0.8, zh = -4 + 24 * u ** 1.4;
       const rs = 38 - 7 * u * u, zs = 3 + 19 * u;
-      const th = th0 - 0.75 * u * u * (0.4 + 0.6 * v);
+      const th = th0 - dir * 0.75 * u * u * (0.4 + 0.6 * v);
       return polar(rh + (rs - rh) * v, th, zh + (zs - zh) * v, dt);
     }, 12, 4, 1.1), 'steel'));
   }
@@ -865,11 +870,13 @@ B.turbineWheel = (s) => {
 // The shaft turns counterclockwise seen from the turbine end (+Z), so both scrolls wrap that way.
 B.compressorHousing = () => {
   const p = [];
-  p.push(T(volute({ R0: 56, R1: 62, r0: 7, r1: 17, a0: 20, arc: 340, dir: 1, z: -2 }).geo, 'main'));
-  // outlet: leaves the scroll end tangentially, then turns forward to the charge pipe joint at (72, 32, -72)
-  const out = [new THREE.Vector3(62, -6, -2), new THREE.Vector3(64, 12, -2), new THREE.Vector3(69, 28, -14), new THREE.Vector3(72, 32, -40), new THREE.Vector3(72, 32, -72)];
-  p.push(T(sweep(out, [17, 18, 20, 22, 22], 18, true), 'main'));
-  p.push(T(new THREE.TorusGeometry(23.5, 2, 6, 20).translate(72, 32, -66), 'metal'));
+  // The shaft turns clockwise seen from the turbine end, so the scroll grows clockwise and ends on the engine side,
+  // where the outlet leaves straight up (as on the car: an aluminum elbow rises off the top of the compressor).
+  p.push(T(volute({ R0: 56, R1: 62, r0: 7, r1: 17, a0: 160, arc: 340, dir: -1, z: -2 }).geo, 'main'));
+  const out = [new THREE.Vector3(-62, -6, -2), new THREE.Vector3(-62, 30, -2), new THREE.Vector3(-62, 66, -2), new THREE.Vector3(-62, 84, -2)];
+  p.push(T(sweep(out, [17, 18, 19, 20], 18, true), 'main'));
+  p.push(T(at(cylY(27, 8, 24), -62, 84, -2), 'metal'));                                                  // outlet flange
+  for (const a of [0, 1, 2, 3]) p.push(T(at(hexY(4, 5), -62 + 22 * Math.cos(a * Math.PI / 2 + 0.6), 90, -2 + 22 * Math.sin(a * Math.PI / 2 + 0.6)), 'steel'));
   // shroud and inlet bore (hollow): the inner wall follows the wheel blade tips, flared lip at the front
   p.push(T(latheY([[30, -54], [30, -22], [37, -10], [46, -4], [50, -1], [57, -1], [57, -8], [45, -18], [37, -30], [37, -50], [40, -54], [38, -57], [31, -57], [30, -54]], 36).rotateX(Math.PI / 2), 'mainLight'));
   // diffuser wall between the wheel tip and the scroll
@@ -885,15 +892,15 @@ B.compressorHousing = () => {
 B.turbineHousing = () => {
   const p = [];
   // two scrolls (cylinders 1+4 and 2+3) side by side, plus a middle fill so the casting reads as one housing
-  for (const z of [-10, 10]) p.push(T(volute({ R0: 62, R1: 56, r0: 13, r1: 4, a0: 165, arc: 330, dir: 1, z }).geo, 'main'));
-  p.push(T(volute({ R0: 62, R1: 56, r0: 12, r1: 4, a0: 165, arc: 330, dir: 1, z: 0 }).geo, 'main'));
+  for (const z of [-10, 10]) p.push(T(volute({ R0: 62, R1: 56, r0: 13, r1: 4, a0: 95, arc: 330, dir: -1, z }).geo, 'main'));
+  p.push(T(volute({ R0: 62, R1: 56, r0: 12, r1: 4, a0: 95, arc: 330, dir: -1, z: 0 }).geo, 'main'));
   p.push(T(latheY([[42, -1.2], [70, -1.2], [70, 1.2], [42, 1.2], [42, -1.2]], 40).rotateX(Math.PI / 2), 'mainDark'));   // scroll divider
   p.push(T(latheY([[20, -16], [58, -16], [58, -13], [20, -13], [20, -16]], 40).rotateX(Math.PI / 2), 'main'));          // back wall
-  // inlet: exhaust comes down from the manifold flange and enters the scrolls tangentially
-  const inl = [new THREE.Vector3(-54, 64, 0), new THREE.Vector3(-56, 48, 0), new THREE.Vector3(-58, 34, 0), new THREE.Vector3(-60, 16, 0)];
+  // inlet: exhaust arrives from the manifold flange on the engine side and enters the scrolls over the top
+  const inl = [new THREE.Vector3(-64, 30, 0), new THREE.Vector3(-48, 48, 0), new THREE.Vector3(-26, 58, 0), new THREE.Vector3(-6, 62, 0)];
   p.push(T(sweep(inl, [24, 23, 20, 15], 18, true), 'main'));
-  p.push(T(at(cylY(36, 8, 24), -54, 66, 0), 'metal'));                                                     // inlet flange
-  p.push(T(boxAt(48, 4, 2.4, -54, 71, 0), 'dark'));                                                         // twin-scroll divider at the flange
+  p.push(T(at(cylY(34, 10, 24), 0, 0, 0).rotateZ(Math.PI / 2).translate(-66, 30, 0), 'metal'));          // inlet flange
+  p.push(T(boxAt(4, 50, 2.4, -70, 30, 0), 'dark'));                                                         // twin-scroll divider at the flange
   // shroud and exducer bore (hollow), outlet flange with a bore
   p.push(T(latheY([[37.5, 13], [46, 13], [46, 18], [42, 26], [40, 34], [32.5, 34], [32.5, 22], [35, 18], [37.5, 13]], 36).rotateX(Math.PI / 2), 'main'));
   const fl = B.extrude({ outline: [[-42, -48], [54, -48], [54, 40], [-42, 40]], circles: [[0, 0, 33], [42, 26, 10]], depth: 10, bevel: 2 });

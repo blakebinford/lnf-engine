@@ -63,7 +63,7 @@ function camShape(side) {
   for (const n of [1, 2, 3, 4]) for (const k of [-1, 1]) lobes.push({ z: cz(n) + 17 * k, angle: lobeAngle(n, center) });
   return {
     type: 'camshaft', z0: -22, length: 470, journals: [27, 123, 219, 315, 411], lobes,
-    hpfpLobe: side === 'intake' ? { z: 430, angle: 0 } : undefined,
+    hpfpLobe: side === 'intake' ? { z: 399, angle: 0 } : undefined,
     reluctorZ: 444,
   };
 }
@@ -76,34 +76,37 @@ const BAL = { intake: [-100, 75, 30], exhaust: [100, 75, 30], pump: [98, 8, 22],
 
 // ---- Fuel, air and exhaust layout (positions from SM location views and SCAN; shapes estimated) ----
 const PORT_Y = 300;                       // port flange height on the head side faces (estimated)
-const TURBO = { x: 258, y: 178, comp: 250, chra: 291, turb: 335 }; // turbo axis along Z (SM: right side, below head level; SCAN puts the inlet elbow about 5 cm behind mid-length)
+const TURBO = { x: 265, y: 262, comp: 225, chra: 266, turb: 310 }; // turbo axis along Z; height, side and fore-aft from the LiDAR scan (compressor outlet flange and heat shield), SM: right side below head level
 const RAIL = { x: -132, y: 266 };         // fuel rail below the intake runners (SM)
 const PLENUM = { x: -222, y: 318 };       // intake manifold plenum (estimated; SCAN top height)
 const TB_Z = -62;                         // throttle body at the front end of the manifold (SM)
-const AIRBOX = { x: -60, y: 325, z: -215 }; // ahead of the engine (SM, SCAN)
+const AIRBOX = { x: -10, y: 372, z: -262 }; // ahead of the engine (SM); footprint and lid height from SCAN
 const CAC = { y: -45, z: -640 };          // low at the very front (SM)
 const intakeRunner = (n) => [[-104, PORT_Y, cz(n)], [-150, 336, cz(n)], [-188, 352, cz(n)], [PLENUM.x + 10, PLENUM.y + 20, cz(n)]];
 const exhaustRunner = (n) => {
   const tgt = n === 1 || n === 4 ? TURBO.turb - 12 : TURBO.turb + 12; // dual-plane: 1+4 and 2+3 scrolls
-  return [[104, PORT_Y - 6, cz(n)], [146, 294, cz(n)], [184, 284, (cz(n) + tgt) / 2], [204, 256, tgt]];
+  return [[104, PORT_Y - 6, cz(n)], [146, 294, cz(n)], [176, 294, (cz(n) + tgt) / 2], [192, TURBO.y + 30, tgt]];
 };
 
 // ---- Cooling, lubrication, accessories, electrical layout (SM locations; shapes and exact paths estimated) ----
 const WP = { x: BAL.pump[0], y: BAL.pump[1] };   // water pump on the balance shaft chain (SM)
 const TSTAT = { x: 132, y: 112, z: 430 };          // thermostat housing, right rear of block (SM)
 const RAD = { y: 95, z: -590 };                    // radiator, front (SM); tilt estimated
-const SURGE = { x: -730, y: 330, z: 320 };         // coolant surge tank, left rear of bay, outboard behind the wheel well (SM, OM; position from SCAN)
+const SURGE = { x: -750, y: 425, z: 305 };         // coolant surge tank, driver-side rear corner on the fender apron (SM, OM; position and height from SCAN)
 const BELT_Z = -92, PS_Z = -74;                    // belt planes (estimated)
 const PUL = { crank: [0, 0, 80], gen: [-190, 178, 30], ac: [-186, -62, 56], tens: [-82, 122, 34], ps: [172, -58, 60], psTens: [104, 66, 26] };
 const ECM_POS = [-800, 290, 525];                  // left rear corner of the bay, outboard behind the wheelhouse (SM, FORUM); estimated
-const FUSE_POS = [520, 330, 480];                  // right rear corner (SM, OM, SCAN, OWNER)
+const FUSE_POS = [552, 453, 412];                  // right rear corner, high on the apron (SM, OM, OWNER); position, height and 25.6 deg twist from SCAN
 const BATT_POS = [548, 150, 500];                  // under the fuse block, outboard of the right rail (SM, OWNER)
 // Engine harness trunks (SM routing views 675762739 and 675792396; exact paths estimated).
 export const HARNESS = {
-  cowl: [[-772, 320, 520], [-600, 345, 505], [-430, 360, 505], [-250, 420, 505], [-62, 476, 470], [150, 424, 492], [330, 330, 492], [468, 212, 470]],
-  top: [[-62, 476, 470], [-34, 494, 444], [36, 478, 392], [38, 478, 300], [38, 478, 200], [38, 478, 100], [54, 452, 0], [108, 336, -30], [112, 262, -30]],
+  cowl: [[-772, 320, 520], [-600, 345, 505], [-430, 360, 505], [-250, 420, 505], [-62, 476, 470], [150, 424, 492], [330, 400, 470], [470, 400, 395]],
+  // Foil-wrapped section along the exhaust side of the cam cover (SCAN, OWNER photos).
+  top: [[-62, 476, 470], [-10, 470, 470], [60, 445, 450], [88, 425, 400], [88, 425, 300], [88, 428, 200], [86, 432, 100], [80, 440, 20], [108, 336, -30], [112, 262, -30]],
   left: [[-430, 360, 505], [-300, 300, 445], [-252, 228, 360], [-246, 198, 250], [-246, 198, 130], [-254, 210, 0], [-276, 232, -120]],
-};
+  // Corrugated harness from the fuse block along the passenger inner fender, around the spring tower, to the front (SCAN, OWNER photos).
+  pass: [[470, 400, 395], [405, 368, 310], [400, 372, 280], [437, 392, 227], [477, 390, 153], [495, 335, 66], [470, 312, 0], [452, 250, -200], [440, 150, -450], [430, 110, -650]],
+}
 
 const COIL_CODES = { 1: ['P2300', 'P2301'], 2: ['P2303', 'P2304'], 3: ['P2306', 'P2307'], 4: ['P2309', 'P2310'] };
 const INJ_CODES = { 1: ['P0261', 'P0262'], 2: ['P0264', 'P0265'], 3: ['P0267', 'P0268'], 4: ['P0270', 'P0271'] };
@@ -588,7 +591,7 @@ export const PARTS = [
   ...[1, 2, 3, 4].map((n) => ({
     id: `coil_${n}`, name: `Ignition coil ${n}`, system: 'ignition', shapeKey: 'coil', group: 'ignition_coils',
     shape: { type: 'coil' },
-    pos: [0, 286 + 140, cz(n)], rot: [0, 180, 0],
+    pos: [0, 286 + 100, cz(n)], rot: [0, 140, 0],
     explode: [E(1, [0, 1, 0], 320), HEAD_LIFT],
     anim: { type: 'coil', cyl: n },
     feeds: { from: ['ecm', 'fuse_block'], to: [`spark_plug_${n}`] },
@@ -648,7 +651,7 @@ export const PARTS = [
   },
   {
     id: 'fuel_feed_line', name: 'Fuel feed line (low pressure)', system: 'fuel',
-    shape: { type: 'pipe', r: 5, bend: 60, pts: [[-120, 60, 1340], [-140, -40, 1000], [-300, -60, 620], [-300, -20, 540], [-230, 300, 520], [-150, 440, 500], [-96, 452, 468]] },
+    shape: { type: 'pipe', r: 5, bend: 60, pts: [[-120, 60, 1340], [-140, -40, 1000], [-300, -60, 620], [-300, -20, 540], [-260, 300, 520], [-215, 400, 470], [-200, 365, 420], [-195, 353, 406]] },
     pos: [0, 0, 0],
     explode: [E(1, [-1, 0, 0.3], 160)],
     feeds: { from: ['fuel_pump_module'], to: ['hpfp'] },
@@ -662,7 +665,8 @@ export const PARTS = [
     id: 'hpfp', name: 'High-pressure fuel pump', system: 'fuel',
     shape: { type: 'group', items: [
       { type: 'cyl', r: 30, h: 56, at: [0, 30, 0], tone: 'metal' },
-      { type: 'lathe', seg: 28, pts: [[0, 92], [16, 90], [28, 82], [33, 70], [33, 56], [0, 56]], tone: 'black' },
+      { type: 'lathe', seg: 28, pts: [[0, 92], [16, 90], [28, 82], [33, 70], [33, 56], [0, 56]], tone: 'metal' },
+      { type: 'box', w: 30, h: 1, d: 16, at: [0, 92.4, 0], tone: 'white' },
       { type: 'cyl', r: 34, h: 4, at: [0, 58, 0], tone: 'main' },
       { type: 'rbox', w: 96, h: 10, d: 40, r: 4, at: [0, 4, 0], tone: 'metal' },
       { type: 'cyl', r: 6, h: 10, seg: 6, at: [-40, 12, 0], tone: 'steel' },
@@ -671,19 +675,19 @@ export const PARTS = [
       { type: 'cyl', r: 9, h: 10, axis: 'x', seg: 6, at: [-52, 40, 0], tone: 'metal' },
       { type: 'cyl', r: 6, h: 24, axis: 'z', at: [0, 30, -38], tone: 'brass' },
     ] },
-    pos: [-CAM_X, HEAD_TOP + 14, 430],
-    explode: [E(1, [0, 1, 0.2], 260), HEAD_LIFT],
+    pos: [-128.8, 382.7, 384.8], rot: [-35.9, 0, 61.0],
+    explode: [E(1, [-1, 0.5, -0.2], 260), HEAD_LIFT],
     feeds: { from: ['fuel_feed_line', 'hpfp_lifter'], to: ['hp_fuel_line'] },
     desc: 'A one-piston pump at the rear of the head on the driver side, driven by a three-lobe cam on the intake camshaft through a roller lifter. It raises fuel from about 60 psi to 500-800 psi at idle (3.5-5.5 MPa) and more under load. A solenoid on the pump, the fuel pressure regulator, lets the engine computer decide how much of each stroke goes to the rail. Its electrical connector is on top, and the engine harness is clipped to its cover, right beside the intake cam sensor connector.',
     symptoms: ['Long crank, stall, or no start', 'Loss of power and reduced-power mode', 'Ticking is normal; a loud knock is not', 'Oil leak at the pump area (GM bulletin 09-06-01-014, camshaft rear cap)'],
     codes: ['P0087', 'P0088', 'P0089', 'P0090', 'P0091', 'P0092'],
     pn: '12658478 (GM catalog)',
-    source: 'SM (rear of head, intake side, 3-lobe cam, roller lifter, harness clip on cover); SCAN', confidence: 'sourced',
+    source: 'SM (rear of head, intake side near injector 4, 3-lobe cam, roller lifter); SCAN and OWNER photos (pump head leans out beside the head under the cam cover rail); tilt and drive-lobe position estimated', confidence: 'sourced',
   },
   {
     id: 'hpfp_lifter', name: 'HPFP roller lifter (cam follower)', system: 'fuel',
-    shape: { type: 'group', items: [{ type: 'cyl', r: 12, h: 30 }, { type: 'cyl', r: 6, h: 14, axis: 'x', at: [0, -14, 0] }] },
-    pos: [-CAM_X, CAM_Y + 21 + 15, 430],
+    shape: { type: 'group', items: [{ type: 'cyl', r: 11, h: 44 }, { type: 'sphere', r: 8, at: [0, -21, 0] }] },
+    pos: [-106.9, 372.9, 391.9], rot: [-35.9, 0, 61.0],
     explode: [HEAD_LIFT, E(3, [0, 1, 0], 230)],
     anim: { type: 'hpfpLifter' },
     feeds: { from: ['camshaft_intake'], to: ['hpfp'] },
@@ -695,7 +699,7 @@ export const PARTS = [
   },
   {
     id: 'hp_fuel_line', name: 'High-pressure fuel line', system: 'fuel',
-    shape: { type: 'pipe', r: 4, bend: 25, pts: [[-104, HEAD_TOP + 54, 430], [-128, HEAD_TOP + 40, 442], [-140, 330, 440], [RAIL.x, RAIL.y + 8, 412]] },
+    shape: { type: 'pipe', r: 4, bend: 25, pts: [[-155, 365, 336], [-175, 390, 330], [-165, 400, 380], [-150, 340, 420], [RAIL.x, RAIL.y + 8, 412]] },
     pos: [0, 0, 0],
     explode: [E(1, [-1, 0.4, 0], 180), HEAD_LIFT],
     feeds: { from: ['hpfp'], to: ['fuel_rail'] },
@@ -777,7 +781,7 @@ export const PARTS = [
   // ---------------------------------------------------------------- Air and boost
   {
     id: 'airbox', name: 'Air cleaner box', system: 'air', xray: true,
-    shape: { type: 'airbox', w: 370, h: 140, d: 270 },
+    shape: { type: 'airbox', w: 370, h: 140, d: 270, outlet: [100, 28, 150] },
     pos: [AIRBOX.x, AIRBOX.y, AIRBOX.z],
     explode: [E(1, [0, 0.6, -1], 260)],
     feeds: { from: [], to: ['air_filter'] },
@@ -808,18 +812,21 @@ export const PARTS = [
       { type: 'rbox', w: 34, h: 18, d: 46, r: 4, at: [0, 44, 0], tone: 'main' },
       { type: 'plug', w: 20, h: 14, d: 18, wires: 5, wireDir: 'y', wireLen: 26, at: [0, 62, -10] },
     ] },
-    pos: [150, 345, -110], rot: [0, 30, 0],
+    pos: [100, 402, -90], rot: [0, 55, 0],
     explode: [E(1, [1, 0.4, -1], 200)],
     feeds: { from: ['air_filter'], to: ['intake_duct'] },
     desc: 'The mass air flow sensor measures how much air the engine is taking in, and has the intake air temperature sensor built in. It sits in the air cleaner outlet at the right rear corner of the box. The engine computer uses it to calculate fuel and to check the turbo.',
     symptoms: ['Hesitation', 'Stalling', 'Rich or lean running', 'Poor fuel economy'],
     codes: ['P0101', 'P0102', 'P0103', 'P0112', 'P0113'],
     pn: '12576410 (CHARM P&L; superseded 15865791)',
-    source: 'SM (air cleaner outlet, right side); SCAN', confidence: 'sourced',
+    source: 'SM (air cleaner outlet, right side); SCAN and OWNER photos (right rear corner of the box)', confidence: 'sourced',
   },
   {
     id: 'intake_duct', name: 'Intake duct (air cleaner to turbo)', system: 'air',
-    shape: { type: 'tube', r: 36, clamps: true, pts: [[175, 345, -80], [222, 352, 0], [244, 342, 110], [TURBO.x, 290, 134], [TURBO.x, 222, 162], [TURBO.x, TURBO.y + 6, TURBO.comp - 64], [TURBO.x, TURBO.y, TURBO.comp - 56]] },
+    shape: { type: 'group', items: [
+      { type: 'tube', r: 36, clamps: true, pts: [[131, 402, -68], [180, 398, -35], [222, 380, 10], [250, 335, 60], [262, 300, 110], [TURBO.x, TURBO.y + 6, 150], [TURBO.x, TURBO.y, TURBO.comp - 60]] },
+      ...[0, 1, 2, 3, 4, 5].map((i) => ({ type: 'torus', R: 37, r: 3, axis: 'z', at: [251 + i * 2, 331 - i * 6, 64 + i * 8], rot: [35, 0, 0], tone: 'mainDark' })),
+    ] },
     pos: [0, 0, 0],
     explode: [E(1, [1, 0.6, -0.4], 220)],
     feeds: { from: ['maf_sensor'], to: ['turbo_compressor'] },
@@ -827,7 +834,7 @@ export const PARTS = [
     symptoms: ['Whistle or hiss', 'Lean codes from a split duct', 'Rough idle'],
     codes: ['P2187', 'P2177', 'P0101'],
     pn: 'See GM catalog',
-    source: 'SM (outlet duct runs over the front of the engine to the turbo inlet); path from SCAN', confidence: 'sourced',
+    source: 'SM (outlet duct to the turbo inlet); path from SCAN and OWNER photos (drops under the ENG charge hose through a ribbed section into the compressor)', confidence: 'sourced',
   },
   {
     id: 'turbo_compressor', name: 'Turbocharger, compressor side', system: 'air',
@@ -836,13 +843,13 @@ export const PARTS = [
     xray: true, doubleSide: true,
     pos: [TURBO.x, TURBO.y, TURBO.comp],
     explode: [E(1, [1, 0, 0], 260)],
-    anim: { type: 'spin', axis: 'z', ratio: 30 },
+    anim: { type: 'spin', axis: 'z', ratio: -30 },
     feeds: { from: ['intake_duct'], to: ['cac_inlet_pipe'] },
     desc: 'The cold side of the BorgWarner twin-scroll turbo. Exhaust spins the turbine, which spins this compressor wheel on the same shaft, so it packs extra air into the engine, up to about 20 psi of boost. The turbo is sold as one unit; it is drawn as two parts here only so you can follow air and exhaust through it. Turn on X-ray to see the compressor wheel, the shaft and its bearings, and the turbine wheel; press Run to watch them spin.',
     symptoms: ['Low boost and low power', 'Whistle or siren noise', 'Blue smoke if the shaft seals leak oil', 'Oil in the charge pipes'],
     codes: ['P0299', 'P0234', 'P0236', 'P0237', 'P0238'],
     pn: '12629924 (CHARM P&L, no price); current GM 28289992',
-    source: 'SM (mounted on the exhaust manifold, right side, mid-length, below head level); SCAN', confidence: 'sourced',
+    source: 'SM (mounted on the exhaust manifold, right side, below head level); SCAN and OWNER photos (outlet elbow rising off the top, heat shield height)', confidence: 'sourced',
   },
   {
     id: 'turbo_bypass_valve', name: 'Turbo bypass (recirculation) valve', system: 'air',
@@ -852,7 +859,7 @@ export const PARTS = [
       { type: 'cyl', r: 18, h: 10, axis: 'x', at: [10, 0, 0], tone: 'main' },
       { type: 'cyl', r: 3.5, h: 20, axis: 'y', at: [14, 18, 0], tone: 'dark' },
     ] },
-    pos: [TURBO.x + 56, TURBO.y + 46, TURBO.comp - 8],
+    pos: [TURBO.x + 20, TURBO.y + 80, TURBO.comp - 4],
     explode: [E(1, [1, 0.5, 0], 320)],
     feeds: { from: ['bypass_solenoid'], to: ['turbo_compressor'] },
     desc: 'A diaphragm valve built into the compressor housing. When you lift off the throttle, the bypass solenoid opens it so boost recirculates back to the compressor inlet. That keeps the turbo spinning and stops compressor surge.',
@@ -875,7 +882,12 @@ export const PARTS = [
   },
   {
     id: 'cac_inlet_pipe', name: 'Charge pipe, turbo to intercooler', system: 'air',
-    shape: { type: 'pipe', r: 28, bend: 70, clamps: true, pts: [[TURBO.x + 72, TURBO.y + 32, TURBO.comp - 70], [330, 200, 100], [345, 90, -230], [352, CAC.y + 40, -520], [338, CAC.y, CAC.z + 10]] },
+    shape: { type: 'group', items: [
+      { type: 'tube', r: 30, tone: 'metal', pts: [[TURBO.x - 62, TURBO.y + 86, TURBO.comp - 2], [TURBO.x - 64, TURBO.y + 150, TURBO.comp - 22], [195, 440, 150], [222, 452, 80], [236, 452, 56]] },
+      { type: 'tube', r: 33, tone: 'rubber', clamps: true, pts: [[236, 452, 56], [268, 452, 0], [284, 452, -60], [282, 448, -110], [278, 442, -146]] },
+      { type: 'tube', r: 30, tone: 'metal', pts: [[278, 442, -146], [275, 405, -200], [272, 385, -250], [268, 330, -300], [265, 285, -370], [320, 140, -470], [352, CAC.y + 40, -560], [338, CAC.y, CAC.z + 10]] },
+      { type: 'box', w: 16, h: 3, d: 30, at: [258, 486, 30], rot: [0, -40, 0], tone: 'white' },
+    ] },
     pos: [0, 0, 0],
     explode: [E(1, [1, 0, -0.3], 240)],
     feeds: { from: ['turbo_compressor'], to: ['intercooler'] },
@@ -883,7 +895,7 @@ export const PARTS = [
     symptoms: ['Boost leak: low power, whistle', 'Oil film inside is normal in small amounts'],
     codes: ['P0299'],
     pn: 'See GM catalog',
-    source: 'SM (CAC inlet pipe down the right front); path estimated', confidence: 'sourced',
+    source: 'SM (CAC inlet pipe to the right front); path from SCAN and OWNER photos (rubber hose marked ENG over the turbo)', confidence: 'sourced',
   },
   {
     id: 'intercooler', name: 'Intercooler (charge air cooler)', system: 'air',
@@ -903,7 +915,10 @@ export const PARTS = [
   },
   {
     id: 'cac_outlet_pipe', name: 'Charge pipe, intercooler to throttle body', system: 'air',
-    shape: { type: 'pipe', r: 30, bend: 80, clamps: true, pts: [[-338, CAC.y, CAC.z + 10], [-345, 40, -540], [-310, 210, -330], [-250, PLENUM.y, -170], [PLENUM.x, PLENUM.y, TB_Z - 34]] },
+    shape: { type: 'group', items: [
+      { type: 'tube', r: 32, tone: 'metal', pts: [[-338, CAC.y, CAC.z + 10], [-340, 60, -560], [-318, 300, -440], [-312, 362, -370], [-325, 396, -300], [-334, 406, -200], [-348, 352, -110], [-360, 314, -60]] },
+      { type: 'tube', r: 34, tone: 'rubber', clamps: true, pts: [[-360, 314, -60], [-345, 300, -100], [-290, 312, -122], [PLENUM.x, PLENUM.y, TB_Z - 34]] },
+    ] },
     pos: [0, 0, 0],
     explode: [E(1, [-1, 0, -0.3], 240)],
     feeds: { from: ['intercooler'], to: ['throttle_body', 'boost_sensor'] },
@@ -911,19 +926,19 @@ export const PARTS = [
     symptoms: ['Boost leak: low power, whistle'],
     codes: ['P0299'],
     pn: 'See GM catalog',
-    source: 'SM (CAC outlet pipe up the left front to the throttle body hose); SCAN', confidence: 'sourced',
+    source: 'SM (CAC outlet pipe up the left front to a rubber hose on the throttle body); aluminum pipe path from SCAN and OWNER photos; rubber hose path to the throttle body estimated', confidence: 'sourced',
   },
   {
     id: 'boost_sensor', name: 'Boost pressure / IAT 2 sensor', system: 'air',
     shape: { type: 'mapSensor', wires: 4 },
-    pos: [-292, 248, -282],
+    pos: [-356, 348, -78],
     explode: [E(1, [-1, 0.5, -0.5], 160)],
     feeds: { from: ['cac_outlet_pipe'], to: ['ecm'] },
     desc: 'Called the intake air pressure and temperature sensor in GM wiring. It reads boost pressure (a 3-bar sensor) and charge air temperature after the intercooler, before the throttle. It shares 5-volt reference 1 with the MAP sensor.',
     symptoms: ['Low power or reduced-power mode', 'Boost codes'],
     codes: ['P0236', 'P0237', 'P0238', 'P0097', 'P0098', 'P0641'],
     pn: '12592017 (CHARM P&L)',
-    source: 'SM (on the CAC outlet pipe, left front)', confidence: 'sourced',
+    source: 'SM (on the CAC outlet pipe, left front); SCAN and OWNER photos (on top of the aluminum pipe, just before the rubber hose)', confidence: 'sourced',
   },
   {
     id: 'throttle_body', name: 'Throttle body (electronic)', system: 'air',
@@ -979,7 +994,7 @@ export const PARTS = [
   {
     id: 'pcv_system', name: 'PCV system', system: 'lubrication',
     shape: { type: 'group', items: [
-      { type: 'tube', r: 8, pts: [[70, HEAD_TOP + 64, 30], [140, HEAD_TOP + 40, 40], [220, 352, 30]] },
+      { type: 'tube', r: 9, pts: [[176, 402, -32], [140, 432, -12], [95, 440, -45], [40, 447, -70], [-40, 455, -70], [-100, 440, -35], [-128, 428, 40]] },
       { type: 'tube', r: 6, pts: [[-80, HEAD_TOP + 50, 330], [-150, HEAD_TOP + 30, 330], [PLENUM.x + 10, PLENUM.y + 58, 330]] },
       { type: 'cyl', r: 9, h: 22, axis: 'y', at: [PLENUM.x + 10, PLENUM.y + 62, 330] },
     ] },
@@ -990,7 +1005,7 @@ export const PARTS = [
     symptoms: ['Oil in the intake or charge pipes', 'Whistle or rough idle from a cracked hose', 'Oil leaks from crankcase pressure'],
     codes: ['P2187'],
     pn: '12589440 PCV valve (GM catalog)',
-    source: 'SM (orifice in cam cover, one-way valve in manifold, vent to turbo inlet); hose routing estimated', confidence: 'sourced',
+    source: 'SM (orifice in cam cover, one-way valve in manifold, vent to turbo inlet); fresh-air hose path from SCAN and OWNER photos', confidence: 'sourced',
   },
 
   // ---------------------------------------------------------------- Exhaust
@@ -1011,7 +1026,7 @@ export const PARTS = [
     shape: { type: 'group', items: [
       ...[1, 2, 3, 4].map((n) => ({ type: 'tube', r: 17, pts: exhaustRunner(n) })),
       { type: 'box', w: 14, h: 70, d: 440, at: [104, PORT_Y - 6, 220] },
-      { type: 'cyl', r: 38, h: 10, axis: 'y', at: [TURBO.x - 54, TURBO.y + 75, TURBO.turb] },
+      { type: 'cyl', r: 38, h: 10, axis: 'x', at: [TURBO.x - 76, TURBO.y + 30, TURBO.turb] },
     ] },
     pos: [0, 0, 0],
     explode: [E(1, [1, 0.2, 0], 230)],
@@ -1029,7 +1044,7 @@ export const PARTS = [
     xray: true, doubleSide: true,
     pos: [TURBO.x, TURBO.y, TURBO.turb],
     explode: [E(1, [1, 0, 0], 260)],
-    anim: { type: 'spin', axis: 'z', ratio: 30 },
+    anim: { type: 'spin', axis: 'z', ratio: -30 },
     feeds: { from: ['exhaust_manifold'], to: ['catalytic_converter'], also: ['turbo_compressor'] },
     desc: 'The hot side of the turbo. Exhaust gas from the twin-scroll manifold spins the turbine wheel, which drives the compressor wheel on the same shaft. It is a twin-scroll housing: cylinders 1 and 4 feed one scroll and 2 and 3 feed the other. The center housing between the wheels holds the shaft on oil-fed bearings and has coolant passages. The wastegate is a flap in the turbine outlet; when the actuator rod pushes its arm, the flap opens and some exhaust skips the turbine wheel, which limits boost.',
     symptoms: ['Low boost', 'Rattle from the wastegate', 'Smoke if the shaft seals leak'],
@@ -1222,7 +1237,7 @@ export const PARTS = [
   },
   {
     id: 'radiator_hose_upper', name: 'Upper radiator hose (inlet)', system: 'cooling',
-    shape: { type: 'tube', r: 18, clamps: true, pts: [[108, HEAD_TOP - 20, 10], [170, 352, -110], [262, 300, -380], [300, RAD.y + 150, RAD.z + 60]] },
+    shape: { type: 'tube', r: 18, clamps: true, pts: [[108, HEAD_TOP - 20, 10], [175, 325, -110], [262, 290, -380], [300, RAD.y + 150, RAD.z + 60]] },
     pos: [0, 0, 0],
     explode: [E(1, [0.5, 1, -1], 240)],
     feeds: { from: ['cylinder_head'], to: ['radiator'] },
@@ -1270,13 +1285,13 @@ export const PARTS = [
   {
     id: 'surge_tank', name: 'Coolant surge tank', system: 'cooling',
     shape: { type: 'group', items: [
-      { type: 'rbox', w: 150, h: 120, d: 170, r: 24 },
-      { type: 'cyl', r: 24, h: 10, at: [-30, 62, 30], tone: 'mainDark' },
-      { type: 'cyl', r: 27, h: 18, at: [-30, 76, 30], seg: 24, tone: 'black' },
-      ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ type: 'box', w: 4, h: 16, d: 8, at: [-30 + 27 * Math.cos(i * Math.PI / 4), 76, 30 + 27 * Math.sin(i * Math.PI / 4)], rot: [0, -i * 45, 0], tone: 'black' })),
+      { type: 'rbox', w: 170, h: 120, d: 195, r: 26 },
+      { type: 'cyl', r: 24, h: 10, at: [-28, 62, -60], tone: 'mainDark' },
+      { type: 'cyl', r: 27, h: 18, at: [-28, 76, -60], seg: 24, tone: 'black' },
+      ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ type: 'box', w: 4, h: 16, d: 8, at: [-28 + 27 * Math.cos(i * Math.PI / 4), 76, -60 + 27 * Math.sin(i * Math.PI / 4)], rot: [0, -i * 45, 0], tone: 'black' })),
       { type: 'box', w: 120, h: 3, d: 3, at: [0, 20, 86], tone: 'mainDark' },
       { type: 'box', w: 120, h: 3, d: 3, at: [0, -20, 86], tone: 'mainDark' },
-      { type: 'tube', r: 9, clamps: true, pts: [[60, -50, 40], [260, -150, 120], [500, -220, 120], [700, -230, 120], [860, -230, 110]] },
+      { type: 'tube', r: 9, clamps: true, pts: [[70, -50, 60], [260, -170, 95], [480, -280, 120], [700, -320, 125], [880, -325, 125]] },
     ] },
     pos: [SURGE.x, SURGE.y, SURGE.z],
     opacity: 0.8,
@@ -1404,7 +1419,7 @@ export const PARTS = [
   },
   {
     id: 'turbo_oil_feed', name: 'Turbo oil feed line', system: 'lubrication',
-    shape: { type: 'pipe', r: 5, bend: 30, pts: [[106, 150, 200], [170, 220, 220], [TURBO.x, TURBO.y + 42, TURBO.chra - 6]] },
+    shape: { type: 'pipe', r: 5, bend: 30, tone: 'metal', pts: [[136, 318, 40], [126, 312, 120], [124, 310, 220], [140, 312, 262], [200, 316, 268], [TURBO.x, TURBO.y + 42, TURBO.chra - 6]] },
     pos: [0, 0, 0],
     explode: [E(1, [1, 0.5, 0], 200)],
     feeds: { from: ['oil_gallery'], to: ['turbo_turbine'] },
@@ -1412,7 +1427,7 @@ export const PARTS = [
     symptoms: ['Turbo failure and smoke if starved', 'Oil leak at the banjo'],
     codes: [],
     pn: '12622404 (CHARM P&L)',
-    source: 'SM (block oil gallery right side to center housing)', confidence: 'sourced',
+    source: 'SM (oil supply to the center housing); braided line path along the head from SCAN and OWNER photos', confidence: 'sourced',
   },
   {
     id: 'turbo_oil_return', name: 'Turbo oil return (drain)', system: 'lubrication',
@@ -1429,9 +1444,9 @@ export const PARTS = [
   {
     id: 'dipstick', name: 'Oil dipstick and tube', system: 'lubrication',
     shape: { type: 'group', items: [
-      { type: 'pipe', r: 5, pts: [[-140, -30, 80], [-168, 150, 30], [-190, 352, -22]], tone: 'metal' },
-      { type: 'torus', R: 16, r: 4, axis: 'z', at: [-190, 374, -22], tone: 'yellow' },
-      { type: 'cyl', r: 7, h: 12, at: [-190, 356, -22], tone: 'yellow' },
+      { type: 'pipe', r: 5, pts: [[-140, -30, 120], [-250, 150, 150], [-320, 380, 164], [-336, 432, 166]], tone: 'metal' },
+      { type: 'torus', R: 16, r: 4, axis: 'z', at: [-336, 452, 166], tone: 'yellow' },
+      { type: 'cyl', r: 7, h: 12, at: [-336, 434, 166], tone: 'yellow' },
     ] },
     pos: [0, 0, 0],
     explode: [E(1, [-1, 0.8, 0], 160)],
@@ -1440,7 +1455,7 @@ export const PARTS = [
     symptoms: [],
     codes: [],
     pn: 'Dipstick 12604225; tube 12609741 (GM catalog)',
-    source: 'SM (left front by the throttle body); OM drawing disagrees (rear half)', confidence: 'sourced',
+    source: 'SCAN and OWNER photos (handle beside the intake manifold plenum, middle of the engine); SM procedures mention the throttle body hose nearby', confidence: 'sourced',
   },
   {
     id: 'oil_fill_cap', name: 'Oil fill cap', system: 'lubrication',
@@ -1450,14 +1465,14 @@ export const PARTS = [
       { type: 'box', w: 30, h: 8, d: 8, at: [0, 10, 0], tone: 'dark' },
       { type: 'cyl', r: 10, h: 1, at: [0, 7.6, 0], tone: 'yellow' },
     ] },
-    pos: [42, HEAD_TOP + 31 + 62, 420],
+    pos: [-100, HEAD_TOP + 31 + 72, 425],
     explode: [E(1, [0, 1, 0], 300)],
     feeds: { from: [], to: ['cam_cover'] },
     desc: 'Where you add oil, at the rear end of the cam cover. Use 5W-30 synthetic meeting GM4718M; the turbo needs it. Capacity with filter is about 4.7-4.8 L (5 qt).',
     symptoms: ['Oil leak if the seal is missing'],
     codes: [],
     pn: 'See GM catalog',
-    source: 'SM, OM (rear of cam cover); side-to-side offset estimated', confidence: 'sourced',
+    source: 'SM, OM (rear of cam cover); side position from SCAN and OWNER photos (on the intake-side rail)', confidence: 'sourced',
   },
   {
     id: 'oil_pressure_sensor', name: 'Oil pressure sensor', system: 'lubrication',
@@ -1512,12 +1527,35 @@ export const PARTS = [
     pos: [PUL.ps[0], PUL.ps[1], 0],
     explode: [E(1, [1, -0.4, -0.4], 260)],
     anim: { type: 'spin', axis: 'z', ratio: PUL.crank[2] / PUL.ps[2] },
-    feeds: { from: ['ps_belt'], to: [] },
+    feeds: { from: ['ps_belt', 'ps_reservoir'], to: ['ps_reservoir'] },
     desc: 'Hydraulic pump for the power steering, low on the passenger-side front. It has its own short belt from the crank pulley.',
     symptoms: ['Whine when turning', 'Heavy steering', 'Fluid leaks'],
     codes: [],
     pn: 'See GM catalog',
     source: 'SM (separate PS belt to pump low on the exhaust side)', confidence: 'sourced',
+  },
+  {
+    id: 'ps_reservoir', name: 'Power steering fluid reservoir', system: 'accessories', color: '#24272b',
+    shape: { type: 'group', items: [
+      { type: 'cyl', r: 34, h: 88, at: [0, 44, 0] },
+      { type: 'lathe', seg: 28, pts: [[0, 88], [34, 88], [30, 96], [24, 100], [0, 100]] },
+      { type: 'cyl', r: 40, h: 16, at: [0, 106, 0], seg: 28, tone: 'black' },
+      ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => ({ type: 'box', w: 4, h: 14, d: 6, at: [40 * Math.cos(i * Math.PI / 6), 106, 40 * Math.sin(i * Math.PI / 6)], rot: [0, -i * 30, 0], tone: 'black' })),
+      { type: 'torus', R: 15, r: 1.6, axis: 'y', at: [0, 114.5, 0], tone: 'white' },
+      { type: 'box', w: 28, h: 1, d: 2.4, at: [0, 114.5, 0], tone: 'white' },
+      { type: 'box', w: 44, h: 12, d: 56, at: [-12, 26, 52], tone: 'dark' },
+      { type: 'cyl', r: 7, h: 10, seg: 6, at: [-14, 34, 64], tone: 'metal' },
+      { type: 'box', w: 60, h: 18, d: 4, at: [0, 30, 36], tone: 'white' },
+      { type: 'tube', r: 7, tone: 'rubber', clamps: true, pts: [[0, 0, 0], [-20, -120, 0], [-110, -300, -40], [PUL.ps[0] - 343, PUL.ps[1] - 375 + 40, PUL.ps[2] - 125 + 40]] },
+    ] },
+    pos: [343, 375, 125],
+    explode: [E(1, [1, 0.6, -0.2], 220)],
+    feeds: { from: ['ps_pump'], to: ['ps_pump'] },
+    desc: 'Holds the fluid for the hydraulic power steering. It sits on a bracket beside the turbo on the passenger side, and its cap has a steering-wheel symbol. A hose feeds fluid down to the pump at the front of the engine. Check the level with the engine off; a whine when turning often means it is low.',
+    symptoms: ['Whine when turning (low fluid)', 'Heavy steering', 'Fluid on the turbo heat shield or the ground'],
+    codes: [],
+    pn: 'See GM catalog',
+    source: 'OWNER photos (cap with steering-wheel symbol, label PS Fluid); position and height from SCAN', confidence: 'sourced',
   },
   {
     id: 'serpentine_belt', name: 'Serpentine belt', system: 'accessories',
@@ -1611,14 +1649,14 @@ export const PARTS = [
   {
     id: 'fuse_block', name: 'Underhood fuse block', system: 'electrical',
     shape: { type: 'fuseBlock' },
-    pos: FUSE_POS,
+    pos: FUSE_POS, rot: [0, -25.6, 0],
     explode: [],
     feeds: { from: ['battery'], to: ['ecm', 'ignition_coils', 'injectors', 'cooling_fan', 'starter'] },
     desc: 'The underhood electrical center at the passenger-side rear corner, with the battery underneath it. It holds the fuses and relays for the engine: for example Fuse 1 (60 A) cooling fan, 41 TURBO (10 A) for the wastegate, bypass and phaser solenoids, 45 (15 A) for the ignition coils, 42 ECM (20 A), 13 FUEL PUMP, and the powertrain and crank relays. The remote positive jump-start terminal is on it.',
     symptoms: ['Blown fuse: the circuit it feeds stops working', 'Corroded terminals (GM bulletin 07-08-45-003A)'],
     codes: [],
     pn: 'See GM catalog',
-    source: 'SM (right rear corner), OM, SCAN, OWNER', confidence: 'sourced',
+    source: 'SM (right rear corner), OM, OWNER; position, height and angle from SCAN', confidence: 'sourced',
   },
   {
     id: 'battery', name: 'Battery', system: 'electrical',
@@ -1635,8 +1673,8 @@ export const PARTS = [
   {
     id: 'battery_cables', name: 'Battery cables', system: 'electrical',
     shape: { type: 'group', items: [
-      { type: 'tube', r: 7, tone: 'red', pts: [[BATT_POS[0] - 50, BATT_POS[1] + 100, BATT_POS[2] - 80], [500, 260, 440], [FUSE_POS[0] - 60, FUSE_POS[1] - 20, FUSE_POS[2] - 60]] },
-      { type: 'tube', r: 8, tone: 'red', pts: [[BATT_POS[0] - 50, BATT_POS[1] + 100, BATT_POS[2] - 80], [440, 80, 300], [430, 60, -200], [300, 40, -380], [0, 40, -400], [-300, 30, -330], [-320, 0, 0], [-240, -30, 250], [-178, -30, 372]] },
+      { type: 'tube', r: 7, tone: 'red', pts: [[BATT_POS[0] - 50, BATT_POS[1] + 100, BATT_POS[2] - 80], [480, 300, 420], [FUSE_POS[0] - 70, FUSE_POS[1] - 50, FUSE_POS[2] - 10]] },
+      { type: 'tube', r: 8, tone: 'red', pts: [[BATT_POS[0] - 50, BATT_POS[1] + 100, BATT_POS[2] - 80], [460, 120, 440], [360, -60, 470], [120, -170, 480], [-120, -150, 460], [-200, -80, 410], [-178, -30, 372]] },
       { type: 'tube', r: 7, tone: 'black', pts: [[BATT_POS[0] + 50, BATT_POS[1] + 100, BATT_POS[2] - 80], [480, 100, 470], [430, 60, 430]] },
     ] },
     pos: [0, 0, 0],
@@ -1646,7 +1684,7 @@ export const PARTS = [
     symptoms: ['No crank or intermittent no-crank from a loose or corroded end', 'Hot cable end'],
     codes: [],
     pn: 'See GM catalog',
-    source: 'SM (battery cable procedure, images 958355065 and 405927643); path estimated', confidence: 'sourced',
+    source: 'SM (battery cable procedure, images 958355065 and 405927643); path under the rear of the engine estimated (not visible in the scan)', confidence: 'sourced',
   },
   {
     id: 'engine_harness', name: 'Engine wiring harness', system: 'electrical', color: '#3a3f46', texture: 'loom', texRepeat: [140, 1],
@@ -1713,7 +1751,7 @@ export const PARTS = [
   {
     id: 'hpfp_connector', name: 'HPFP electrical connector', system: 'electrical',
     shape: { type: 'plug', w: 24, h: 18, d: 28, wires: 2, wireDir: 'y', wireLen: 30, wireR: 1.8 },
-    pos: [-CAM_X + 4, HEAD_TOP + 14 + 116, 430],
+    pos: [-146, 424, 367], rot: [-35.9, 0, 61.0],
     explode: [E(1, [0, 1, 0.2], 300), HEAD_LIFT],
     feeds: { from: ['ecm'], to: ['hpfp'] },
     desc: 'The two-wire connector on top of the high-pressure fuel pump (ECM X1-5 high control, X1-73 low control). The engine harness branch that runs to the intake cam sensor is clipped to the pump cover right here. On our car, wiggling this connector brings P0652 and both cam sensor codes and makes them go away.',
@@ -1839,11 +1877,11 @@ export const PARTS = [
   },
   {
     id: 'strut_towers', name: 'Front spring towers', system: 'context', ghost: true,
-    shape: { type: 'group', items: [{ type: 'cyl', r: 95, h: 380, at: [-560, 230, -150] }, { type: 'cyl', r: 95, h: 380, at: [560, 230, -150] }] },
+    shape: { type: 'group', items: [{ type: 'cyl', r: 95, h: 380, at: [-420, 110, 100] }, { type: 'cyl', r: 95, h: 380, at: [420, 110, 100] }] },
     pos: [0, 0, 0],
     explode: [],
     feeds: { from: [], to: [] },
-    desc: 'Front suspension towers, ahead of the engine.', symptoms: [], codes: [], pn: '', source: 'OM drawing; shape estimated', confidence: 'estimated',
+    desc: 'Front suspension spring towers beside the engine.', symptoms: [], codes: [], pn: '', source: 'SCAN and OWNER photos (passenger-side strut top beside the power steering reservoir); driver side mirrored; shape estimated', confidence: 'estimated',
   },
   {
     id: 'bellhousing', name: '5L40-E bellhousing (ghost)', system: 'context', ghost: true,
@@ -1855,8 +1893,8 @@ export const PARTS = [
   },
   {
     id: 'brake_booster', name: 'Brake booster and master cylinder (ghost)', system: 'context', ghost: true,
-    shape: { type: 'group', items: [{ type: 'cyl', r: 115, h: 90, axis: 'z' }, { type: 'cyl', r: 30, h: 150, axis: 'z', at: [0, 0, -110] }, { type: 'rbox', w: 90, h: 60, d: 70, r: 10, at: [0, 60, -110] }] },
-    pos: [-570, 330, 540],
+    shape: { type: 'group', items: [{ type: 'cyl', r: 115, h: 90, axis: 'z' }, { type: 'cyl', r: 30, h: 150, axis: 'z', at: [0, 0, -110] }, { type: 'rbox', w: 130, h: 60, d: 138, r: 12, at: [0, 76, -154] }, { type: 'cyl', r: 12, h: 40, at: [20, 126, -199] }, { type: 'cyl', r: 26, h: 14, at: [20, 153, -199] }] },
+    pos: [-533, 330, 480],
     explode: [],
     feeds: { from: [], to: [] },
     desc: 'Brake booster on the driver-side firewall; the master cylinder reservoir position comes from the LiDAR scan.', symptoms: [], codes: [], pn: '', source: 'SCAN, OM', confidence: 'estimated',
