@@ -36,24 +36,28 @@ function lsq(rows, names) {
 }
 
 const cache = new Map();
-// Solve one range ('P', 'R', 'N', '1'...'5'). Returns member speeds (x engine), the applied elements, and the ratio.
+// Solve one range ('P', 'R', 'N', '1'...'5'). Returns member speeds (x engine), what is applied and holding, and the ratio.
 export function solveRange(range) {
   if (cache.has(range)) return cache.get(range);
   const T = TRANS;
   const rows = [{ c: { [T.input]: 1 }, rhs: 1 }];
   for (const g of T.willis) rows.push({ c: { [g.a]: 1, [g.c]: -1 + g.k, [g.b]: -g.k } });   // (wa - wc) = k (wb - wc)
-  for (const [a, b] of T.fixed ?? []) rows.push({ c: { [a]: 1, [b]: -1 } });                // permanent connections
-  const applied = T.chart[range] ?? [];
-  for (const name of applied) {
-    const el = T.elements[name];
-    if (!el) continue;
-    if (el.holds) rows.push({ c: { [el.holds]: 1 } });                                       // brake or holding sprag
-    else if (el.connects) rows.push({ c: { [el.connects[0]]: 1, [el.connects[1]]: -1 } });   // clutch or driving sprag
+  for (const lock of T.locks[range] ?? []) {
+    if (lock.length === 1) rows.push({ c: { [lock[0]]: 1 } });                               // held to the case
+    else rows.push({ c: { [lock[0]]: 1, [lock[1]]: -1 } });                                  // turning together
   }
   if (range === 'P' || range === 'N') rows.push({ c: { [T.output]: 1 } });                  // car standing still
   const w = lsq(rows, T.members);
+  const applied = T.chart[range] ?? [], holding = T.holding?.[range] ?? [];
+  // Parts that are not gear-train members: the converter, the case, and the races between clutches and sprags.
+  w.impeller = 1;
+  w.case = 0;
+  w.stator = range === '1' || range === 'R' || range === 'P' || range === 'N' ? 0 : w.turbine; // held while multiplying torque, freewheels once coupled
+  w.fwdRace = applied.includes('forward clutch') ? w.turbine : w.rearSun;                    // forward clutch hub (sprag outer race)
+  w.interRace = applied.includes('intermediate clutch') ? 0 : w.frontSun;                     // intermediate sprag outer race
+  w.secondRace = applied.includes('2nd clutch') ? 0 : w.reactionRing;                         // 2nd sprag outer race
   const ratio = w[T.output] ? 1 / w[T.output] : null;
-  const res = { range, w, applied, ratio };
+  const res = { range, w, applied, holding, ratio };
   cache.set(range, res);
   return res;
 }

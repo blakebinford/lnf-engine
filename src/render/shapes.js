@@ -1070,8 +1070,11 @@ B.drum = (s) => {
 const latheZ = (pts, seg = 32, phiStart = 0, phiLen = TAU) => new THREE.LatheGeometry(pts.map((q) => new THREE.Vector2(q[0], q[1])), seg, phiStart, phiLen).rotateX(Math.PI / 2);
 // Sprag (one-way clutch): inner and outer race with tilted sprags between.
 B.sprag = (s) => {
-  const p = [T(latheZ([[s.rIn - 4, -s.w / 2], [s.rIn, -s.w / 2], [s.rIn, s.w / 2], [s.rIn - 4, s.w / 2], [s.rIn - 4, -s.w / 2]], 32), 'metal'),
-    T(latheZ([[s.rOut, -s.w / 2], [s.rOut + 4, -s.w / 2], [s.rOut + 4, s.w / 2], [s.rOut, s.w / 2], [s.rOut, -s.w / 2]], 32), 'metal')];
+  // s.part: 'outer' (outer race only), 'inner' (inner race and the sprags), or both
+  const inner = T(latheZ([[s.rIn - 4, -s.w / 2], [s.rIn, -s.w / 2], [s.rIn, s.w / 2], [s.rIn - 4, s.w / 2], [s.rIn - 4, -s.w / 2]], 32), 'metal');
+  const outer = T(latheZ([[s.rOut, -s.w / 2], [s.rOut + 4, -s.w / 2], [s.rOut + 4, s.w / 2], [s.rOut, s.w / 2], [s.rOut, -s.w / 2]], 32), 'metal');
+  if (s.part === 'outer') return outer;
+  const p = s.part === 'inner' ? [inner] : [inner, outer];
   const n = s.n ?? 18, rm = (s.rIn + s.rOut) / 2;
   for (let i = 0; i < n; i++) {
     const a = (i / n) * TAU;

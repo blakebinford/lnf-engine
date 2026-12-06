@@ -17,6 +17,7 @@ Research date: 2026-12-06. The detailed evidence (quotes, image ids, page URLs, 
 | **GMCAM** | GM "ECOtec Camshaft Info" sheet: LNF cam lift, valve lift, duration, lobe centers (cited in `research/web.md` section 1.4) | Factory | 2006 |
 | **SCAN** | Our LiDAR scan of the engine bay (`redline-scan.glb`, Scaniverse, meters). Notes in `research/scan.md` | Measured, our car | 2026 |
 | **OWNER** | Owner confirmation: battery is under the underhood fuse block on the passenger side; the black box in the scan is the fuse block. Owner photos of the engine bay (14 photos, both sides): turbo charge hose marked ENG over the turbo, power steering reservoir beside the turbo, passenger-side harness along the fender, high-pressure fuel pump (labels GM 12590703, Bosch F 00H F00 135), oil fill cap, dipstick, brake reservoir and booster, surge tank, intercooler-to-throttle pipe | Our car | 2026-12-06 |
+| **GMTG** | GM *Hydra-matic 4/5L40-E* technician's guide, excerpt (power flow in 1st and 5th). Third-party copy labelled for BMW: https://krutilvertel.com/pdf/demo/motorist/service-manual-bmw-5l40-e-demo.pdf | Factory training material, secondary copy | accessed 2026-12-06 |
 | **FORUM** | solsticeforum.com, saturnsky.net, cobaltss.net and similar owner threads (URLs in `research/web.md`) | Anecdotal | various |
 
 Research files:
@@ -28,6 +29,8 @@ Research files:
 - `research/diagnostics.md`: P0652, P0343, P0368, C0561 procedures and TSBs (from SM).
 - `research/scan.md`: scan axes and landmarks.
 - `research/dtc_list.json`, `research/dtc_list.md`: GM trouble code list for this car.
+- `research/transmission.md`, `research/transmission.json`: 5L40-E (RPO M82) gear train, application chart, ratios, layout and external parts (from SM, with one secondary source, see 6e). Images in `research/raw/transmission/`.
+- `research/driveline.md`, `research/driveline.json`: propeller shaft, rear differential, half-shafts, hubs, vehicle geometry (from SM, SAT08 and GMPK). Images in `research/raw/driveline/`.
 
 ## 2. Model coordinate system
 
@@ -235,7 +238,8 @@ Units are millimeters. Origin is the crankshaft centerline at the front face of 
 | Firewall / cowl | behind the engine | OM, SCAN | sourced (shape estimated) |
 | Front frame rails | either side | SM, FORUM | estimated (shape) |
 | Strut / spring towers | ahead of the engine | OM drawing | estimated (shape) |
-| 5L40-E bellhousing outline | behind the block | SM | estimated (shape) |
+| Rear wheels and tires (P245/45R18) | wheelbase 2,415 mm behind the front wheels, rear track 1,561 mm | SAT08, GMPK | sourced (positions), estimated (shape) |
+| Fuel tank | behind the seats, straddling the propeller shaft tunnel | SM | estimated (shape) |
 
 ## 6. Wiring sources
 
@@ -287,6 +291,38 @@ Every hose, pipe and line in the model ends at a named connection point on the p
 ## 6d. Harness branches and connector ends
 
 Every modeled connector reports where its wires leave it: a short pigtail of loose wires out of the back of the plug, a tape wrap, then the harness branch. Each branch runs from that tape wrap to the nearest point on a harness run, and the same branches are the paths the circuit wires follow in Wiring mode, so each circuit now ends at the back of its connector instead of the middle of the part. Injectors and the fuel rail pressure sensor hang off the injector jumper harness, which joins the engine harness at X162 (SM: "Engine Harness to the Fuel Injector Jumper Harness"). X100 sits in the run below the fuse block (SM location). The small runs added to carry branches (over the outboard top of the intake manifold, low on the intake side, along the fuel rail, down the rear of the head, down the passenger side of the firewall, to the fan) and every branch path are estimated; the scan shows wiring over the intake manifold but cannot resolve individual branches.
+
+## 6e. Transmission and driveline
+
+### What is sourced
+| Item | Source | Confidence |
+|---|---|---|
+| 5L40-E (RPO M82): one compound planetary set (two suns, one carrier with long, rear short and front short pinions, reaction internal gear, rear internal gear on the output shaft) | SM part names and exploded views; GMTG power flow for 1st and 5th | sourced (layout deduced from both, see below) |
+| Clutches and sprags: forward, coast, direct, reverse, overdrive, intermediate, low and reverse, 2nd, 2nd coast; forward, intermediate, low and 2nd sprags | SM (overhaul pages, Range Reference) | sourced |
+| Which elements apply in each range | SM Range Reference | sourced |
+| Ratios 3.42 / 2.21 / 1.60 / 1.00 / 0.75, reverse 3.03 | SM Transmission General Specifications, 5L40 column | sourced (a second SM table gives 3.45 / 2.21 / 1.59 / 1.00 / 0.76 / 3.16; why is not stated) |
+| Axial order of converter, pump, clutch packs, sprags, center support, gear set, output, extension | SM cross-section (image 836028683) | sourced (order); positions scaled from an unscaled drawing |
+| Torque converter turbine 245 mm | SM specifications | sourced |
+| Speed sensors from below inside the pan; round harness connector low at the rear of the case; cooler lines to the cooler in the radiator; rear mount under the extension; no dipstick (level plug) | SM | sourced (sides inferred from drawings) |
+| Propeller shaft: one piece, front CV joint bolted to the drive flange (6 bolts), rear rubber coupling (3 + 3 bolts) with a pilot stud; no slip yoke, U-joints or center bearing | SM | sourced |
+| Rear differential: Getrag, cast aluminum, 7 5/8 in ring gear, hypoid, pinion on tapered roller bearings in a bolt-in housing, left side cover, three mounts on automatic cars, no driveline support beam | SM | sourced |
+| Limited slip standard on the Red Line, two clutch packs | SAT08 (standard), SM (clutch packs) | sourced |
+| Final drive 3.73 | GMPK (2006 Solstice GXP, same engine and transmission) | secondary: no Sky factory page states it |
+| Half-shafts: cross-groove plunging inner joint splined into the side gear, fixed ball-and-cage outer joint through the hub with a nut | SM | sourced |
+| Hub: bolt-on unit (3 bolts), same part front and rear | SM, PL | sourced |
+| Wheelbase 2,415 mm, rear track 1,561 mm, tires P245/45R18 | SAT08, GMPK | sourced (secondary for the track figure) |
+
+### How the moving parts are worked out
+No source gives tooth counts. The model treats the gear set as three gear pairs with fixed ratios between the rear ring gear and each of the other three toothed members (rear sun 3.42, front sun 3.03, reaction ring 1.00), fitted to 1st, Reverse and 2nd. With those, 3rd and 5th come out at 1.60 and 0.75, matching the factory ratios they were not fitted to, which confirms which clutch acts on which part. Every member's speed in each gear is solved from these relations (`src/data/drivetrain.js`); every sprag shown as holding sits at zero slip in its gear. The tooth counts drawn on the gears (72-tooth rings, 21- and 24-tooth suns, 24-tooth long and 14-tooth short pinions) are chosen to fit and to mesh visibly; they are not GM's. The ring and pinion are drawn 41:11 to match 3.73.
+
+### Unverified or simplified
+- Tooth counts of every transmission gear, and whether the long pinion is stepped.
+- The coast clutch driving the rear sun directly, the 2nd coast clutch holding the reaction ring, and the reverse path through hub 470 to the front sun: deduced from part names and the ratios, not stated in text.
+- Concentric order of the shafts and drums, all radii, clutch plate counts (the SM plate-count table does not match the exploded views), and the positions of the side fittings.
+- The torque converter is shown with its lockup clutch applied (turbine at engine speed); the stator is shown held in 1st and Reverse and freewheeling above.
+- Manual-range engine braking variants (manual 1, 2, 3) are not shown; the gear selector shows D1 to D5, R, N and P.
+- Propeller shaft length, diameter and tube material; front CV joint internal type; half-shaft lengths; differential mount bushing directions and which side the front bracket is on.
+- 3.73 for the Sky Red Line specifically.
 
 ## 7. Part numbers
 

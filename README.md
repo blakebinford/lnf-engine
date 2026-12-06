@@ -12,13 +12,13 @@ The file is about 8 MB because the LiDAR scan of our car is built into it.
 
 ## What it does
 
-- **Explore**: orbit (left-drag), pan (right-drag), zoom (scroll). Point at anything to see its name. Hide either side panel with the Hide button at the top of the panel (or the [ and ] keys) and bring it back with the tab on the viewport edge; Hide panels in the view bar hides both (\\ key). Click a part for what it does, what feeds it and what it feeds (click those to jump), failure symptoms, GM trouble codes, part number and where its position came from. Double-click a part to zoom to it. Preset views: 3D, Top, Front, Rear, Left, Right.
+- **Explore**: orbit (left-drag), pan (right-drag), zoom (scroll). Point at anything to see its name. Hide either side panel with the Hide button at the top of the panel (or the [ and ] keys) and bring it back with the tab on the viewport edge; Hide panels in the view bar hides both (\\ key). Click a part for what it does, what feeds it and what it feeds (click those to jump), failure symptoms, GM trouble codes, part number and where its position came from. Double-click a part to zoom to it. Preset views: 3D, Top, Front, Rear, Left, Right, plus Gearbox (looks into the transmission cutaway) and Driveline (transmission to the rear wheels).
 - **Systems panel**: show, hide or isolate each system.
 - **Search**: type any part name, system, part number or trouble code.
-- **Flow**: air, exhaust, fuel, coolant (main, heater and turbo loops) and oil (bottom end, head, turbo, piston jets), with animated arrows and a Next part button.
-- **Explode** slider: covers and accessories first, then the head lifts off, the cams come out, the pistons rise and the crank drops.
+- **Flow**: air, exhaust, fuel, coolant (main, heater and turbo loops), oil (bottom end, head, turbo, piston jets) and power to the wheels (crank to rear hub in 1st gear), with animated arrows and a Next part button.
+- **Explode** slider: covers and accessories first, then the head lifts off, the cams come out, the pistons rise and the crank drops, and last the transmission and driveline come apart.
 - **X-ray** and **Section** cut (side, cross or top cut).
-- **Run**: crank, pistons, rods, cams at half speed, valves, followers, springs, the fuel pump lifter on its 3-lobe cam, sparks and injection, firing order 1-3-4-2, a stroke label per cylinder, speed control and a +10 degree step.
+- **Run**: crank, pistons, rods, cams at half speed, valves, followers, springs, the fuel pump lifter on its 3-lobe cam, sparks and injection, firing order 1-3-4-2, a stroke label per cylinder, speed control and a +10 degree step. The **Gear** selector (P, R, N, 1st to 5th) drives the 5L40-E cutaway: the converter, clutch drums, sun gears, carrier and pinions all turn at their real speeds for that gear, applied clutches and holding sprags glow orange, and the corner panel shows the gear ratio and the road speed at 2,000 rpm. The propeller shaft, differential, half-shafts and wheels turn with it.
 - **Wiring**: every circuit as its own wire on the engine, linked to a 2D schematic. Click a wire in either view to see every connector and splice it passes through. Connector face views show pin numbers and wire colors from the wire side (where you backprobe) or the terminal side (as GM draws it).
 - **Diagnose**: the three 5-volt reference circuits, the P0652 test sequence with test points marked on the engine, expected readings, and C0561.
 - **Quiz**: names a part, you click it, it keeps score.

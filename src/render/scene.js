@@ -51,11 +51,15 @@ export function createScene(host) {
     rear: new THREE.Vector3(0, 450, 2200),
     left: new THREE.Vector3(-2200, 300, 0),
     right: new THREE.Vector3(2200, 300, 0),
+    trans: new THREE.Vector3(700, 300, 380),      // transmission cutaway, seen from the open (top passenger) side
+    driveline: new THREE.Vector3(1500, 900, 900),
   };
+  const viewTargets = { trans: new THREE.Vector3(0, 0, 760), driveline: new THREE.Vector3(0, 40, 1500) };
 
   let tween = null;
   function setView(name, target = ENGINE_CENTER, instant = false) {
     const off = views[name] ?? views.iso;
+    if (viewTargets[name]) target = viewTargets[name];
     const toPos = target.clone().add(off);
     const toUp = name === 'top' ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0);
     if (instant) {

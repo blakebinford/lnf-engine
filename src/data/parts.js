@@ -20,6 +20,7 @@
 import { ENGINE, CYL_Z, PIN_PHASE, pistonPinY } from './engine.js';
 import { anchorsOf } from '../render/shapes.js';
 import { drivelineParts, FRONT_AXLE, TIRE_R } from './driveline.js';
+import { transmissionParts, TRANS_LEN } from './transmission.js';
 import { FINAL_DRIVE } from './drivetrain.js';
 
 const cz = (n) => CYL_Z[n - 1];
@@ -384,7 +385,7 @@ export const PARTS = [
     pos: [0, 0, 462],
     explode: [E(1, [0, 0, 1], 240)],
     anim: { type: 'spin', axis: 'z', ratio: 1 },
-    feeds: { from: ['crankshaft'], to: ['bellhousing'] },
+    feeds: { from: ['crankshaft'], to: ['torque_converter'] },
     desc: 'A thin steel plate bolted to the rear of the crankshaft. It carries the ring gear the starter engages, and it connects the crankshaft to the 5L40-E torque converter.',
     symptoms: ['Clunk or rattle at idle from a cracked flexplate', 'Starter grinding from worn ring gear teeth'],
     codes: [],
@@ -1803,7 +1804,7 @@ export const PARTS = [
     ] },
     pos: [ECM_POS[0], ECM_POS[1] - 160, ECM_POS[2]],
     explode: [],
-    feeds: { from: ['ecm'], to: ['bellhousing'] },
+    feeds: { from: ['ecm'], to: ['trans_case'] },
     desc: 'Controls the 5L40-E automatic. It shares the ECM bracket and passes high-speed serial data between the engine computer and the rest of the car, including the ABS module.',
     symptoms: ['Harsh or no shifts', 'Communication codes'],
     codes: [],
@@ -2049,14 +2050,6 @@ export const PARTS = [
     desc: 'Front suspension spring towers beside the engine.', symptoms: [], codes: [], pn: '', source: 'SCAN and OWNER photos (passenger-side strut top beside the power steering reservoir); driver side mirrored; shape estimated', confidence: 'estimated',
   },
   {
-    id: 'bellhousing', name: '5L40-E bellhousing (ghost)', system: 'context', ghost: true,
-    shape: { type: 'lathe', axis: 'z', seg: 40, pts: [[150, 0], [210, 10], [205, 120], [150, 220], [110, 260]] },
-    pos: [0, 0, 470],
-    explode: [E(1, [0, 0, 1], 200)],
-    feeds: { from: ['flexplate'], to: [] },
-    desc: 'Outline of the 5L40-E automatic transmission bellhousing.', symptoms: [], codes: [], pn: '', source: 'SM; shape estimated', confidence: 'estimated',
-  },
-  {
     id: 'brake_booster', name: 'Brake booster and master cylinder (ghost)', system: 'context', ghost: true,
     shape: { type: 'group', items: [{ type: 'cyl', r: 115, h: 90, axis: 'z' }, { type: 'cyl', r: 30, h: 150, axis: 'z', at: [0, 0, -110] }, { type: 'rbox', w: 130, h: 60, d: 138, r: 12, at: [0, 76, -154] }, { type: 'cyl', r: 12, h: 40, at: [20, 126, -199] }, { type: 'cyl', r: 26, h: 14, at: [20, 153, -199] }] },
     pos: [-533, 330, 480],
@@ -2079,8 +2072,9 @@ export const PARTS = [
 export const LAYOUT = { TURBO, RAIL, PLENUM, AIRBOX, CAC, TSTAT, WP, RAD, SURGE, CAM_X, CAM_Y, HEAD_TOP, TB_Z, DECK };
 
 // ---- Transmission and driveline
-const TRANS_FLANGE_Z = 1180;   // 5L40-E drive flange (placeholder until the transmission is placed)
-PARTS.push(...drivelineParts(TRANS_FLANGE_Z));
+const TRANS_Z0 = 444;                       // bellhousing face against the back of the block (block is 440 long)
+PARTS.push(...transmissionParts(TRANS_Z0, { radiatorPort: step([0, RAD.y, RAD.z], rotate([-300, -100, 10], [-22, 0, 0]), 1) }));
+PARTS.push(...drivelineParts(TRANS_Z0 + TRANS_LEN));
 
 // ---- Connectors and harness branches ---------------------------------------------------------------------------
 // Every connector in the model reports where its wires leave (the taped tail of its pigtail), which way they leave,

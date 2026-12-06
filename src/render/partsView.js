@@ -112,6 +112,13 @@ export class PartsView {
       obj.add(e.spinner);
       if (!ghost && p.selectable !== false) this.pickables.push(e.spinMesh);
     }
+    // Cutaway quadrant fixed in the world (it does not turn with a spinning part): clips away everything above
+    // p.cutQuadrant.y and to the passenger side of p.cutQuadrant.x, matching the sawn-open cases.
+    if (p.cutQuadrant) {
+      const q = p.cutQuadrant;
+      e.quadPlanes = [new THREE.Plane(new THREE.Vector3(-1, 0, 0), q.x ?? 0), new THREE.Plane(new THREE.Vector3(0, -1, 0), q.y ?? 0)];
+      for (const m of [mat, e.spinMat].filter(Boolean)) { m.clippingPlanes = e.quadPlanes; m.clipIntersection = true; m.side = THREE.DoubleSide; }
+    }
     this.entries.set(p.id, e);
     if (!ghost && p.selectable !== false) this.pickables.push(mesh);
   }
@@ -141,6 +148,7 @@ export class PartsView {
       // Skip see-through structure in x-ray mode so inner parts are clickable.
       if (this.xray && e.part.xray && h.object !== e.spinMesh) continue;
       if (this.clipPlanes.length && !this.clipPlanes.every((pl) => pl.distanceToPoint(h.point) >= 0)) continue;
+      if (!this.clipPlanes.length && e.quadPlanes && e.quadPlanes.every((pl) => pl.distanceToPoint(h.point) < 0)) continue;
       return { id, point: h.point };
     }
     return null;
@@ -178,9 +186,11 @@ export class PartsView {
     for (const e of this.entries.values()) {
       if (e.ghost) continue;
       for (const m of [e.mat, e.spinMat].filter(Boolean)) {
-        m.clippingPlanes = planes.length ? planes : null;
+        const quad = !planes.length && e.quadPlanes;
+        m.clippingPlanes = planes.length ? planes : quad ? e.quadPlanes : null;
+        m.clipIntersection = !!quad;
         m.clipShadows = false;
-        m.side = planes.length ? THREE.DoubleSide : (e.part.doubleSide ? THREE.DoubleSide : THREE.FrontSide);
+        m.side = planes.length || quad ? THREE.DoubleSide : (e.part.doubleSide ? THREE.DoubleSide : THREE.FrontSide);
         m.needsUpdate = true;
       }
     }

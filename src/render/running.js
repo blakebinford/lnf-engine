@@ -116,7 +116,7 @@ export class Running {
         const wa = this.drive.w[an.a] ?? 0, wb = this.drive.w[an.b] ?? 0;
         e.animQuat.setFromAxisAngle(Z, resetPose ? 0 : a * D2R * wa);
         if (e.spinner) e.spinner.quaternion.setFromAxisAngle(Z, resetPose ? 0 : a * D2R * (wb - wa));
-        this.applyGlow(e, this.active && this.drive.applied.includes(an.element));
+        this.applyGlow(e, this.active && (this.drive.applied.includes(an.element) || this.drive.holding?.includes(an.element)));
       } else if (an.type === 'pawl') {
         e.animQuat.setFromAxisAngle(Z, (this.gear === 'P' ? 0 : an.open ?? 12) * D2R);
       } else if (an.type === 'hpfpLifter') {
@@ -189,10 +189,11 @@ export class Running {
     const crank = ((a % 720) + 720) % 720;
     const d = this.drive, rangeName = { P: 'Park', R: 'Reverse', N: 'Neutral' }[d.range] ?? `${d.range}${['st', 'nd', 'rd', 'th', 'th'][Number(d.range) - 1]} gear`;
     const ratio = TRANS.ratios?.[d.range] ?? (d.ratio ? Math.abs(d.ratio) : null);
-    const applied = d.applied.length ? d.applied.join(', ') : 'nothing applied';
+    const applied = d.applied.length ? d.applied.join(', ') : d.range === 'P' ? 'no clutches; the parking pawl locks the output shaft' : 'no clutches, so nothing reaches the output';
+    const holding = d.holding?.length ? `<div class="small">Holding: ${d.holding.join(', ')}</div>` : '';
     const mph = Math.abs(mphAt(d.range, 2000));
     this.panel.innerHTML = `<div class="sp-head"><span>Crank ${Math.floor(crank % 360)}&deg;</span><span class="muted">cam ${Math.floor((crank / 2) % 360)}&deg;</span></div>${rows.join('')}<div class="sp-foot muted">Firing order 1-3-4-2. Cams turn at half crank speed.</div>`
-      + `<div class="sp-trans"><div class="sp-head"><span>${rangeName}</span><span class="muted">${ratio ? `${ratio.toFixed(2)} : 1` : ''}</span></div><div class="small">Applied: ${applied}</div>${mph ? `<div class="small muted">At 2,000 engine rpm: ${mph.toFixed(0)} mph${d.range === 'R' ? ' backward' : ''}</div>` : ''}</div>`;
+      + `<div class="sp-trans"><div class="sp-head"><span>${rangeName}</span><span class="muted">${ratio ? `${ratio.toFixed(2)} : 1` : ''}</span></div><div class="small">Applied: ${applied}</div>${holding}${mph ? `<div class="small muted">At 2,000 engine rpm: ${mph.toFixed(0)} mph${d.range === 'R' ? ' backward' : ''}</div>` : ''}</div>`;
   }
 
   applyGlow(e, on) {

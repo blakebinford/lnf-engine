@@ -109,7 +109,7 @@ export function drivelineParts(transFlangeZ) {
       shape: { type: 'group', items: [
         // main case around the axle line (local Z = world X), cut open on the top front
         { type: 'cutLathe', cut: [90, 180], seg: 48, pts: [[124, -96], [130, -86], [132, 60], [124, 96], [60, 104], [60, 112], [52, 112], [52, 96], [118, 90], [124, 60], [122, -80], [116, -88], [52, -88], [52, -100], [60, -100], [60, -96], [124, -96]] },
-        ...[...Array(9)].map((_, i) => ({ type: 'cyl', r: 5, h: 10, seg: 6, axis: 'z', at: [122 * Math.cos(i * 0.698), 122 * Math.sin(i * 0.698), -100], tone: 'metal' })),  // left side cover bolts
+        ...[...Array(9)].map((_, i) => i * 0.698).filter((a) => !(Math.cos(a) > 0 && Math.sin(a) > 0)).map((a) => ({ type: 'cyl', r: 5, h: 10, seg: 6, axis: 'z', at: [122 * Math.cos(a), 122 * Math.sin(a), -100], tone: 'metal' })),  // left side cover bolts (none in the cut-away)
         { type: 'cyl', r: 30, h: 14, axis: 'z', at: [0, 0, -112], tone: 'rubber' },                     // axle seals
         { type: 'cyl', r: 30, h: 14, axis: 'z', at: [0, 0, 112], tone: 'rubber' },
         // rear mounting arms with bushings (left on the side cover, right on the case)

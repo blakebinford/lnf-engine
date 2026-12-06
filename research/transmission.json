@@ -1,0 +1,1348 @@
+{
+ "meta": {
+  "transmission": "GM Hydra-matic 5L40-E (RPO M82), Strasbourg, as installed in 2008 Saturn Sky Red Line (LNF, RWD)",
+  "generated": "2026-12-06",
+  "conventions": "left = driver side; front = toward engine; speeds normalised to turbine = 1",
+  "companion": "transmission.md"
+ },
+ "gearsets": [
+  {
+   "name": "single compound (Ravigneaux-type) planetary gear set",
+   "factory_wording": "\"one planetary gear set\" (T01); carrier named \"input and reaction carrier\" (553)",
+   "secondary_wording": "Wikipedia: \"designed around a fully articulated Ravigneaux planetary gearset\" (S02)",
+   "basis": "factory part names (T23,T25,T28,T32) + secondary power-flow text (S01) + kinematic check against factory ratios (this file, ratio_check)",
+   "members": [
+    {
+     "id": "rear_input_sun_gear",
+     "name": "rear input sun gear",
+     "item": "on input sun gear shaft assembly (457)",
+     "kind": "sun",
+     "meshes": [
+      "rear_short_pinions"
+     ],
+     "permanently_connected_to": [
+      "input sun gear shaft (457)",
+      "forward clutch sprag (461) inner race side"
+     ],
+     "driven_by": [
+      "forward clutch via forward clutch sprag (461)",
+      "coast clutch (bypasses sprag; inferred)"
+     ],
+     "held_by": [],
+     "lever_x": 3.42,
+     "teeth": null,
+     "evidence": "S01: \"The input sun gear shaft assembly (457) is splined to the rear input sun gear. The rear input sun gear drives the rear short planetary pinions.\" Factory item 8: \"Input Sun Gear - W/Forward Clutch Roller Inner Race Shaft\" (T23)."
+    },
+    {
+     "id": "front_input_sun_gear",
+     "name": "front input sun gear",
+     "item": "splined to overdrive and reverse clutch hub assembly (470)",
+     "kind": "sun",
+     "meshes": [
+      "long_pinions"
+     ],
+     "permanently_connected_to": [
+      "overdrive and reverse clutch hub assembly (470) and its shaft",
+      "intermediate clutch sprag (473) inner side"
+     ],
+     "driven_by": [
+      "reverse clutch (R)"
+     ],
+     "held_by": [
+      "overdrive clutch (both directions)",
+      "intermediate clutch via intermediate clutch sprag (473) (one-way: prevents reverse rotation)"
+     ],
+     "lever_x": -3.03,
+     "teeth": null,
+     "evidence": "S01: \"The overdrive and reverse clutch hub assembly (470) is splined to the front input sun gear and holds it stationary.\" Factory item 470 \"Overdrive and Reverse Clutch - W/Hub Assembly\" (T26). Not shown as a separate part number in the factory exploded views (unverified which part carries the teeth)."
+    },
+    {
+     "id": "rear_short_pinions",
+     "name": "rear short planetary pinions",
+     "kind": "pinion (short)",
+     "carried_by": "carrier",
+     "meshes": [
+      "rear_input_sun_gear",
+      "long_pinions"
+     ],
+     "teeth": null,
+     "evidence": "S01 step 4/5 (First gear)."
+    },
+    {
+     "id": "long_pinions",
+     "name": "long planetary pinions",
+     "kind": "pinion (long)",
+     "carried_by": "carrier",
+     "meshes": [
+      "front_input_sun_gear",
+      "front_short_pinions",
+      "rear_short_pinions",
+      "rear_internal_gear"
+     ],
+     "teeth": null,
+     "evidence": "S01: \"The rear short planetary pinions drive the long planetary pinions. The long pinions are in mesh with the front input sun gear, the front short pinions and the rear internal gear.\""
+    },
+    {
+     "id": "front_short_pinions",
+     "name": "front short pinions",
+     "kind": "pinion (short)",
+     "carried_by": "carrier",
+     "meshes": [
+      "long_pinions",
+      "reaction_internal_gear"
+     ],
+     "teeth": null,
+     "evidence": "S01 (Fifth gear step 13): \"The power transferred to the front short pinions by the long planetary pinions drives the reaction internal gear (550) causing the second clutch sprag (547) to overrun.\""
+    },
+    {
+     "id": "carrier",
+     "name": "input and reaction carrier (553)",
+     "item": "553 (one carrier for all three pinion sets; has a hollow forward shaft)",
+     "kind": "carrier",
+     "permanently_connected_to": [
+      "direct clutch input and hub assembly (466) / direct clutch hub (item 10)"
+     ],
+     "driven_by": [
+      "direct clutch (4th, 5th)"
+     ],
+     "held_by": [
+      "low clutch sprag (503) (one-way)",
+      "low and reverse clutch (both directions)"
+     ],
+     "lever_x": 0.0,
+     "evidence": "S01: \"The direct clutch input and hub assembly (466) is splined to and drives the input and reaction carrier (553).\" S01: \"the carrier is held stationary by the low clutch sprag (503)\"; \"the low and reverse clutch can be applied to hold the input and reaction carrier assembly.\" Factory item 10 \"Direct Clutch Assembly- W/Input and Reaction Carrier in Hub\" (T23)."
+    },
+    {
+     "id": "reaction_internal_gear",
+     "name": "reaction internal gear (550)",
+     "item": "550, at the front of the carrier, with flange washer 551",
+     "kind": "ring",
+     "meshes": [
+      "front_short_pinions"
+     ],
+     "permanently_connected_to": [
+      "2nd clutch sprag inner race (549) (inferred from assembly; see note)"
+     ],
+     "driven_by": [],
+     "held_by": [
+      "2nd clutch via 2nd clutch sprag (547) (one-way)",
+      "2nd coast clutch (both directions; kinematic deduction, hub not verified)"
+     ],
+     "lever_x": -1.0,
+     "teeth": null,
+     "evidence": "S01 fifth-gear step 13 (above); factory T25 lists 549 \"2nd Clutch Sprag Inner Race\", 550 \"Reaction Internal Gear\", 551 flange washer, all on the input and reaction carrier."
+    },
+    {
+     "id": "rear_internal_gear",
+     "name": "rear internal gear (560)",
+     "item": "560, splined to output shaft (562)",
+     "kind": "ring (OUTPUT)",
+     "meshes": [
+      "long_pinions"
+     ],
+     "permanently_connected_to": [
+      "output shaft (562)",
+      "park pawl engagement",
+      "OSS reluctor"
+     ],
+     "driven_by": [],
+     "held_by": [
+      "parking pawl (612) in P only"
+     ],
+     "lever_x": 1.0,
+     "teeth": null,
+     "evidence": "T03: \"The sensor is mounted in the case (24) opposite the rear internal gear (560). The rear internal gear is splined to the output shaft assembly (562).\" T01: \"the output shaft is mechanically locked to the case through the parking pawl and rear internal gear\"."
+    }
+   ],
+   "lever_note": "Lever (speed) coordinates with carrier=0 and rear internal gear (output)=1: member speed = w_carrier + x*(w_output - w_carrier). x values = +Z_R/Z_Srear, -Z_R/Z_Sfront, -Z_R/Z_RR, derived from the factory ratios (not from tooth counts). Assumes each long pinion has one tooth count along its length (unverified)."
+  }
+ ],
+ "shafts": [
+  {
+   "name": "input shaft / input shaft forward and coast clutch housing assembly (433)",
+   "driven_by": "converter turbine",
+   "note": "S01: \"The input shaft forward and coast clutch housing assembly (433) is splined to and driven by the converter turbine.\""
+  },
+  {
+   "name": "reverse clutch input housing assembly (401)",
+   "driven_by": "turbine speed",
+   "note": "T03: \"the reverse clutch input housing assembly is driven at converter turbine speed\"; carries the ISS reluctor teeth. Contains direct and reverse clutch pistons."
+  },
+  {
+   "name": "input sun gear shaft (457)",
+   "connects": [
+    "forward sprag / coast clutch at front",
+    "rear input sun gear at rear"
+   ],
+   "note": "innermost shaft (layout from exploded views T23/T32)"
+  },
+  {
+   "name": "direct clutch input and hub assembly (466) with shaft (item 10)",
+   "connects": [
+    "direct clutch",
+    "carrier (553)"
+   ],
+   "note": "T35 lists 466 \"Direct Clutch Drum\" with two 465 \"Input and Reaction Carrier Bushing\""
+  },
+  {
+   "name": "overdrive and reverse clutch hub assembly (470) with shaft",
+   "connects": [
+    "reverse clutch",
+    "overdrive clutch",
+    "intermediate sprag (473)",
+    "front input sun gear"
+   ],
+   "note": "T26; S01"
+  },
+  {
+   "name": "output shaft (562)",
+   "connects": [
+    "rear internal gear (560)",
+    "prop shaft flange (31)"
+   ],
+   "note": "T24, T28"
+  }
+ ],
+ "elements": [
+  {
+   "name": "forward clutch",
+   "kind": "clutch",
+   "connects": [
+    "input housing (433)",
+    "forward clutch sprag outer race (459)"
+   ],
+   "series_with": "forward clutch sprag (461)",
+   "location": "in input shaft forward and coast clutch housing (433)",
+   "basis": "S01 verbatim; T31"
+  },
+  {
+   "name": "forward clutch sprag (461)",
+   "kind": "sprag",
+   "connects": [
+    "forward clutch sprag outer race (459)",
+    "input sun gear shaft (457) -> rear input sun gear"
+   ],
+   "locks_when": "input tries to drive the input sun shaft forward (LD in 1-4); overruns when the sun shaft turns faster than input (5th)",
+   "basis": "T04 chart; S01 5th-gear step 9"
+  },
+  {
+   "name": "coast clutch",
+   "kind": "clutch",
+   "connects": [
+    "input housing (433)",
+    "input sun gear shaft (457)"
+   ],
+   "note": "bypasses the forward sprag for engine braking. The hub it splines to is inferred (457 carries an external-splined drum in T32; chart T04), not stated in text",
+   "location": "in 433 (S01)",
+   "basis": "inferred"
+  },
+  {
+   "name": "direct clutch",
+   "kind": "clutch",
+   "connects": [
+    "reverse clutch input housing (401) [turbine speed]",
+    "direct clutch input and hub assembly (466) -> carrier (553)"
+   ],
+   "basis": "S01 verbatim (5th gear steps 2-3)"
+  },
+  {
+   "name": "reverse clutch",
+   "kind": "clutch",
+   "connects": [
+    "reverse clutch input housing (401) [turbine speed]",
+    "overdrive and reverse clutch hub (470) -> front input sun gear"
+   ],
+   "basis": "factory names 401/470 (T30,T26) + S01 (470 splined to front input sun gear); reverse-gear power-flow text not available, connection deduced"
+  },
+  {
+   "name": "overdrive clutch",
+   "kind": "brake",
+   "holds": "overdrive and reverse clutch hub (470) = front input sun gear",
+   "location": "in overdrive clutch housing (493), retained in case by selective ring (14)",
+   "basis": "S01 verbatim (5th gear step 4)"
+  },
+  {
+   "name": "intermediate clutch",
+   "kind": "brake",
+   "holds": "intermediate clutch sprag outer race (474)",
+   "location": "intermediate clutch housing (496) inside overdrive clutch housing (493)",
+   "basis": "S01 verbatim; T33"
+  },
+  {
+   "name": "intermediate clutch sprag (473)",
+   "kind": "sprag",
+   "connects": [
+    "outer race 474 (held by intermediate clutch)",
+    "hub 470 = front input sun gear"
+   ],
+   "function": "holds front input sun against reverse rotation (3rd); overruns in 4th",
+   "basis": "S01 (5th step 11), T26, T04"
+  },
+  {
+   "name": "low clutch sprag (503)",
+   "kind": "sprag",
+   "holds": "carrier (553), one way",
+   "note": "which race is grounded vs. which is splined to the carrier is not stated",
+   "basis": "S01 verbatim (1st gear step 6); T34"
+  },
+  {
+   "name": "low and reverse clutch",
+   "kind": "brake",
+   "holds": "carrier (553)",
+   "location": "center support (518)",
+   "basis": "S01: \"the low and reverse clutch can be applied to hold the input and reaction carrier assembly\"; T27"
+  },
+  {
+   "name": "2nd clutch",
+   "kind": "brake",
+   "holds": "2nd clutch sprag outer race (545)",
+   "location": "center support (518)",
+   "basis": "S01 verbatim (5th step 12); T27"
+  },
+  {
+   "name": "2nd clutch sprag (547)",
+   "kind": "sprag",
+   "connects": [
+    "outer race 545 (held by 2nd clutch)",
+    "inner race 549 -> reaction internal gear (550)"
+   ],
+   "function": "holds reaction internal gear against reverse rotation (2nd); overruns 3rd-5th",
+   "basis": "S01 (5th step 13), T25, T04"
+  },
+  {
+   "name": "2nd coast clutch",
+   "kind": "brake",
+   "holds": "reaction internal gear (550) / 2nd sprag inner race (549)",
+   "location": "center support (518)",
+   "note": "what it holds is a kinematic deduction (only member whose bidirectional hold gives 2nd-gear engine braking without tie-up); hub not verified",
+   "basis": "inferred from T04 + kinematics"
+  },
+  {
+   "name": "torque converter clutch (ECCC)",
+   "kind": "clutch",
+   "connects": [
+    "converter cover (engine)",
+    "turbine hub (input shaft)"
+   ],
+   "basis": "T02, T16"
+  },
+  {
+   "name": "parking pawl (612)",
+   "kind": "brake (mechanical lock)",
+   "holds": "rear internal gear (560) / output shaft",
+   "basis": "T01, T29"
+  }
+ ],
+ "chart": {
+  "P": {
+   "applied": [],
+   "sprags_holding": [],
+   "solenoids_on": [],
+   "tcc": "off",
+   "note": "Parking pawl engages rear internal gear. Diagram shows all three shift solenoids OFF; the solenoid table T06 instead lists 2-3 ON for P/R/N (conflict).",
+   "sources": [
+    "T04",
+    "T07",
+    "T06"
+   ]
+  },
+  "R": {
+   "applied": [
+    "reverse clutch",
+    "low and reverse clutch"
+   ],
+   "sprags_holding": [],
+   "solenoids_on": [],
+   "tcc": "off (TCC PWM normally not energized in R)",
+   "note": "Solenoids OFF per diagram 781383729 (T06 table says 2-3 ON).",
+   "sources": [
+    "T04",
+    "T08",
+    "T06"
+   ],
+   "engine_braking": true
+  },
+  "N": {
+   "applied": [],
+   "sprags_holding": [],
+   "solenoids_on": [],
+   "tcc": "off",
+   "note": "Same as Park hydraulically (T09); all solenoids OFF per diagram.",
+   "sources": [
+    "T04",
+    "T09"
+   ]
+  },
+  "D1_before_first_1-2_shift": {
+   "applied": [
+    "forward clutch",
+    "coast clutch",
+    "low and reverse clutch"
+   ],
+   "sprags_holding": [
+    "forward clutch sprag",
+    "low clutch sprag"
+   ],
+   "solenoids_on": [
+    "2-3"
+   ],
+   "tcc": "off",
+   "note": "T10: forward, coast and low-and-reverse clutches apply; safety mode valve released.",
+   "sources": [
+    "T04",
+    "T10"
+   ],
+   "engine_braking": true
+  },
+  "D1_after_first_1-2_shift": {
+   "applied": [
+    "forward clutch",
+    "coast clutch"
+   ],
+   "sprags_holding": [
+    "forward clutch sprag",
+    "low clutch sprag"
+   ],
+   "solenoids_on": [
+    "2-3"
+   ],
+   "tcc": "off",
+   "note": "T11; S01 page 64A chart identical.",
+   "sources": [
+    "T04",
+    "T11",
+    "S01"
+   ],
+   "engine_braking": false
+  },
+  "D2": {
+   "applied": [
+    "forward clutch",
+    "coast clutch",
+    "2nd clutch"
+   ],
+   "sprags_holding": [
+    "forward clutch sprag",
+    "2nd clutch sprag"
+   ],
+   "solenoids_on": [
+    "1-2",
+    "2-3"
+   ],
+   "tcc": "normally released (T12); ECCC slip apply in 2nd is mentioned generically in T02/T03",
+   "note": "",
+   "sources": [
+    "T04",
+    "T12"
+   ],
+   "engine_braking": false
+  },
+  "D3": {
+   "applied": [
+    "forward clutch",
+    "coast clutch",
+    "intermediate clutch",
+    "2nd clutch"
+   ],
+   "sprags_holding": [
+    "forward clutch sprag",
+    "intermediate clutch sprag"
+   ],
+   "solenoids_on": [
+    "1-2"
+   ],
+   "tcc": "may apply (diagram title 'TCC Applied')",
+   "note": "2nd sprag overruns.",
+   "sources": [
+    "T04",
+    "T13"
+   ],
+   "engine_braking": false
+  },
+  "D4": {
+   "applied": [
+    "direct clutch",
+    "forward clutch",
+    "coast clutch",
+    "intermediate clutch",
+    "2nd clutch"
+   ],
+   "sprags_holding": [
+    "forward clutch sprag"
+   ],
+   "solenoids_on": [
+    "4-5"
+   ],
+   "tcc": "may apply (diagram title 'TCC Applied')",
+   "note": "Intermediate and 2nd sprags overrun. Coast clutch now fed via 4-5 shift valve.",
+   "sources": [
+    "T04",
+    "T14"
+   ],
+   "engine_braking": true
+  },
+  "D5": {
+   "applied": [
+    "direct clutch",
+    "forward clutch",
+    "overdrive clutch",
+    "intermediate clutch",
+    "2nd clutch"
+   ],
+   "sprags_holding": [],
+   "solenoids_on": [],
+   "tcc": "released or applied (both diagrams exist, T15/T16)",
+   "note": "Forward sprag overruns; intermediate sprag ineffective; 2nd sprag overruns (S01). Coast clutch released.",
+   "sources": [
+    "T04",
+    "T15",
+    "T16",
+    "S01"
+   ],
+   "engine_braking": true
+  },
+  "M4_4th": {
+   "applied": [
+    "direct clutch",
+    "forward clutch",
+    "coast clutch",
+    "intermediate clutch",
+    "2nd clutch"
+   ],
+   "sprags_holding": [
+    "forward clutch sprag"
+   ],
+   "solenoids_on": [
+    "4-5"
+   ],
+   "tcc": "as D4",
+   "note": "T17: 'There is no hydraulic difference between Overdrive Range and Manual Fourth Range at the manual valve'; TCM blocks 5th.",
+   "sources": [
+    "T04",
+    "T17"
+   ],
+   "engine_braking": true
+  },
+  "M3_3rd": {
+   "applied": [
+    "forward clutch",
+    "coast clutch",
+    "intermediate clutch",
+    "overdrive clutch",
+    "2nd clutch"
+   ],
+   "sprags_holding": [
+    "forward clutch sprag",
+    "intermediate clutch sprag"
+   ],
+   "solenoids_on": [
+    "1-2",
+    "4-5"
+   ],
+   "tcc": "as D3",
+   "note": "Overdrive clutch applies for engine braking (T18).",
+   "sources": [
+    "T04",
+    "T18"
+   ],
+   "engine_braking": true
+  },
+  "M2_2nd": {
+   "applied": [
+    "forward clutch",
+    "coast clutch",
+    "2nd clutch",
+    "2nd coast clutch"
+   ],
+   "sprags_holding": [
+    "forward clutch sprag",
+    "2nd clutch sprag"
+   ],
+   "solenoids_on": [
+    "1-2",
+    "2-3",
+    "4-5"
+   ],
+   "tcc": "released ('will not re-apply in Second gear')",
+   "note": "T19.",
+   "sources": [
+    "T04",
+    "T19"
+   ],
+   "engine_braking": true
+  },
+  "M2_1st": {
+   "applied": [
+    "forward clutch",
+    "coast clutch",
+    "low and reverse clutch"
+   ],
+   "sprags_holding": [
+    "forward clutch sprag",
+    "low clutch sprag"
+   ],
+   "solenoids_on": [
+    "2-3",
+    "4-5"
+   ],
+   "tcc": "off",
+   "note": "T20: commanded by TCM when speed is low enough.",
+   "sources": [
+    "T04",
+    "T20"
+   ],
+   "engine_braking": true
+  },
+  "limp_home": {
+   "note": "All shift solenoids off: 5th gear if a 1-2 upshift occurred this ignition cycle, otherwise 4th (T21).",
+   "sources": [
+    "T21"
+   ]
+  }
+ },
+ "ratios": {
+  "adopted_for_sky": {
+   "1": 3.42,
+   "2": 2.21,
+   "3": 1.6,
+   "4": 1.0,
+   "5": 0.75,
+   "R": 3.03,
+   "source": "T05 Transmission General Specifications, column '5L40', RPO M82 (factory)",
+   "agrees_with": [
+    "S01 (\"approximately 3.42:1\" 1st, \"0.75:1\" 5th)",
+    "S02 (3.42/2.21/1.60/1.00/0.75, R 3.02)"
+   ]
+  },
+  "conflicting_factory_table": {
+   "1": 3.45,
+   "2": 2.21,
+   "3": 1.59,
+   "4": 1.0,
+   "5": 0.76,
+   "R": 3.16,
+   "source": "T06 Shift Solenoid Valve State and Gear Ratio table (factory). Applicability unknown; see Unverified.",
+   "note": "Also internally consistent with the same gear-train topology if Z_R/Z_Srear=3.45, Z_R/Z_Sfront=3.16, Z_R/Z_RR=1.025."
+  },
+  "torque_converter": "ratio not stated; turbine diameter 245 mm (T05)"
+ },
+ "ratio_check": {
+  "method": "No tooth counts in any source found. Instead the gear train was modelled as a 2-DOF lever (carrier=0, output ring=1) and three tooth ratios fitted: k1=Z_R/Z_Srear, k2=Z_R/Z_Sfront, k3=Z_R/Z_RR.",
+  "formulas": {
+   "1st": "k1",
+   "2nd": "(k1+k3)/(1+k3)",
+   "3rd": "(k1+k2)/(1+k2)",
+   "4th": "1",
+   "5th": "k2/(1+k2)",
+   "R": "-k2"
+  },
+  "fit": {
+   "k1": 3.42,
+   "k2": 3.03,
+   "k3": 1.0
+  },
+  "predicted": {
+   "1st": 3.42,
+   "2nd": 2.21,
+   "3rd": 1.6005,
+   "4th": 1.0,
+   "5th": 0.7519,
+   "R": -3.03
+  },
+  "independent_checks": "3rd and 5th are NOT used to fit k1,k2 and both reproduce the factory figures (1.6005 vs 1.60; 0.7519 vs 0.75). 2nd only determines k3 (Z_RR = Z_R within +/-0.8%), so it is not an independent check.",
+  "integer_search": "Searching ring 60-130 teeth, suns 14-50, Z_RR within +/-9 of Z_R: the only tooth set that reproduces all six rounded factory figures is Z_R=106, Z_Srear=31, Z_Sfront=35, Z_RR=106 (arithmetic only; NOT a sourced value; it also fails the simple equal-module check Z_R-Z_Sfront even). Do not use as real tooth counts."
+ },
+ "member_speeds_per_gear": {
+  "D1": {
+   "carrier": 0.0,
+   "rear_internal_gear": 0.2924,
+   "rear_input_sun_gear": 1.0,
+   "front_input_sun_gear": -0.886,
+   "reaction_internal_gear": -0.2924,
+   "input_turbine": 1.0,
+   "overall_ratio_input_over_output": 3.42
+  },
+  "D2": {
+   "carrier": 0.2262,
+   "rear_internal_gear": 0.4525,
+   "rear_input_sun_gear": 1.0,
+   "front_input_sun_gear": -0.4593,
+   "reaction_internal_gear": 0.0,
+   "input_turbine": 1.0,
+   "overall_ratio_input_over_output": 2.2099
+  },
+  "D3": {
+   "carrier": 0.4698,
+   "rear_internal_gear": 0.6248,
+   "rear_input_sun_gear": 1.0,
+   "front_input_sun_gear": 0.0,
+   "reaction_internal_gear": 0.3147,
+   "input_turbine": 1.0,
+   "overall_ratio_input_over_output": 1.6005
+  },
+  "D4": {
+   "carrier": 1.0,
+   "rear_internal_gear": 1.0,
+   "rear_input_sun_gear": 1.0,
+   "front_input_sun_gear": 1.0,
+   "reaction_internal_gear": 1.0,
+   "input_turbine": 1.0,
+   "overall_ratio_input_over_output": 1.0
+  },
+  "D5": {
+   "carrier": 1.0,
+   "rear_internal_gear": 1.33,
+   "rear_input_sun_gear": 2.1287,
+   "front_input_sun_gear": 0.0,
+   "reaction_internal_gear": 0.67,
+   "input_turbine": 1.0,
+   "overall_ratio_input_over_output": 0.7519
+  },
+  "R": {
+   "carrier": 0.0,
+   "rear_internal_gear": -0.33,
+   "rear_input_sun_gear": -1.1287,
+   "front_input_sun_gear": 1.0,
+   "reaction_internal_gear": 0.33,
+   "input_turbine": 1.0,
+   "overall_ratio_input_over_output": -3.0303
+  }
+ },
+ "teeth": null,
+ "teeth_note": "No source found gives tooth counts (factory manual, GM tech-guide excerpt, Wikipedia searched). Use lever constants k1=3.42, k2=3.03, k3=1.00 for kinematics.",
+ "layout": [
+  {
+   "item": "torque converter (1), ECCC lockup",
+   "order": 1,
+   "approx_diameter_mm": null,
+   "approx_length_mm": null,
+   "turbine_diameter_mm": 245,
+   "mass_kg": 11.8,
+   "basis": "turbine 245 mm stated (T05); 'approximately 26 pounds' stated (T39); outer diameter not stated"
+  },
+  {
+   "item": "torque converter housing (bell, 3) with vane-type fluid pump (pump cover 202, rotor 223, vanes, slide 216) and TCC control/pressure regulator valves",
+   "order": 2,
+   "rel_axial_from_bell_face": [
+    0.0,
+    0.22
+   ],
+   "basis": "T36 parts list (227 is the converter housing in the pump assembly); position measured from cross-section 836028683 (no scale)"
+  },
+  {
+   "item": "direct and reverse clutch assembly (6): reverse clutch input housing 401 (ISS reluctor teeth), direct clutch (4+4 plates in exploded view), reverse clutch (2+2)",
+   "order": 3,
+   "rel_axial_from_bell_face": [
+    0.29,
+    0.41
+   ],
+   "basis": "T23/T30; measured from 836028683"
+  },
+  {
+   "item": "forward and coast clutch assembly (7) on input shaft 433: coast clutch (3+3), forward clutch (4+4)",
+   "order": 4,
+   "rel_axial_from_bell_face": [
+    0.36,
+    0.46
+   ],
+   "basis": "T23/T31; measured from 836028683; nested inside/behind item 6"
+  },
+  {
+   "item": "forward clutch sprag (461) on front of input sun gear shaft (457)",
+   "order": 5,
+   "rel_axial_from_bell_face": [
+    0.45,
+    0.46
+   ],
+   "basis": "T22 leader position (approx.)"
+  },
+  {
+   "item": "direct clutch hub/drum and shaft (10 / 466)",
+   "order": 6,
+   "basis": "T23 assembly order"
+  },
+  {
+   "item": "intermediate clutch sprag assembly (12): overdrive and reverse clutch hub 470 with shaft, intermediate sprag 473, outer race 474",
+   "order": 7,
+   "rel_axial_from_bell_face": [
+    0.47,
+    0.5
+   ],
+   "basis": "T23/T26; T22 leader"
+  },
+  {
+   "item": "overdrive clutch housing (15/493) containing overdrive clutch and intermediate clutch (3+3); retained in case by selective snap ring (14)",
+   "order": 8,
+   "rel_axial_from_bell_face": [
+    0.47,
+    0.55
+   ],
+   "basis": "T23/T33; approximate"
+  },
+  {
+   "item": "low clutch sprag (16/503) + low clutch roller thrust bearing (17)",
+   "order": 9,
+   "rel_axial_from_bell_face": [
+    0.54,
+    0.56
+   ],
+   "basis": "T23/T34; T22"
+  },
+  {
+   "item": "center support (18/518): low and reverse clutch (5+5), 2nd clutch (5+5), 2nd coast clutch (3+3)",
+   "order": 10,
+   "rel_axial_from_bell_face": [
+    0.55,
+    0.66
+   ],
+   "basis": "T23/T27; measured from 836028683"
+  },
+  {
+   "item": "2nd clutch sprag (547) with inner race 549 and outer race 545, mounted on the carrier",
+   "order": 11,
+   "rel_axial_from_bell_face": [
+    0.65,
+    0.67
+   ],
+   "basis": "T25/T37; T22"
+  },
+  {
+   "item": "planetary gear set: reaction internal gear 550 + front short pinions + front input sun (front plane); long pinions; rear short pinions + rear input sun; input and reaction carrier 553",
+   "order": 12,
+   "rel_axial_from_bell_face": [
+    0.67,
+    0.78
+   ],
+   "basis": "T25, S01 cutaways; measured from 836028683 (long-pinion pin spans ~0.68-0.77)"
+  },
+  {
+   "item": "rear internal gear (560) on output shaft (562); parking pawl (612) engages it; OSS (42) reads its teeth",
+   "order": 13,
+   "rel_axial_from_bell_face": [
+    0.76,
+    0.79
+   ],
+   "basis": "T28, T29, T03"
+  },
+  {
+   "item": "main case (24) rear face; park pawl shaft (610) and actuator bracket at rear",
+   "order": 14,
+   "rel_axial_from_bell_face": [
+    0.78,
+    0.82
+   ],
+   "basis": "T29 image 868897716; 836028683"
+  },
+  {
+   "item": "case extension (27) with output shaft bearings (26, 28) and rear mount pad",
+   "order": 15,
+   "rel_axial_from_bell_face": [
+    0.81,
+    0.95
+   ],
+   "basis": "T24; T48"
+  },
+  {
+   "item": "prop shaft flange (31) and nut (34) (flange output, no slip yoke)",
+   "order": 16,
+   "rel_axial_from_bell_face": [
+    0.94,
+    1.0
+   ],
+   "basis": "T24"
+  },
+  {
+   "item": "control valve body and accumulator assembly (47) with 1-2, 2-3, 4-5 shift solenoids, PC solenoid, TCC PWM solenoid; manual valve; under the case inside the oil pan",
+   "order": "below the gear train (pan area)",
+   "basis": "T24, T42, T55"
+  },
+  {
+   "item": "fluid filter (59) and oil pan (62) with magnet (61) and drain plug (63)",
+   "order": "bottom",
+   "basis": "T24, T53"
+  },
+  {
+   "item": "input speed sensor (44)",
+   "order": "front of case, bottom, inside pan rail, reads reverse clutch housing 401",
+   "basis": "T03, T40 image 849789668"
+  },
+  {
+   "item": "output speed sensor (42)",
+   "order": "rear of case, bottom, inside pan rail, opposite rear internal gear",
+   "basis": "T03, T24 image 868588381"
+  }
+ ],
+ "layout_note": "rel_axial_from_bell_face = fraction of the distance from the converter-housing front face to the end of the output flange, measured in px from cross-section 836028683 (no scale bar, +/-3% at best). No overall length or case diameter is stated in the sources read.",
+ "external": {
+  "transmission_mount": {
+   "desc": "Rear mount (2) under the case extension: mount adaptor (4) bolted to the bottom of the extension with 4 bolts (55 N.m); mount bolted to the transmission support (crossmember) with 2 bolts (55 N.m). Front of the transmission is carried by the engine (bell housing bolted to engine).",
+   "sources": [
+    "T48",
+    "T47"
+   ],
+   "images": [
+    "700694965",
+    "700710854"
+   ]
+  },
+  "internal_mode_switch": {
+   "name": "Transmission manual shift shaft switch assembly (602)",
+   "desc": "\"a sliding contact switch attached to the manual shift shaft inside the transmission case\"; 5 signals A, B, C, P (parity), N (P/N start). Not externally visible.",
+   "logic_table": "T45 image 873526549",
+   "sources": [
+    "T03",
+    "T29",
+    "T45"
+   ]
+  },
+  "manual_shift_shaft": {
+   "desc": "Manual shift shaft (606a, 2WD) exits the case side; shift control linkage rod (2) attached with nut (1) (9 N.m). Side: RIGHT (passenger) - inferred from illustration orientation in 301554990 and 868897716, not stated in text.",
+   "sources": [
+    "T50",
+    "T29",
+    "T47"
+   ]
+  },
+  "input_speed_sensor": {
+   "desc": "ISS (44): variable reluctance, reads stamped teeth on reverse clutch input housing (401) at turbine speed. Mounted from below into the front of the case inside the oil pan; wired to the internal harness.",
+   "sources": [
+    "T03",
+    "T40",
+    "T55"
+   ]
+  },
+  "output_speed_sensor": {
+   "desc": "OSS (42): variable reluctance, \"located in the rear of the transmission case ... opposite the rear internal gear (560)\". Mounted from below inside the oil pan; wired to the internal harness.",
+   "sources": [
+    "T03",
+    "T41",
+    "T55"
+   ]
+  },
+  "TFT_sensor": {
+   "desc": "Part of the internal wiring harness (55).",
+   "sources": [
+    "T03",
+    "T42"
+   ]
+  },
+  "harness_connector": {
+   "desc": "Single round pass-through connector on the case (internal harness 55, O-rings 56) with a rotating locking latch. In 837890509 it is low on the rear part of the main case, near the extension; side appears to be LEFT (driver) - inferred from illustration orientation. Existing locations.md calls it X101 (20-cavity).",
+   "sources": [
+    "T47",
+    "T24",
+    "T55"
+   ],
+   "images": [
+    "837890509",
+    "849730368"
+   ]
+  },
+  "TCM": {
+   "desc": "Bolted (3 bolts, 10 N.m) to the ECM bracket, at the left rear of the engine compartment; replacing it requires removing the left front fender and repositioning the washer solvent container. Single 42-way connector; talks to ECM over CAN. It is not on the transmission.",
+   "sources": [
+    "T03",
+    "T42",
+    "T52"
+   ],
+   "images": [
+    "237174251",
+    "254176202"
+   ]
+  },
+  "cooler_and_lines": {
+   "desc": "Two steel cooler pipes with a retainer bolted (1 bolt, 25 N.m) to the case near the pan rail in the front half of the case, O-ring sealed; pipes run forward along the left engine support (push pins) to quick-connect fittings at the transmission oil cooler inside the radiator. Side LEFT inferred from routing ('left engine support') and illustration 690632896.",
+   "quotes": [
+    "\"Using J 44827 release the transmission cooler lines at the radiator.\"",
+    "\"Repair or replace the transmission cooler in the radiator.\""
+   ],
+   "sources": [
+    "T49",
+    "T53",
+    "T47"
+   ],
+   "images": [
+    "690632896",
+    "690623030"
+   ]
+  },
+  "fill_and_level": {
+   "desc": "No dipstick: fluid level hole plug (36) on the side of the case; \"Location is model dependent\"; level should be \"even with the bottom of the threaded plug hole\" at 30-50 C. Drain plug (63) in pan. Fluid DEXRON-VI; capacity: bottom pan removal 7.0 L, complete overhaul 8.9 L, dry 8.5 L.",
+   "sources": [
+    "T53",
+    "T24",
+    "T44"
+   ],
+   "images": [
+    "345422939"
+   ]
+  },
+  "vent": {
+   "desc": "not found in the pages read",
+   "sources": []
+  },
+  "pressure_test_plug": {
+   "desc": "Line pressure test plug (40) on the case side.",
+   "sources": [
+    "T24",
+    "T05"
+   ]
+  },
+  "shifter": {
+   "desc": "Console 'shift control' riveted (5 rivets) in the tunnel under the console; a shift control linkage ROD (adjustable, with locking tab) runs from the shift control to the manual shift shaft lever on the transmission. Positions P R N D 4 3 2.",
+   "sources": [
+    "T50",
+    "T51",
+    "T05"
+   ],
+   "images": [
+    "698721297",
+    "301554990",
+    "696491220"
+   ]
+  },
+  "case": {
+   "desc": "die-cast aluminum; transmission weight dry 73 kg, net 80.5 kg",
+   "sources": [
+    "T05"
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "T01",
+   "title": "Transmission General Description",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Transmission General Description/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Transmission%20General%20Description/"
+  },
+  {
+   "id": "T02",
+   "title": "Transmission Component and System Description",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Transmission Component and System Description/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Transmission%20Component%20and%20System%20Description/"
+  },
+  {
+   "id": "T03",
+   "title": "Electronic Component Description",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Electronic Component Description/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Electronic%20Component%20Description/"
+  },
+  {
+   "id": "T04",
+   "title": "Range Reference",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Specifications/Mechanical Specifications/Range Reference/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Specifications/Mechanical%20Specifications/Range%20Reference/"
+  },
+  {
+   "id": "T05",
+   "title": "Transmission General Specifications",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Specifications/Mechanical Specifications/Transmission General Specifications/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Specifications/Mechanical%20Specifications/Transmission%20General%20Specifications/"
+  },
+  {
+   "id": "T06",
+   "title": "Shift Solenoid: Specifications (Shift Solenoid Valve State and Gear Ratio)",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Actuators%20and%20Solenoids%20-%20A%2FT/Shift%20Solenoid/Specifications/"
+  },
+  {
+   "id": "T07",
+   "title": "Shift Modes: Park - Engine Running",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Park - Engine Running/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Park%20-%20Engine%20Running/"
+  },
+  {
+   "id": "T08",
+   "title": "Shift Modes: Reverse",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Reverse/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Reverse/"
+  },
+  {
+   "id": "T09",
+   "title": "Shift Modes: Neutral - Engine Running",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Neutral - Engine Running/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Neutral%20-%20Engine%20Running/"
+  },
+  {
+   "id": "T10",
+   "title": "Shift Modes: Overdrive Range, First Gear (Before First 1-2 Shift)",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Overdrive Range, First Gear (Before First 1-2 Shift)/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Overdrive%20Range%2C%20First%20Gear%20%28Before%20First%201-2%20Shift%29/"
+  },
+  {
+   "id": "T11",
+   "title": "Shift Modes: Overdrive Range, First Gear (After First 1-2 Shift)",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Overdrive Range, First Gear (After First 1-2 Shift)/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Overdrive%20Range%2C%20First%20Gear%20%28After%20First%201-2%20Shift%29/"
+  },
+  {
+   "id": "T12",
+   "title": "Shift Modes: Overdrive Range, Second Gear",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Overdrive Range, Second Gear/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Overdrive%20Range%2C%20Second%20Gear/"
+  },
+  {
+   "id": "T13",
+   "title": "Shift Modes: Overdrive Range, Third Gear",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Overdrive Range, Third Gear/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Overdrive%20Range%2C%20Third%20Gear/"
+  },
+  {
+   "id": "T14",
+   "title": "Shift Modes: Overdrive Range, Fourth Gear",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Overdrive Range, Fourth Gear/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Overdrive%20Range%2C%20Fourth%20Gear/"
+  },
+  {
+   "id": "T15",
+   "title": "Shift Modes: Overdrive Range, Fifth Gear - Torque Converter Clutch Released",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Overdrive Range, Fifth Gear - Torque Converter Clutch Released/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Overdrive%20Range%2C%20Fifth%20Gear%20-%20Torque%20Converter%20Clutch%20Released/"
+  },
+  {
+   "id": "T16",
+   "title": "Shift Modes: Overdrive Range, Fifth Gear - Torque Converter Clutch Applied",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Overdrive Range, Fifth Gear - Torque Converter Clutch Applied/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Overdrive%20Range%2C%20Fifth%20Gear%20-%20Torque%20Converter%20Clutch%20Applied/"
+  },
+  {
+   "id": "T17",
+   "title": "Shift Modes: Manual Fourth Gear",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Manual Fourth Gear/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Manual%20Fourth%20Gear/"
+  },
+  {
+   "id": "T18",
+   "title": "Shift Modes: Manual Third Gear",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Manual Third Gear/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Manual%20Third%20Gear/"
+  },
+  {
+   "id": "T19",
+   "title": "Shift Modes: Manual Second Gear",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Manual Second Gear/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Manual%20Second%20Gear/"
+  },
+  {
+   "id": "T20",
+   "title": "Shift Modes: Manual Second - First Gear",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Manual Second - First Gear/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Manual%20Second%20-%20First%20Gear/"
+  },
+  {
+   "id": "T21",
+   "title": "Shift Modes: Limp Home Mode Description",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Description and Operation/Shift Modes/Limp Home Mode Description/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Shift%20Modes/Limp%20Home%20Mode%20Description/"
+  },
+  {
+   "id": "T22",
+   "title": "Bushing and Bearing Locations",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Bushing and Bearing Locations/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Bushing%20and%20Bearing%20Locations/"
+  },
+  {
+   "id": "T23",
+   "title": "Exploded Views: Case and Associated Parts, Part 1 of 2",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Case and Associated Parts/Part 1 of 2/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Case%20and%20Associated%20Parts/Part%201%20of%202/"
+  },
+  {
+   "id": "T24",
+   "title": "Exploded Views: Case and Associated Parts, Part 2 of 2",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Case and Associated Parts/Part 2 of 2/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Case%20and%20Associated%20Parts/Part%202%20of%202/"
+  },
+  {
+   "id": "T25",
+   "title": "Planetary Carrier Assembly",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Planetary Carrier Assembly/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Planetary%20Carrier%20Assembly/"
+  },
+  {
+   "id": "T26",
+   "title": "Intermediate Sprag Clutch Assembly",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Intermediate Sprag Clutch Assembly/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Intermediate%20Sprag%20Clutch%20Assembly/"
+  },
+  {
+   "id": "T27",
+   "title": "Center Support Assembly",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Center Support Assembly/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Center%20Support%20Assembly/"
+  },
+  {
+   "id": "T28",
+   "title": "Rear Internal Gear Output Shaft Assembly",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Rear Internal Gear Output Shaft Assembly/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Rear%20Internal%20Gear%20Output%20Shaft%20Assembly/"
+  },
+  {
+   "id": "T29",
+   "title": "Park Pawl Assembly",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Park Pawl Assembly/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Park%20Pawl%20Assembly/"
+  },
+  {
+   "id": "T30",
+   "title": "Direct and Reverse Clutch Assembly",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Direct and Reverse Clutch Assembly/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Direct%20and%20Reverse%20Clutch%20Assembly/"
+  },
+  {
+   "id": "T31",
+   "title": "Forward and Coast Clutch Assembly",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Forward and Coast Clutch Assembly/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Forward%20and%20Coast%20Clutch%20Assembly/"
+  },
+  {
+   "id": "T32",
+   "title": "Input Sun Gear Shaft and Forward Sprag Clutch Assembly",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Input Sun Gear Shaft and Forward Sprag Clutch Assembly/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Input%20Sun%20Gear%20Shaft%20and%20Forward%20Sprag%20Clutch%20Assembly/"
+  },
+  {
+   "id": "T33",
+   "title": "Overdrive and Intermediate Clutch Assembly",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Overdrive and Intermediate Clutch Assembly/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Overdrive%20and%20Intermediate%20Clutch%20Assembly/"
+  },
+  {
+   "id": "T34",
+   "title": "Low Clutch Sprag Assembly",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Low Clutch Sprag Assembly/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Low%20Clutch%20Sprag%20Assembly/"
+  },
+  {
+   "id": "T35",
+   "title": "Direct Clutch Drum and Shaft Assembly",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Direct Clutch Drum and Shaft Assembly/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Direct%20Clutch%20Drum%20and%20Shaft%20Assembly/"
+  },
+  {
+   "id": "T36",
+   "title": "Fluid Pump Assembly",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Diagrams/Exploded Views/Fluid Pump Assembly/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Diagrams/Exploded%20Views/Fluid%20Pump%20Assembly/"
+  },
+  {
+   "id": "T37",
+   "title": "Input and Reaction Carrier Assemble",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Service and Repair/Overhaul/Assemble, Disassemble, and Installation/Input and Reaction Carrier Assemble/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul/Assemble%2C%20Disassemble%2C%20and%20Installation/Input%20and%20Reaction%20Carrier%20Assemble/"
+  },
+  {
+   "id": "T38",
+   "title": "Intermediate Clutch Sprag Assemble",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Service and Repair/Overhaul/Assemble, Disassemble, and Installation/Intermediate Clutch Sprag Assemble/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul/Assemble%2C%20Disassemble%2C%20and%20Installation/Intermediate%20Clutch%20Sprag%20Assemble/"
+  },
+  {
+   "id": "T39",
+   "title": "Torque Converter Assembly Removal",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Service and Repair/Overhaul/Removal/Torque Converter Assembly Removal/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul/Removal/Torque%20Converter%20Assembly%20Removal/"
+  },
+  {
+   "id": "T40",
+   "title": "Input Speed Sensor Removal",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Service and Repair/Overhaul/Removal/Input Speed Sensor Removal/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul/Removal/Input%20Speed%20Sensor%20Removal/"
+  },
+  {
+   "id": "T41",
+   "title": "Output Speed Sensor Removal",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Service and Repair/Overhaul/Removal/Output Speed Sensor Removal/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul/Removal/Output%20Speed%20Sensor%20Removal/"
+  },
+  {
+   "id": "T42",
+   "title": "Automatic Transmission Electronic Component Views",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Locations/Automatic Transmission Electronic Component Views/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Locations/Automatic%20Transmission%20Electronic%20Component%20Views/"
+  },
+  {
+   "id": "T43",
+   "title": "Clutch Plate Selection Specifications",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Specifications/Mechanical Specifications/Clutch Plate Selection Specifications/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Specifications/Mechanical%20Specifications/Clutch%20Plate%20Selection%20Specifications/"
+  },
+  {
+   "id": "T44",
+   "title": "Capacity Specifications",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Specifications/Capacity Specifications/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Specifications/Capacity%20Specifications/"
+  },
+  {
+   "id": "T45",
+   "title": "Transmission Internal Mode Switch Logic",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Specifications/Mechanical Specifications/Transmission Internal Mode Switch Logic/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Specifications/Mechanical%20Specifications/Transmission%20Internal%20Mode%20Switch%20Logic/"
+  },
+  {
+   "id": "T46",
+   "title": "Shift Speed",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Specifications/Mechanical Specifications/Shift Speed/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Specifications/Mechanical%20Specifications/Shift%20Speed/"
+  },
+  {
+   "id": "T47",
+   "title": "Transmission Replacement",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Service and Repair/Removal and Replacement/Transmission Replacement/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Removal%20and%20Replacement/Transmission%20Replacement/"
+  },
+  {
+   "id": "T48",
+   "title": "Transmission Mount: Service and Repair (Transmission Rear Mount Replacement)",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Transmission%20Mount/Service%20and%20Repair/"
+  },
+  {
+   "id": "T49",
+   "title": "Transmission Fluid Cooler Hose/Pipe Replacement",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Shifter%20A%2FT/Service%20and%20Repair/Transmission%20Fluid%20Cooler%20Hose%2FPipe%20Replacement/"
+  },
+  {
+   "id": "T50",
+   "title": "Shift Linkage: Service and Repair (Shift Control Linkage Replacement)",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Shift%20Linkage/Service%20and%20Repair/"
+  },
+  {
+   "id": "T51",
+   "title": "Transmission Control Replacement (SKY)",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Shifter%20A%2FT/Service%20and%20Repair/Transmission%20Control%20Replacement%20%28SKY%29/"
+  },
+  {
+   "id": "T52",
+   "title": "Transmission Control Module Replacement (SKY)",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Control%20Module/Service%20and%20Repair/Transmission%20Control%20Module%20Replacement%20%28SKY%29/"
+  },
+  {
+   "id": "T53",
+   "title": "Transmission Fluid Checking Procedure",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Fluid%20-%20A%2FT/Testing%20and%20Inspection/Transmission%20Fluid%20Checking%20Procedure/"
+  },
+  {
+   "id": "T54",
+   "title": "Center Support Disassemble",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Service and Repair/Overhaul/Assemble, Disassemble, and Installation/Center Support Disassemble/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul/Assemble%2C%20Disassemble%2C%20and%20Installation/Center%20Support%20Disassemble/"
+  },
+  {
+   "id": "T55",
+   "title": "Wiring Harness Removal",
+   "path": "Transmission and Drivetrain/Automatic Transmission/Transaxle/Service and Repair/Overhaul/Removal/Wiring Harness Removal/",
+   "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Service%20and%20Repair/Overhaul/Removal/Wiring%20Harness%20Removal/"
+  },
+  {
+   "id": "S01",
+   "title": "SECONDARY: excerpt (8 pp.) of the GM Hydra-matic 4/5L40-E technician's guide, re-hosted as 'service manual bmw 5l40 e demo' (watermarks WWW.ALL-TRANS.BY / ProCarManuals.com). Pages 64/64A (Overdrive Range - First Gear, after first 1-2 shift) and 72/72A (Overdrive Range - Fifth Gear, TCC released), Figures 60 and 68.",
+   "url": "https://krutilvertel.com/pdf/demo/motorist/service-manual-bmw-5l40-e-demo.pdf",
+   "secondary": true
+  },
+  {
+   "id": "S02",
+   "title": "SECONDARY: Wikipedia, GM 5L40-E transmission (ratios, applications)",
+   "url": "https://en.wikipedia.org/wiki/GM_5L40-E_transmission",
+   "secondary": true
+  }
+ ]
+}
