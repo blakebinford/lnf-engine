@@ -35,6 +35,7 @@ npm install
 npm run dev      # development server at http://127.0.0.1:5173
 npm run build    # rebuilds data from research/ and writes dist/index.html (copy to release/LNF-Engine.html)
 node scripts/check-data.mjs   # checks part links and that every trouble code is in GM's list for this car
+node scripts/check-joints.mjs # checks that every hose, pipe and line end meets the part it connects to
 ```
 
 - `src/data/parts.js`: all part data (one file): ids, names, systems, shapes, positions, explode moves, feeds, descriptions, symptoms, codes, part numbers, sources, confidence.

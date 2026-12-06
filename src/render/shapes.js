@@ -90,7 +90,20 @@ B.tube = (s, tone) => {
   const curve = new THREE.CatmullRomCurve3(pts, !!s.closed, 'centripetal', s.tension ?? 0.5);
   const n = s.segs ?? Math.max(12, Math.round(curve.getLength() / 12));
   const g = new THREE.TubeGeometry(curve, n, s.r, s.rseg ?? 10, !!s.closed);
-  return s.clamps ? M(T(g, s.tone ?? tone ?? 'main'), clampsFor(curve, s.r)) : g;
+  const extra = [];
+  if (s.clamps) extra.push(...clampsFor(curve, s.r));
+  if (s.ribs) {
+    // Corrugated section: rings that follow the curve between u0 and u1.
+    const { u0, u1, n: k = 6 } = s.ribs;
+    for (let i = 0; i < k; i++) {
+      const u = u0 + ((u1 - u0) * i) / Math.max(1, k - 1);
+      const rg = new THREE.TorusGeometry(s.r + 1.2, 2.4, 6, 24);
+      rg.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), curve.getTangentAt(u)));
+      const c = curve.getPointAt(u); rg.translate(c.x, c.y, c.z);
+      extra.push(T(rg, 'mainDark'));
+    }
+  }
+  return extra.length ? M(T(g, s.tone ?? tone ?? 'main'), ...extra) : g;
 };
 // Polyline tube with gentle corner rounding (for pipes that should run straight).
 B.pipe = (s, tone) => {
@@ -647,8 +660,8 @@ B.battery = () => {
 // Electronic throttle body along Z (air flows +Z): bore ring with butterfly plate, flange, motor housing, plug.
 B.throttleBody = () => {
   const p = [];
-  p.push(T(latheY([[34, -28], [42, -28], [42, 28], [34, 28]], 32).rotateX(Math.PI / 2), 'metal'));  // bore
-  const plate = at(cylY(33, 2, 32), 0, 0, 0); plate.rotateX(Math.PI / 2); plate.rotateX(0.35);
+  p.push(T(latheY([[31, -28], [38, -28], [38, -22], [39.5, -19], [38, -16], [38, 28], [31, 28], [31, -28]], 32).rotateX(Math.PI / 2), 'metal'));  // bore and hose neck with bead
+  const plate = at(cylY(30, 2, 32), 0, 0, 0); plate.rotateX(Math.PI / 2); plate.rotateX(0.35);
   p.push(T(plate, 'steel'));                                                                           // butterfly
   p.push(T(at(cylY(3, 80, 8), 0, 0, 0).rotateZ(Math.PI / 2), 'steel'));                              // shaft
   p.push(T(rboxAt(100, 100, 10, 8, 0, 0, 26), 'metal'));                                              // flange
@@ -875,8 +888,7 @@ B.compressorHousing = () => {
   p.push(T(volute({ R0: 56, R1: 62, r0: 7, r1: 17, a0: 160, arc: 340, dir: -1, z: -2 }).geo, 'main'));
   const out = [new THREE.Vector3(-62, -6, -2), new THREE.Vector3(-62, 30, -2), new THREE.Vector3(-62, 66, -2), new THREE.Vector3(-62, 84, -2)];
   p.push(T(sweep(out, [17, 18, 19, 20], 18, true), 'main'));
-  p.push(T(at(cylY(27, 8, 24), -62, 84, -2), 'metal'));                                                  // outlet flange
-  for (const a of [0, 1, 2, 3]) p.push(T(at(hexY(4, 5), -62 + 22 * Math.cos(a * Math.PI / 2 + 0.6), 90, -2 + 22 * Math.sin(a * Math.PI / 2 + 0.6)), 'steel'));
+  p.push(T(at(cylY(32, 8, 24), -62, 84, -2), 'metal'));                                                  // outlet flange (top face at y 88)
   // shroud and inlet bore (hollow): the inner wall follows the wheel blade tips, flared lip at the front
   p.push(T(latheY([[30, -54], [30, -22], [37, -10], [46, -4], [50, -1], [57, -1], [57, -8], [45, -18], [37, -30], [37, -50], [40, -54], [38, -57], [31, -57], [30, -54]], 36).rotateX(Math.PI / 2), 'mainLight'));
   // diffuser wall between the wheel tip and the scroll
@@ -920,6 +932,11 @@ B.turbineHousing = () => {
   p.push(T(at(cylY(4.5, 16, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate(-36, -10, -46), 'brass'));
   return M(p);
 };
+
+// Joint pieces, each facing `dir` (placed by build() with `at`).
+const facing = (g, dir) => g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), V(dir ?? [0, 0, 1]).normalize()));
+B.ring = (s) => facing(new THREE.TorusGeometry(s.R, s.r ?? 1.8, 6, s.seg ?? 28), s.dir);           // hose clamp band or bead
+B.disc = (s) => facing(new THREE.CylinderGeometry(s.r, s.r, s.h, s.seg ?? 24).rotateX(Math.PI / 2), s.dir); // spigot, flange, fitting
 
 // Composite: list of {shape, at, rot}.
 B.group = (s, tone) => mergeGeometries(s.items.map((it) => build(it, it.tone ?? tone)));

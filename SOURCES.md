@@ -150,7 +150,7 @@ Units are millimeters. Origin is the crankshaft centerline at the front face of 
 | Intercooler (air-to-air, crossflow) | low at the very front, ahead of the radiator; inlet right, outlet left | SM | sourced |
 | Charge pipe, intercooler to throttle body | aluminum pipe up the left front, outboard of the air cleaner, then a rubber hose to the throttle body | SM, SCAN, OWNER | sourced (rubber hose path estimated) |
 | Boost pressure / IAT2 sensor | on top of the intercooler outlet pipe, left front, just before the rubber hose | SM, SCAN, OWNER | sourced |
-| Throttle body | front end of the intake manifold, left, facing forward | SM, SCAN | sourced |
+| Throttle body | front end of the intake manifold, left; on the outboard side of the plenum front with the inlet facing outboard and slightly forward, fed by a rubber hose that turns inboard under the harness | SM, SCAN, OWNER | sourced (inlet angle estimated) |
 | Intake manifold (cast aluminum) | left side of head | SM, GMPK | sourced |
 | MAP sensor | top of intake manifold near port 3 | SM | sourced |
 | Intake ports | head, left | SM | sourced |
@@ -279,6 +279,10 @@ The scan (`research/scan.md`) is rotated -85.7 degrees about the vertical axis, 
 Checked with a top-down height comparison of the scan against the model (share of each part's visible top surface within 40 mm of the scan): cam cover 94%, oil fill cap 97%, charge pipe turbo to intercooler 91%, air cleaner 85%, wastegate actuator 84%, surge tank 76%, fuse block 74%, turbo compressor 72%. Parts that sit under hoses and wiring in the real car read lower than the scan by design. The app's scan panel has nudge buttons for fine alignment.
 
 Corrections made from the scan and owner photos: cam cover and coils were 55 to 65 mm too high; the turbo, its outlet and the charge pipe over it were rebuilt to the real layout; the intake duct now runs under that pipe; a power steering reservoir and the passenger-side body harness were added; the high-pressure fuel pump, oil fill cap and dipstick handle moved to where they are on the car; the battery cable no longer loops around the front of the engine.
+
+## 6c. Hose and pipe connections
+
+Every hose, pipe and line in the model ends at a named connection point on the part it joins (a spigot, neck, nipple or fitting with a position, an outward direction and an outside radius). Rubber hoses slide about 16 mm over their spigot and get a clamp; metal lines end in a fitting nut; exhaust joints are flanged. The points are defined once in `src/data/parts.js` (`PORT`) and `scripts/check-joints.mjs` reports any end that does not meet its part. The connections themselves (what joins what) come from SM, SCAN and OWNER photos as listed above; the exact spigot positions and angles on each part are estimated.
 
 ## 7. Part numbers
 
