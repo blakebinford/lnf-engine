@@ -45,11 +45,14 @@ const app = {
       view.hiddenParts.delete(rid); view.applyVisibility();
     }
     if (rid && opts.focus) this.focusPart(rid);
+    else if (this.mode === 'explore') view.focus(null);
     this.current().onSelect?.(rid, opts);
   },
   focusPart(id) {
     const e = view.get(this.resolve(id));
     if (!e) return;
+    // In Explore, fade everything else so a part buried inside the engine is visible.
+    if (this.mode === 'explore') view.focus([e.part.id]);
     const box = new THREE.Box3().setFromObject(e.obj);
     const sphere = box.getBoundingSphere(new THREE.Sphere());
     ctx.focusOn(sphere.center, Math.max(380, sphere.radius * 4.2));

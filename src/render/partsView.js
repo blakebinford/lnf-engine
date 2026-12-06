@@ -194,11 +194,15 @@ export class PartsView {
       let depthWrite = !e.ghost;
       if (this.xray && e.part.xray) { opacity = 0.1; transparent = true; depthWrite = false; }
       if (this.dimmed && !this.dimmed.has(id) && !e.ghost) { opacity = Math.min(opacity, 0.14); transparent = true; depthWrite = false; }
+      // Parts kept bright while others fade are drawn last, so the faded parts in front do not tint them.
+      const keep = this.dimmed && this.dimmed.has(id) && !e.ghost;
+      if (keep && !(this.xray && e.part.xray)) { transparent = true; depthWrite = true; }
+      e.mesh.renderOrder = keep ? 10 : 0;
       m.opacity = opacity;
       m.transparent = transparent;
       m.depthWrite = depthWrite;
       m.emissive.set(id === this.selected ? HIGHLIGHT : 0x000000);
-      m.emissiveIntensity = id === this.selected ? 0.55 : 0;
+      m.emissiveIntensity = id === this.selected ? 0.3 : 0;
       m.needsUpdate = true;
     }
   }
