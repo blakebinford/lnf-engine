@@ -47,6 +47,7 @@ export function createScene(host) {
     // Camera offsets from the target. Model: +X passenger, +Y up, +Z rear.
     iso: new THREE.Vector3(1250, 900, -1350),
     top: new THREE.Vector3(0, 2300, 1),
+    bottom: new THREE.Vector3(0, -2300, 1),
     front: new THREE.Vector3(0, 250, -2200),
     rear: new THREE.Vector3(0, 450, 2200),
     left: new THREE.Vector3(-2200, 300, 0),
@@ -61,7 +62,7 @@ export function createScene(host) {
     const off = views[name] ?? views.iso;
     if (viewTargets[name]) target = viewTargets[name];
     const toPos = target.clone().add(off);
-    const toUp = name === 'top' ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0);
+    const toUp = name === 'top' || name === 'bottom' ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0);
     if (instant) {
       camera.position.copy(toPos); controls.target.copy(target); camera.up.copy(toUp); camera.lookAt(target);
       controls.update();
@@ -106,6 +107,7 @@ export function createScene(host) {
       if (tween.t >= 1) tween = null;
     }
     controls.update();
+    grid.visible = camera.position.y > grid.position.y;   // looking from underneath, the floor grid would be in the way
     for (const f of tickers) f(dt);
     renderer.render(scene, camera);
     labels.render(scene, camera);

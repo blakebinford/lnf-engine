@@ -23,7 +23,7 @@ export function setupSearch(app) {
       .slice(0, 12);
     hl = 0;
     if (!results.length) { box.append(h('div', { class: 'muted small', style: { padding: '8px 10px' } }, 'No match')); box.hidden = false; return; }
-    results.forEach((r, i) => box.append(h('button', { class: i === hl ? 'hl' : '', onmousedown: (e) => { e.preventDefault(); pick(r.p.id); } },
+    results.forEach((r, i) => box.append(h('button', { class: i === hl ? 'hl' : '', onpointerdown: (e) => { e.preventDefault(); pick(r.p.id); } },
       h('span', {}, r.p.name), h('span', { class: 'sys' }, SYSTEM_BY_ID[r.p.system]?.name ?? ''))));
     box.hidden = false;
   }

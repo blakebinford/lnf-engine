@@ -12,7 +12,8 @@ import { createFlowMode } from './ui/flowMode.js';
 import { createWiringMode } from './ui/wiringMode.js';
 import { createDiagnoseMode } from './ui/diagnoseMode.js';
 import { createQuizMode } from './ui/quizMode.js';
-import { setupScanOverlay } from './render/scan.js';
+import { createViewCube } from './ui/viewCube.js';
+import { setupMobile } from './ui/mobile.js';
 import WIRING from './data/generated/wiring.json';
 import { SYSTEMS } from './data/systems.js';
 
@@ -71,7 +72,9 @@ const app = {
     this.current().exit?.();
     this.current().entered = false;
     this.mode = mode;
+    this.setBanner(null);
     document.querySelectorAll('#modes button').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+    this.onModeChange?.(mode);
     this.current().enter?.();
     this.current().entered = true;
     // Header labels name the mode; the panel bodies carry their own section headings.
@@ -80,6 +83,25 @@ const app = {
     document.getElementById('right-title').textContent = titles[1];
     this.refreshLeft();
     this.refreshRight();
+  },
+  // Compact bar over the view on phones (flow step, quiz question). Pass null to remove.
+  setBanner(node) {
+    const b = document.getElementById('mode-banner');
+    b.replaceChildren(...(node ? [node] : []));
+    b.hidden = !node;
+  },
+  // Back to the start: whole engine in the 3D view, nothing selected, hidden, exploded, cut or running.
+  resetAll() {
+    this.select(null);
+    view.focus(null);
+    this.showAllSystems();
+    this.setExplode(0);
+    xray.checked = false; view.setXray(false);
+    secAxis.value = 'off'; updateSection();
+    running.reset(); runBtn.textContent = 'Run'; runBtn.classList.remove('primary');
+    gearSel.value = '1'; running.setGear('1');
+    ctx.setView('iso');
+    this.refreshLeft(); this.refreshRight();
   },
   setExplode(t) {
     this.explodeT = t;
@@ -106,7 +128,8 @@ app.modes.quiz = createQuizMode(app);
 const ray = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 let down = null;
-ctx.renderer.domElement.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
+let lastTap = null;
+ctx.renderer.domElement.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, touch: e.pointerType !== 'mouse', n: e.isPrimary ? 1 : 2 }; });
 function pickAt(e) {
   const r = ctx.renderer.domElement.getBoundingClientRect();
   ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -116,17 +139,25 @@ function pickAt(e) {
   return view.pick(ray)?.id ?? null;
 }
 ctx.renderer.domElement.addEventListener('pointerup', (e) => {
-  if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5 || e.button !== 0) return;
+  if (!down || !e.isPrimary || Math.hypot(e.clientX - down.x, e.clientY - down.y) > (down.touch ? 12 : 5) || e.button !== 0) return;
   const id = pickAt(e);
+  // Double tap on a touch screen zooms to the part, like a double click.
+  const now = performance.now();
+  if (down.touch && lastTap && now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+    lastTap = null;
+    if (id && partIndex.has(id)) { app.focusPart(id); return; }
+  }
+  lastTap = { t: now, x: e.clientX, y: e.clientY };
   const mode = app.current();
   if (mode.onPick) mode.onPick(id);
   else app.select(id);
+  app.onPicked?.(id);
 });
 // ---- Hover labels: name of whatever is under the mouse.
 const tip = document.getElementById('hover-tip');
 let hoverQueued = null;
 ctx.renderer.domElement.addEventListener('pointermove', (e) => {
-  if (e.buttons) { tip.hidden = true; return; }
+  if (e.buttons || e.pointerType === 'touch') { tip.hidden = true; return; }
   hoverQueued = e;
 });
 ctx.renderer.domElement.addEventListener('pointerleave', () => { hoverQueued = null; tip.hidden = true; view.hover(null); });
@@ -162,8 +193,9 @@ ctx.renderer.domElement.addEventListener('dblclick', (e) => {
 // ---- Mode tabs, views
 document.querySelectorAll('#modes button').forEach((b) => b.addEventListener('click', () => app.setMode(b.dataset.mode)));
 document.querySelectorAll('#views button').forEach((b) => {
-  b.addEventListener('click', () => ctx.setView(b.dataset.view === 'reset' ? 'iso' : b.dataset.view));
+  b.addEventListener('click', () => (b.dataset.view === 'reset' ? app.resetAll() : ctx.setView(b.dataset.view)));
 });
+createViewCube(ctx, document.getElementById('viewport'));
 document.getElementById('axis-legend').textContent = 'Front of car = timing-chain end.  Driver side = intake side.';
 
 // ---- Explode
@@ -215,10 +247,12 @@ document.getElementById('run-step').addEventListener('click', () => running.step
 const gearSel = document.getElementById('run-gear');
 gearSel.addEventListener('change', () => running.setGear(gearSel.value));
 
-// ---- LiDAR scan overlay
-setupScanOverlay(app, document.getElementById('scan-toggle'));
+// ---- LiDAR scan overlay (left out of the web build, which does not carry the scan)
+if (import.meta.env.MODE === 'web') document.getElementById('scan-ctl').remove();
+else import('./render/scan.js').then((m) => m.setupScanOverlay(app, document.getElementById('scan-toggle')));
 
 setupSearch(app);
+setupMobile(app);
 app.setMode('explore');
 
 // ---- Collapsible side panels (buttons on the viewport edges, [ ] and \\ keys).
@@ -234,20 +268,21 @@ function setPanel(side, collapsed) {
 }
 const togglePanel = (side) => setPanel(side, !appEl.classList.contains(`${side}-collapsed`));
 document.getElementById('toggle-left').addEventListener('click', () => togglePanel('left'));
-document.getElementById('hide-left').addEventListener('click', () => setPanel('left', true));
-document.getElementById('hide-right').addEventListener('click', () => setPanel('right', true));
+document.getElementById('hide-left').addEventListener('click', () => { if (!app.mobile.isOn()) setPanel('left', true); });
+document.getElementById('hide-right').addEventListener('click', () => { if (!app.mobile.isOn()) setPanel('right', true); });
 document.getElementById('toggle-right').addEventListener('click', () => togglePanel('right'));
 document.getElementById('toggle-both').addEventListener('click', () => {
   const both = appEl.classList.contains('left-collapsed') && appEl.classList.contains('right-collapsed');
   setPanel('left', !both); setPanel('right', !both);
 });
 { const s = readPanels(); setPanel('left', !!s.left); setPanel('right', !!s.right); }
+if (app.mobile.isOn()) { appEl.classList.remove('left-collapsed', 'right-collapsed'); }
 
 // Keyboard: Escape clears selection; [ ] \ toggle panels.
 window.addEventListener('keydown', (e) => {
   const typing = ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName);
   if (e.key === 'Escape' && !typing) app.select(null);
-  if (typing) return;
+  if (typing || app.mobile.isOn()) return;
   if (e.key === '[') togglePanel('left');
   if (e.key === ']') togglePanel('right');
   if (e.key === '\\') document.getElementById('toggle-both').click();
@@ -255,3 +290,5 @@ window.addEventListener('keydown', (e) => {
 
 window.__app = { ctx, view, app, THREE, ENGINE_CENTER };
 window.__ready = true;
+document.getElementById('loading').classList.add('done');
+setTimeout(() => document.getElementById('loading').remove(), 400);

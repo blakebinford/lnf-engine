@@ -4,6 +4,10 @@ An interactive 3D model of the GM Ecotec 2.0L turbo (RPO LNF) as installed in ou
 
 ## Opening it (for Levi)
 
+**On a phone, tablet or any computer:** go to https://blakebinford.github.io/lnf-engine/. On a phone, use Share > Add to Home Screen (iPhone) or the menu > Add to Home screen (Android) and it opens full screen like an app, and still works with no signal once it has been opened once. The online version leaves out the LiDAR scan.
+
+**From the file (works offline, includes the LiDAR scan):**
+
 1. Find `release/LNF-Engine.html`.
 2. Double-click it. It opens in your web browser (Chrome, Edge or Firefox). No install, no internet connection and no server needed.
 3. If Windows asks which app to use, pick Chrome or Edge.
@@ -28,12 +32,17 @@ The file is about 8 MB because the LiDAR scan of our car is built into it.
 
 See `SOURCES.md`. Pin numbers, wire colors and circuit numbers come only from the GM service information for this car (transcriptions in `research/`). Anything GM's own tables disagree on is marked "unverified" and drawn dashed.
 
+## On a phone
+
+Swipe down on the mode tabs (or tap the button at the top left of the view) for each mode's panel: systems, flow steps, circuits, test steps, quiz options. Tap a part and its details slide up from the bottom; drag the sheet up for the full page or down to close it. The bottom bar has 3D, Gearbox, Driveline, Reset (back to the start) and Controls (Run, Gear, Speed, Explode, X-ray, Section). Flow and Quiz show a bar over the view with the current step or question. The cube in the corner turns with the engine; tap a side to look from there (front, rear, left, right, top, bottom).
+
 ## For development
 
 ```
 npm install
 npm run dev      # development server at http://127.0.0.1:5173
 npm run build    # rebuilds data from research/ and writes dist/index.html (copy to release/LNF-Engine.html)
+npm run build:web  # writes the website to docs/ (no LiDAR scan); GitHub Pages serves docs/ from this branch
 node scripts/check-data.mjs   # checks part links and that every trouble code is in GM's list for this car
 node scripts/check-joints.mjs # checks that every hose, pipe and line end meets the part it connects to
 node scripts/check-joints.mjs --clash   # lists hoses and pipes that pass through other parts

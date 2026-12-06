@@ -33,12 +33,20 @@ export function renderSystems(el, app) {
         h('button', { class: 'btn', onclick: () => app.showAllSystems() }, 'Show all'))),
     h('div', { class: 'section' },
       h('h2', {}, 'How to use'),
-      h('ul', { class: 'bul small' },
+      app.mobile?.isOn() ? h('ul', { class: 'bul small' },
+        h('li', {}, 'One finger turns the engine, pinch to zoom, two fingers move it.'),
+        h('li', {}, 'Tap a part to learn about it. Double-tap to zoom to it; everything else turns see-through until you tap empty space.'),
+        h('li', {}, 'Tap a side of the cube in the corner to look from that side.'),
+        h('li', {}, "Swipe down on the tabs, or tap the button at the top left of the view, for each mode's panel."),
+        h('li', {}, 'Run, Gear, Explode, X-ray and Section are under Controls at the bottom.'),
+        h('li', {}, 'Front of the car is the timing-chain end. Driver side is the intake side.'))
+      : h('ul', { class: 'bul small' },
         h('li', {}, 'Drag to orbit, right-drag to pan, scroll to zoom.'),
         h('li', {}, 'Point at a part to see its name. Click it to learn about it. Double-click to zoom to it; everything else turns see-through until you click empty space.'),
+        h('li', {}, 'Click a side of the cube in the corner to look from that side; it turns with the engine.'),
         h('li', {}, 'Hide a side panel with the Hide button at its top, or press [ and ]. Bring it back with the tab on the edge of the view.'),
         h('li', {}, 'Turn on X-ray to see inside see-through parts like the block, head and turbo housings.'),
-        h('li', {}, 'Explode, X-ray, Section and Run are in the bottom bar.'),
+        h('li', {}, 'Explode, X-ray, Section, Run and the Gear selector are in the bottom bar.'),
         h('li', {}, 'Front of the car is the timing-chain end. Driver side is the intake side.'))),
   );
 }

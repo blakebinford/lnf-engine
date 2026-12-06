@@ -26,6 +26,19 @@ export function createQuizMode(app) {
   function render() {
     renderLeft(document.getElementById('left'));
     renderRight(document.getElementById('right'));
+    renderBanner();
+  }
+
+  // Phone banner: the part to find, the answer, and the buttons, over the view.
+  function renderBanner() {
+    app.setBanner(h('div', { class: 'mb-quiz' },
+      h('div', { class: 'mb-q' },
+        h('span', { class: 'mb-kicker mono' }, `FIND  \u00b7  ${st.score} / ${st.tries}  \u00b7  streak ${st.streak}`),
+        h('span', { class: 'mb-title' }, st.target ? st.target.name : 'No parts to quiz'),
+        st.feedback ? h('span', { class: `mb-text feedback ${st.feedback.ok ? 'ok' : 'bad'}` }, st.feedback.text) : null),
+      h('div', { class: 'mb-btns' },
+        (st.feedback?.ok || st.revealed) ? h('button', { class: 'btn', onclick: () => app.mobile?.open.details('peek') }, 'Details') : h('button', { class: 'btn', onclick: () => reveal() }, 'Show me'),
+        h('button', { class: 'btn primary', onclick: () => next() }, st.feedback?.ok ? 'Next' : 'Skip'))));
   }
 
   function renderLeft(el) {
@@ -72,7 +85,7 @@ export function createQuizMode(app) {
   return {
     renderLeft, renderRight,
     enter() { app.view.focus(null); if (!st.target) next(); else render(); },
-    exit() { clearTimeout(timer); app.view.select(null); },
+    exit() { clearTimeout(timer); app.view.select(null); app.setBanner(null); },
     onPick(id) {
       if (!id || !st.target || st.feedback?.ok) return;
       st.tries++;

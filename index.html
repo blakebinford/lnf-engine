@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="Interactive 3D teaching model of the GM LNF 2.0L turbo engine, 5L40-E transmission and driveline in a 2008 Saturn Sky Red Line." />
   <title>LNF 2.0L Turbo, 2008 Saturn Sky Red Line</title>
 </head>
 <body>
+  <div id="loading" aria-live="polite"><div><div class="ld-title">LNF 2.0L Turbo</div><div class="ld-sub">Building the engine</div></div></div>
   <div id="app">
     <header id="topbar">
       <div class="brand">
@@ -20,7 +23,7 @@
         <button data-mode="quiz">Quiz</button>
       </nav>
       <div class="search-wrap">
-        <input id="search" type="search" placeholder="Find a part" autocomplete="off" spellcheck="false" />
+        <input id="search" type="search" placeholder="Find a part" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Find a part" />
         <div id="search-results" hidden></div>
       </div>
     </header>
@@ -28,24 +31,22 @@
     <aside id="left-panel" class="side">
       <div class="side-head"><span class="side-title" id="left-title">Panel</span><button class="side-hide" id="hide-left" title="Hide this panel ( [ )">Hide &lsaquo;</button></div>
       <div id="left" class="side-body"></div>
+      <button id="left-grip" class="sheet-grip" aria-label="Close panel"></button>
     </aside>
     <main id="viewport">
       <div id="canvas-host"></div>
       <div id="views">
-        <button data-view="iso">3D</button>
-        <button data-view="top">Top</button>
-        <button data-view="front">Front</button>
-        <button data-view="rear">Rear</button>
-        <button data-view="left">Left</button>
-        <button data-view="right">Right</button>
+        <button data-view="iso" title="Three-quarter view of the whole engine">3D</button>
         <button data-view="trans" title="Look into the transmission cutaway">Gearbox</button>
         <button data-view="driveline" title="Transmission to the rear wheels">Driveline</button>
-        <button data-view="reset" title="Reset view">Reset</button>
+        <button data-view="reset" title="Back to the start: whole engine, nothing hidden, exploded or cut">Reset</button>
         <button id="toggle-both" title="Hide or show both side panels ( \ )">Hide panels</button>
       </div>
       <div id="axis-legend" class="mono"></div>
       <button id="toggle-left" class="edge-toggle left" title="Show the left panel ( [ )" aria-label="Show left panel">&rsaquo;</button>
       <button id="toggle-right" class="edge-toggle right" title="Show the right panel ( ] )" aria-label="Show right panel">&lsaquo;</button>
+      <button id="panel-pill" aria-expanded="false" aria-controls="left-panel"><span>Systems</span><i aria-hidden="true"></i></button>
+      <div id="mode-banner" hidden></div>
       <div id="hover-tip" hidden></div>
       <div id="toast" hidden></div>
     </main>
@@ -54,30 +55,9 @@
       <div id="right" class="side-body"></div>
     </aside>
 
-    <footer id="bottombar">
-      <div class="ctl">
-        <label class="lbl">Explode</label>
-        <input id="explode" type="range" min="0" max="100" value="0" />
-        <span id="explode-val" class="mono val">0%</span>
-      </div>
-      <div class="ctl">
-        <label class="lbl"><input id="xray" type="checkbox" /> X-ray</label>
-      </div>
-      <div class="ctl">
-        <label class="lbl">Section</label>
-        <select id="section-axis">
-          <option value="off">Off</option>
-          <option value="x">Side cut</option>
-          <option value="z">Cross cut</option>
-          <option value="y">Top cut</option>
-        </select>
-        <input id="section" type="range" min="0" max="100" value="50" disabled />
-      </div>
-      <div class="ctl run">
+    <footer id="bottombar" aria-label="Controls">
+      <div class="ctl ctl-run">
         <button id="run-toggle" class="btn">Run</button>
-        <label class="lbl">Speed</label>
-        <input id="run-speed" type="range" min="1" max="100" value="12" />
-        <span id="run-rpm" class="mono val">10 rpm</span>
         <button id="run-step" class="btn ghost" title="Advance 10 crank degrees">+10&deg;</button>
         <label class="lbl" for="run-gear">Gear</label>
         <select id="run-gear" title="Transmission range for the running drivetrain">
@@ -85,10 +65,40 @@
           <option value="1" selected>1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option><option value="5">5th</option>
         </select>
       </div>
-      <div class="ctl">
+      <div class="ctl ctl-speed">
+        <label class="lbl" for="run-speed">Speed</label>
+        <input id="run-speed" type="range" min="1" max="100" value="12" />
+        <span id="run-rpm" class="mono val">10 rpm</span>
+      </div>
+      <div class="ctl ctl-explode">
+        <label class="lbl" for="explode">Explode</label>
+        <input id="explode" type="range" min="0" max="100" value="0" />
+        <span id="explode-val" class="mono val">0%</span>
+      </div>
+      <div class="ctl ctl-xray">
+        <label class="lbl"><input id="xray" type="checkbox" /> X-ray</label>
+      </div>
+      <div class="ctl ctl-section">
+        <label class="lbl" for="section-axis">Section</label>
+        <select id="section-axis">
+          <option value="off">Off</option>
+          <option value="x">Side cut</option>
+          <option value="z">Cross cut</option>
+          <option value="y">Top cut</option>
+        </select>
+        <input id="section" type="range" min="0" max="100" value="50" disabled aria-label="Section position" />
+      </div>
+      <div class="ctl ctl-scan" id="scan-ctl">
         <label class="lbl"><input id="scan-toggle" type="checkbox" /> LiDAR scan</label>
       </div>
     </footer>
+    <nav id="bottomnav" aria-label="Views">
+      <button data-view="iso">3D</button>
+      <button data-view="trans">Gearbox</button>
+      <button data-view="driveline">Driveline</button>
+      <button id="nav-reset">Reset</button>
+      <button id="nav-controls" aria-controls="bottombar">Controls</button>
+    </nav>
   </div>
   <script type="module" src="/src/main.js"></script>
 </body>

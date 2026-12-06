@@ -52,6 +52,19 @@ export function createFlowMode(app) {
     if (follow) app.ctx.focusOn(s.end, 950);
     renderLeft(document.getElementById('left'));
     renderRight(document.getElementById('right'));
+    renderBanner();
+  }
+
+  // Phone banner: the current step with previous and next, so the flow can be walked without opening a panel.
+  function renderBanner() {
+    const s = steps[idx];
+    app.setBanner(h('div', { class: 'mb-flow' },
+      h('button', { class: 'mb-arrow', 'aria-label': 'Previous part', disabled: idx === 0, onclick: () => goto(idx - 1) }, '\u2039'),
+      h('button', { class: 'mb-main', onclick: () => app.mobile?.open.details('peek') },
+        h('span', { class: 'mb-kicker mono' }, `${flow.name.toUpperCase()}  ${idx + 1} / ${steps.length}`),
+        h('span', { class: 'mb-title' }, app.partById(s.step.part)?.name ?? s.step.part),
+        h('span', { class: 'mb-text' }, s.step.text)),
+      h('button', { class: 'mb-arrow', 'aria-label': 'Next part', disabled: idx >= steps.length - 1, onclick: () => goto(idx + 1) }, '\u203a')));
   }
 
   function renderLeft(el) {
@@ -89,7 +102,7 @@ export function createFlowMode(app) {
   return {
     renderLeft, renderRight,
     enter() { if (!flow) load('air'); else load(flow.id); },
-    exit() { arrows.clear(); label.visible = false; app.view.focus(null); },
+    exit() { arrows.clear(); label.visible = false; app.view.focus(null); app.setBanner(null); },
     onPick(id) {
       if (!id) return;
       const gi = steps.findIndex((s) => app.resolve(s.step.part) === app.resolve(id));
