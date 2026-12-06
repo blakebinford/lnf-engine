@@ -238,6 +238,7 @@ select { border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; ba
   position: absolute; top: 60px; right: 16px; width: 230px; background: rgba(255,255,255,0.94);
   border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; font-size: 13px;
 }
+#stroke-panel .sp-trans { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e6e8eb; }
 #stroke-panel .sp-head { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
 #stroke-panel .sp-row { display: grid; grid-template-columns: 46px 96px 1fr; align-items: center; gap: 6px; padding: 2px 0; }
 #stroke-panel .sp-bar { height: 4px; background: var(--line-2); border-radius: 2px; overflow: hidden; }

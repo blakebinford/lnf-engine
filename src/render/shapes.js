@@ -13,7 +13,7 @@ const V = (a) => new THREE.Vector3(a[0], a[1], a[2]);
 const TONES = {
   metal: '#c6cbd1', steel: '#8b939c', dark: '#3b4046', black: '#1f2226', rubber: '#26292d',
   ceramic: '#f1eee6', copper: '#b8733a', brass: '#c9a24a', red: '#c62f2b', yellow: '#e8c21c',
-  white: '#f7f7f5', orange: '#e2741d', blue: '#2f6fd6', glass: '#d6e6ec',
+  white: '#f7f7f5', orange: '#e2741d', blue: '#2f6fd6', glass: '#d6e6ec', cut: '#b8433a',
 };
 let MAIN = new THREE.Color('#9aa3ad');
 export function setMainColor(c) { MAIN = new THREE.Color(c); }
@@ -996,6 +996,165 @@ B.turbineHousing = () => {
 const facing = (g, dir) => g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), V(dir ?? [0, 0, 1]).normalize()));
 B.ring = (s) => facing(new THREE.TorusGeometry(s.R, s.r ?? 1.8, 6, s.seg ?? 28), s.dir);           // hose clamp band or bead
 B.disc = (s) => facing(new THREE.CylinderGeometry(s.r, s.r, s.h, s.seg ?? 24).rotateX(Math.PI / 2), s.dir); // spigot, flange, fitting
+
+// ---- Drivetrain -------------------------------------------------------------------------------------------------
+// Everything here is built along +Z (the shaft axis) and centered on it. Gears carry their real tooth counts.
+const TAU = Math.PI * 2;
+// Tooth outline around a circle: n teeth between root radius r0 and tip radius r1 (inward teeth when r1 < r0).
+function toothPts(n, r0, r1, phase = 0) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = phase + (i / n) * TAU, s = TAU / n;
+    for (const [f, r] of [[0, r0], [0.18, r0], [0.32, r1], [0.68, r1], [0.82, r0]]) pts.push(new THREE.Vector2(r * Math.cos(a + f * s), r * Math.sin(a + f * s)));
+  }
+  return pts;
+}
+function circlePts(r, n = 48) { return Array.from({ length: n }, (_, i) => new THREE.Vector2(r * Math.cos((i / n) * TAU), r * Math.sin((i / n) * TAU))); }
+function extrudeZ(shape, w) { const g = new THREE.ExtrudeGeometry(shape, { depth: w, bevelEnabled: false, curveSegments: 6 }); g.translate(0, 0, -w / 2); return g; }
+// External spur gear. s.r = pitch radius, s.teeth, s.w = face width, s.bore, optional s.hub {r, w}.
+B.gear = (s) => {
+  const m = (2 * s.r) / s.teeth;                       // module
+  const shape = new THREE.Shape(toothPts(s.teeth, s.r - 1.25 * m, s.r + m, s.phase ?? 0));
+  if (s.bore) shape.holes.push(new THREE.Path(circlePts(s.bore, 24).reverse()));
+  const p = [T(extrudeZ(shape, s.w), s.tone ?? 'metal')];
+  if (s.hub) p.push(T(B.cyl({ r: s.hub.r, h: s.hub.w, axis: 'z', seg: 24 }), s.tone ?? 'metal'));
+  return M(p);
+};
+// Internal (ring) gear: teeth inward, plain outer rim.
+B.ringGear = (s) => {
+  const m = (2 * s.r) / s.teeth;
+  const shape = new THREE.Shape(circlePts(s.outer ?? s.r + 3 * m, 64));
+  shape.holes.push(new THREE.Path(toothPts(s.teeth, s.r + 1.25 * m, s.r - m).reverse()));
+  return T(extrudeZ(shape, s.w), s.tone ?? 'metal');
+};
+// Planet carrier: two plates joined by bridges, with a pin for each pinion. s.orbit, s.n, s.pinR, s.w, s.rIn, s.rOut.
+B.carrier = (s) => {
+  const p = [];
+  for (const z of [-s.w / 2, s.w / 2]) p.push(T(at(new THREE.CylinderGeometry(s.rOut, s.rOut, 4, 32).rotateX(Math.PI / 2), 0, 0, z), s.tone ?? 'steel'));
+  for (let i = 0; i < s.n; i++) {
+    const a = ((i + 0.5) / s.n) * TAU;
+    p.push(T(at(new THREE.BoxGeometry(10, 10, s.w), s.orbit * Math.cos(a), s.orbit * Math.sin(a), 0), s.tone ?? 'steel'));
+    const b = (i / s.n) * TAU + (s.pinPhase ?? 0);
+    p.push(T(at(new THREE.CylinderGeometry(s.pinR, s.pinR, s.w + 6, 10).rotateX(Math.PI / 2), s.orbit * Math.cos(b), s.orbit * Math.sin(b), 0), 'metal'));
+  }
+  if (s.hub) p.push(T(B.cyl({ r: s.hub.r, h: s.hub.w, axis: 'z', seg: 20 }).translate(0, 0, s.hub.z ?? 0), s.tone ?? 'steel'));
+  return M(p);
+};
+// Clutch plates: alternating steels (outer tabs) and frictions (inner teeth). phase 0 = steels, 1 = frictions.
+B.clutchPlates = (s) => {
+  const p = [], n = s.n ?? 4, t = s.t ?? 2.2, gap = s.gap ?? 1.2;
+  const pitch = 2 * (t + gap);
+  for (let i = 0; i < n; i++) {
+    const z = -((n - 1) * pitch) / 2 + i * pitch + (s.phase ? pitch / 2 : 0);
+    const ring = new THREE.Shape(circlePts(s.phase ? s.rOut - 4 : s.rOut, 48));
+    ring.holes.push(new THREE.Path(circlePts(s.phase ? s.rIn : s.rIn + 4, 48).reverse()));
+    p.push(T(extrudeZ(ring, t).translate(0, 0, z), s.phase ? 'copper' : 'metal'));
+    for (let k = 0; k < 12; k++) {                                   // spline tabs
+      const a = (k / 12) * TAU, r = s.phase ? s.rIn - 1.5 : s.rOut + 1.5;
+      p.push(T(at(new THREE.BoxGeometry(3, 5, t), r * Math.cos(a), r * Math.sin(a), z).rotateZ(0), s.phase ? 'copper' : 'metal'));
+    }
+  }
+  return M(p);
+};
+// Drum or hub: a thin shell of revolution from z0 to z1 at radius r with an optional closed end (web to rIn).
+B.drum = (s) => {
+  const t = s.t ?? 3, pts = [];
+  if (s.web === 'front') pts.push([s.rIn, s.z0], [s.r, s.z0], [s.r, s.z1], [s.r - t, s.z1], [s.r - t, s.z0 + t], [s.rIn, s.z0 + t]);
+  else if (s.web === 'rear') pts.push([s.r - t, s.z0], [s.r, s.z0], [s.r, s.z1], [s.rIn, s.z1], [s.rIn, s.z1 - t], [s.r - t, s.z1 - t]);
+  else pts.push([s.r - t, s.z0], [s.r, s.z0], [s.r, s.z1], [s.r - t, s.z1]);
+  pts.push(pts[0]);
+  const g = latheZ(pts, s.seg ?? 40);
+  if (s.splines) for (let k = 0; k < s.splines; k++) { const a = (k / s.splines) * TAU; g.userData.x = 0; }
+  return T(g, s.tone ?? 'steel');
+};
+const latheZ = (pts, seg = 32, phiStart = 0, phiLen = TAU) => new THREE.LatheGeometry(pts.map((q) => new THREE.Vector2(q[0], q[1])), seg, phiStart, phiLen).rotateX(Math.PI / 2);
+// Sprag (one-way clutch): inner and outer race with tilted sprags between.
+B.sprag = (s) => {
+  const p = [T(latheZ([[s.rIn - 4, -s.w / 2], [s.rIn, -s.w / 2], [s.rIn, s.w / 2], [s.rIn - 4, s.w / 2], [s.rIn - 4, -s.w / 2]], 32), 'metal'),
+    T(latheZ([[s.rOut, -s.w / 2], [s.rOut + 4, -s.w / 2], [s.rOut + 4, s.w / 2], [s.rOut, s.w / 2], [s.rOut, -s.w / 2]], 32), 'metal')];
+  const n = s.n ?? 18, rm = (s.rIn + s.rOut) / 2;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU;
+    const b = new THREE.BoxGeometry(3, (s.rOut - s.rIn) * 1.05, s.w * 0.8).rotateZ(0.35).translate(0, rm, 0).rotateZ(a);
+    p.push(T(b, 'steel'));
+  }
+  return M(p);
+};
+// Cutaway shell of revolution: lathe of a closed outline with a wedge removed, and flat cut faces where it was sawn.
+// s.pts = closed outline [[r, z]...]; s.cut = [fromDeg, toDeg] removed (0 = down, 90 = +X, 180 = up, 270 = -X).
+B.cutLathe = (s) => {
+  const [c0, c1] = s.cut ?? [90, 180];
+  const start = c1 * D2R, len = TAU - (c1 - c0) * D2R;
+  const p = [T(latheZ(s.pts, s.seg ?? 48, start, len), s.tone ?? 'main')];
+  const shape = new THREE.Shape(s.pts.map((q) => new THREE.Vector2(q[0], q[1])));
+  for (const phi of [c0 * D2R, c1 * D2R]) {
+    const g = new THREE.ShapeGeometry(shape);
+    // lathe point (r, z) at angle phi sits at (r sin phi, z, r cos phi) before latheZ's rotateX
+    const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(Math.sin(phi), 0, Math.cos(phi)), new THREE.Vector3(0, 1, 0), new THREE.Vector3(Math.cos(phi), 0, -Math.sin(phi)));
+    g.applyMatrix4(m).rotateX(Math.PI / 2);
+    p.push(T(g, s.capTone ?? 'cut'));
+  }
+  return M(p);
+};
+// Torque converter half (impeller or turbine): a half torus shell with radial vanes.
+B.converterHalf = (s) => {
+  const R = s.R, r = s.r, dir = s.side === 'turbine' ? -1 : 1, n = s.vanes ?? 28, p = [], th = s.t ?? 2.5;
+  const outer = [], inner = [];
+  for (let i = 0; i <= 18; i++) { const a = (i / 18) * Math.PI; outer.push([R - r * Math.cos(a), dir * r * Math.sin(a)]); inner.push([R - (r - th) * Math.cos(a), dir * (r - th) * Math.sin(a)]); }
+  const outline = [...outer, ...inner.reverse(), outer[0]];
+  p.push(T(latheZ(outline, 40, s.phi0 ?? 0, s.phiLen ?? TAU), s.tone ?? 'steel'));
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU;
+    const vane = new THREE.BoxGeometry(1.2, 2 * r * 0.78, r * 0.85).translate(0, R, dir * r * 0.45).rotateZ(a);
+    p.push(T(vane, s.vaneTone ?? 'metal'));
+  }
+  return M(p);
+};
+// Stator: hub, one-way clutch race and angled vanes in the inner part of the torus.
+B.stator = (s) => {
+  const p = [T(latheZ([[s.rIn, -10], [s.rHub, -10], [s.rHub, 10], [s.rIn, 10], [s.rIn, -10]], 28), 'steel')];
+  for (let i = 0; i < (s.n ?? 16); i++) {
+    const v = new THREE.BoxGeometry(1.4, s.rOut - s.rHub, 14).rotateY(0.6).translate(0, (s.rOut + s.rHub) / 2, 0).rotateZ((i / (s.n ?? 16)) * TAU);
+    p.push(T(v, 'metal'));
+  }
+  return M(p);
+};
+// Spiral-bevel style ring gear (differential) facing +Z, and the matching pinion along +Z.
+B.bevelRing = (s) => {
+  const p = [T(latheZ([[s.rIn, 0], [s.r + 4, 0], [s.r + 4, s.w * 0.4], [s.r - s.w * 0.5, s.w], [s.rIn, s.w], [s.rIn, 0]], 48), s.tone ?? 'metal')];
+  for (let i = 0; i < s.teeth; i++) {
+    const a = (i / s.teeth) * TAU;
+    const tooth = new THREE.BoxGeometry(2.2, s.w * 0.9, s.w * 0.55).rotateX(-0.75).translate(0, s.r - s.w * 0.3, s.w * 0.72).rotateZ(a + 0.25 * 0);
+    tooth.rotateZ(0);
+    p.push(T(tooth, s.tone ?? 'metal'));
+  }
+  return M(p);
+};
+B.bevelPinion = (s) => {
+  const p = [T(latheZ([[0, 0], [s.r, 0], [s.r * 0.55, s.len], [0, s.len], [0, 0]], 24), s.tone ?? 'metal')];
+  for (let i = 0; i < s.teeth; i++) {
+    const a = (i / s.teeth) * TAU;
+    p.push(T(new THREE.BoxGeometry(2, s.r * 0.35, s.len * 0.95).rotateX(Math.atan2(s.r * 0.45, s.len)).translate(0, s.r * 0.78, s.len / 2).rotateZ(a), s.tone ?? 'metal'));
+  }
+  if (s.shaft) p.push(T(B.cyl({ r: s.shaft.r, h: s.shaft.len, axis: 'z', seg: 16 }).translate(0, 0, -s.shaft.len / 2), 'steel'));
+  return M(p);
+};
+// Universal joint: two yokes and the cross. Yoke ears on +Z side at angle 0, mating yoke at 90 degrees.
+B.ujoint = (s) => {
+  const r = s.r ?? 22, p = [];
+  for (const [z, ang] of [[-1, 0], [1, Math.PI / 2]]) {
+    for (const sgn of [-1, 1]) p.push(T(at(new THREE.BoxGeometry(8, 14, r * 1.1), sgn * r * 0.9, 0, z * r * 0.35).rotateZ(ang), 'steel'));
+    p.push(T(B.cyl({ r: r * 0.95, h: 8, axis: 'z', seg: 20 }).translate(0, 0, z * r * 0.95), 'steel'));
+  }
+  p.push(T(B.cyl({ r: 5, h: r * 2, axis: 'x', seg: 10 }), 'metal'), T(B.cyl({ r: 5, h: r * 2, axis: 'y', seg: 10 }), 'metal'));
+  return M(p);
+};
+// Rubber boot with convolutions between r0 at z0 and r1 at z1.
+B.boot = (s) => {
+  const pts = [], n = s.folds ?? 6;
+  for (let i = 0; i <= n * 4; i++) { const t = i / (n * 4); const r = s.r0 + (s.r1 - s.r0) * t + (i % 4 === 2 ? 5 : 0); pts.push([r, s.z0 + (s.z1 - s.z0) * t]); }
+  return T(latheZ(pts, 24), 'rubber');
+};
 
 // Composite: list of {shape, at, rot}.
 B.group = (s, tone) => mergeGeometries(s.items.map((it) => build(it, it.tone ?? tone)));

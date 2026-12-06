@@ -212,6 +212,8 @@ runBtn.addEventListener('click', () => {
   runBtn.classList.toggle('primary', running.running);
 });
 document.getElementById('run-step').addEventListener('click', () => running.step(10));
+const gearSel = document.getElementById('run-gear');
+gearSel.addEventListener('change', () => running.setGear(gearSel.value));
 
 // ---- LiDAR scan overlay
 setupScanOverlay(app, document.getElementById('scan-toggle'));

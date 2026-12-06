@@ -11,6 +11,7 @@ export const SYSTEMS = [
   { id: 'lubrication', name: 'Lubrication', color: '#8a6a3a' },
   { id: 'accessories', name: 'Accessories', color: '#4f63b0' },
   { id: 'electrical', name: 'Electrical', color: '#d9b526' },
+  { id: 'drivetrain', name: 'Transmission and driveline', color: '#7d6a9e' },
   { id: 'context', name: 'Car body (ghost)', color: '#9aa3ad' },
 ];
 

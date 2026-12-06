@@ -77,6 +77,11 @@
         <input id="run-speed" type="range" min="1" max="100" value="12" />
         <span id="run-rpm" class="mono val">10 rpm</span>
         <button id="run-step" class="btn ghost" title="Advance 10 crank degrees">+10&deg;</button>
+        <label class="lbl" for="run-gear">Gear</label>
+        <select id="run-gear" title="Transmission range for the running drivetrain">
+          <option value="P">P</option><option value="R">R</option><option value="N">N</option>
+          <option value="1" selected>1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">4th</option><option value="5">5th</option>
+        </select>
       </div>
       <div class="ctl">
         <label class="lbl"><input id="scan-toggle" type="checkbox" /> LiDAR scan</label>

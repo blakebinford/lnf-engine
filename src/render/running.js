@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { ENGINE, CYL_Z, PIN_PHASE, pistonPinY, valveLift, strokeOf } from '../data/engine.js';
 import { instanceMatrix } from './partsView.js';
+import { solveRange, pinionRel, mphAt, TRANS } from '../data/drivetrain.js';
 
 const D2R = Math.PI / 180;
 const Z = new THREE.Vector3(0, 0, 1);
@@ -45,8 +46,17 @@ export class Running {
     }
     const T = ENGINE.valveTilt * D2R;
     this.dir = { intake: new THREE.Vector3(-Math.sin(T), Math.cos(T), 0), exhaust: new THREE.Vector3(Math.sin(T), Math.cos(T), 0) };
+    // Drivetrain: every rotating member turns at its solved speed for the selected range.
+    this.gear = '1';
+    this.drive = solveRange(this.gear);
+    this.pinionSets = [];
+    for (const e of view.entries.values()) {
+      if (e.part.anim?.type === 'pinions') this.pinionSets.push({ e, base: e.part.instances.map((i) => instanceMatrix(i)) });
+    }
     app.ctx.onTick((dt) => this.tick(dt));
   }
+
+  setGear(g) { this.gear = g; this.drive = solveRange(g); this.apply(); }
 
   setRunning(on) {
     this.running = on;
@@ -96,6 +106,19 @@ export class Running {
         const th = (a + PIN_PHASE[an.cyl]) * D2R;
         e.animPos.y = pistonPinY(a, PIN_PHASE[an.cyl]) - this.basePinY[an.cyl];
         e.animQuat.setFromAxisAngle(Z, Math.asin((-ENGINE.throw * Math.sin(th)) / ENGINE.rodLength));
+      } else if (an.type === 'drive') {
+        // a member of the drivetrain: crank angle times its speed for the selected range (and a fixed ratio after the gearbox)
+        const ang = resetPose ? 0 : a * D2R * (this.drive.w[an.member] ?? 0) * (an.k ?? 1);
+        if (e.spinner) e.spinner.quaternion.setFromAxisAngle(Z, ang);
+        else e.animQuat.setFromAxisAngle(Z, ang);
+      } else if (an.type === 'clutch') {
+        // plates on member a (the part) and member b (its spinner); lit when applied in this range
+        const wa = this.drive.w[an.a] ?? 0, wb = this.drive.w[an.b] ?? 0;
+        e.animQuat.setFromAxisAngle(Z, resetPose ? 0 : a * D2R * wa);
+        if (e.spinner) e.spinner.quaternion.setFromAxisAngle(Z, resetPose ? 0 : a * D2R * (wb - wa));
+        this.applyGlow(e, this.active && this.drive.applied.includes(an.element));
+      } else if (an.type === 'pawl') {
+        e.animQuat.setFromAxisAngle(Z, (this.gear === 'P' ? 0 : an.open ?? 12) * D2R);
       } else if (an.type === 'hpfpLifter') {
         const psi = (a / 2) * D2R;
         const r = 16 + 5 * Math.cos((3 * -psi) / 2) ** 2;
@@ -139,6 +162,15 @@ export class Running {
       const back = new THREE.Matrix4().makeTranslation(-px, -py, 0);
       return m.copy(t).multiply(r).multiply(back).multiply(b.m);
     });
+    // Planet pinions: ride around with their carrier and spin on their own pins.
+    for (const ps of this.pinionSets) {
+      const an = ps.e.part.anim;
+      const wc = this.drive.w[an.carrier] ?? 0, wr = pinionRel(this.drive.w, an.mesh);
+      const tc = resetPose ? 0 : a * D2R * wc, tr = resetPose ? 0 : a * D2R * wr;
+      const rc = new THREE.Matrix4().makeRotationZ(tc), rr = new THREE.Matrix4().makeRotationZ(tr);
+      ps.base.forEach((b, i) => ps.e.mesh.setMatrixAt(i, m.copy(rc).multiply(b).multiply(rr)));
+      ps.e.mesh.instanceMatrix.needsUpdate = true;
+    }
     // Ignition and injection flashes, stroke labels.
     const rows = [];
     for (const n of [1, 2, 3, 4]) {
@@ -155,7 +187,17 @@ export class Running {
       rows.push(`<div class="sp-row"><span class="mono">Cyl ${n}</span><span class="stroke-${st}">${STROKE_NAMES[st]}</span><span class="sp-bar"><i style="width:${((cycle % 180) / 180 * 100).toFixed(0)}%"></i></span></div>`);
     }
     const crank = ((a % 720) + 720) % 720;
-    this.panel.innerHTML = `<div class="sp-head"><span>Crank ${Math.floor(crank % 360)}&deg;</span><span class="muted">cam ${Math.floor((crank / 2) % 360)}&deg;</span></div>${rows.join('')}<div class="sp-foot muted">Firing order 1-3-4-2. Cams turn at half crank speed.</div>`;
+    const d = this.drive, rangeName = { P: 'Park', R: 'Reverse', N: 'Neutral' }[d.range] ?? `${d.range}${['st', 'nd', 'rd', 'th', 'th'][Number(d.range) - 1]} gear`;
+    const ratio = TRANS.ratios?.[d.range] ?? (d.ratio ? Math.abs(d.ratio) : null);
+    const applied = d.applied.length ? d.applied.join(', ') : 'nothing applied';
+    const mph = Math.abs(mphAt(d.range, 2000));
+    this.panel.innerHTML = `<div class="sp-head"><span>Crank ${Math.floor(crank % 360)}&deg;</span><span class="muted">cam ${Math.floor((crank / 2) % 360)}&deg;</span></div>${rows.join('')}<div class="sp-foot muted">Firing order 1-3-4-2. Cams turn at half crank speed.</div>`
+      + `<div class="sp-trans"><div class="sp-head"><span>${rangeName}</span><span class="muted">${ratio ? `${ratio.toFixed(2)} : 1` : ''}</span></div><div class="small">Applied: ${applied}</div>${mph ? `<div class="small muted">At 2,000 engine rpm: ${mph.toFixed(0)} mph${d.range === 'R' ? ' backward' : ''}</div>` : ''}</div>`;
+  }
+
+  applyGlow(e, on) {
+    if (this.app.view.selected === e.part.id) return;
+    for (const mt of [e.mat, e.spinMat].filter(Boolean)) { mt.emissive.set(on ? '#ff8a00' : 0x000000); mt.emissiveIntensity = on ? 0.55 : 0; }
   }
 
   flash(id, color) {
