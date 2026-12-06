@@ -534,7 +534,7 @@ B.alternator = (s) => {
     const g = boxAt(4, 10, 3, 0, r * 0.62, 0); g.rotateZ((i / 16) * Math.PI * 2); g.translate(0, 0, -61);
     p.push(T(g, 'dark'));
   }
-  p.push(B.pulley({ r: s.pulley ?? 30, w: 24 }).translate(0, 0, s.pulleyZ ?? -84));
+  if (s.pulley !== false) p.push(B.pulley({ r: s.pulley ?? 30, w: 24 }).translate(0, 0, s.pulleyZ ?? -84));
   p.push(T(boxAt(22, 30, 30, 0, r + 6, -20), 'mainDark'));                                            // mounting ears
   p.push(T(boxAt(22, 30, 30, 0, -r - 6, -20), 'mainDark'));
   p.push(T(at(cylY(4, 16, 10), 0, 0, 0).rotateX(Math.PI / 2).translate(r * 0.45, r * 0.2, 66), 'brass')); // B+ stud
@@ -565,8 +565,10 @@ B.acCompressor = (s) => {
   for (let y = -64; y < 60; y += 12) body.push([60, y], [60, y + 8], [57, y + 10]);
   body.push([56, 72], [0, 72]);
   p.push(T(latheY(body, 28).rotateX(Math.PI / 2).translate(0, 0, 20), 'main'));
-  p.push(B.pulley({ r: s.pulley ?? 56, w: 26 }).translate(0, 0, s.pulleyZ ?? -92));
-  p.push(T(at(cylY(46, 4, 28), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -107), 'metal'));      // clutch plate
+  if (s.pulley !== false) {
+    p.push(B.pulley({ r: s.pulley ?? 56, w: 26 }).translate(0, 0, s.pulleyZ ?? -92));
+    p.push(T(at(cylY(46, 4, 28), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, (s.pulleyZ ?? -92) - 15), 'metal')); // clutch plate
+  }
   p.push(T(rboxAt(40, 22, 44, 4, 0, 64, 30), 'metal'));                                             // line manifold
   p.push(T(at(cylY(9, 26, 12), 0, 82, 18), 'metal'));
   p.push(T(at(cylY(7, 26, 12), 0, 82, 44), 'metal'));
@@ -580,7 +582,7 @@ B.psPump = (s) => {
   const p = [];
   p.push(T(at(cylY(46, 100, 22), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, 10), 'main'));
   p.push(T(rboxAt(60, 40, 50, 6, 0, 40, 30), 'mainDark'));
-  p.push(B.pulley({ r: s.pulley ?? 60, w: 18, ribs: 4 }).translate(0, 0, s.pulleyZ ?? -74));
+  if (s.pulley !== false) p.push(B.pulley({ r: s.pulley ?? 60, w: 18, ribs: 4 }).translate(0, 0, s.pulleyZ ?? -74));
   p.push(T(at(cylY(8, 28, 12), 18, 68, 30), 'metal'));
   p.push(T(at(cylY(6, 24, 12), 0, 0, 0).rotateZ(Math.PI / 2).translate(-40, 40, 40), 'metal'));
   return M(p);
@@ -596,41 +598,6 @@ B.balancer = () => {
   p.push(B.pulley({ r: 76, w: 14, ribs: 4, tone: 'mainDark' }).translate(0, 0, 8));                 // PS belt groove
   p.push(T(at(hexY(14, 10), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -26), 'metal'));          // bolt
   p.push(T(boxAt(4, 10, 2, 0, 74, -21), 'white'));                                                   // timing mark
-  return M(p);
-};
-
-// Turbo compressor along Z: volute (snail) housing, inlet with visible wheel blades at -Z, outlet pipe.
-B.turboCompressor = () => {
-  const p = [];
-  p.push(T(new THREE.TorusGeometry(44, 20, 12, 40, Math.PI * 1.8), 'main'));
-  p.push(T(at(cylY(52, 12, 32), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, 14), 'metal'));       // back plate
-  p.push(T(at(cylY(40, 28, 32), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -4), 'main'));
-  p.push(T(latheY([[30, 0], [34, 0], [36, 30], [33, 34], [29, 34], [29, 4]], 28).rotateX(-Math.PI / 2).translate(0, 0, -18), 'mainLight')); // inlet bell
-  p.push(T(latheY([[0, 0], [9, 0], [4, 18], [0, 22]], 14).rotateX(-Math.PI / 2).translate(0, 0, -18), 'metal')); // wheel nose
-  for (let i = 0; i < 8; i++) {
-    const b = boxAt(1.5, 22, 18, 0, 14, 0); b.rotateZ((i / 8) * Math.PI * 2); b.translate(0, 0, -28);
-    p.push(T(b, 'metal'));
-  }
-  // tangential outlet
-  const c = new THREE.CatmullRomCurve3([new THREE.Vector3(44, 8, 0), new THREE.Vector3(62, 26, -12), new THREE.Vector3(72, 32, -46), new THREE.Vector3(72, 32, -72)]);
-  p.push(T(new THREE.TubeGeometry(c, 16, 22, 14, false), 'main'));
-  p.push(T(new THREE.TorusGeometry(23.5, 2, 6, 20).translate(72, 32, -70), 'metal'));
-  return M(p);
-};
-
-// Turbo turbine along Z: volute housing, center housing with oil and coolant ports, outlet flange at +Z.
-B.turboTurbine = () => {
-  const p = [];
-  p.push(T(new THREE.TorusGeometry(46, 24, 12, 40, Math.PI * 1.75).rotateZ(Math.PI), 'main'));
-  p.push(T(at(cylY(44, 34, 32), 0, 0, 0).rotateX(Math.PI / 2), 'mainDark'));
-  p.push(T(at(cylY(30, 34, 24), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -44), 'steel'));       // center housing
-  p.push(T(at(cylY(5, 16, 10), 0, 36, -44), 'brass'));                                                 // oil feed port
-  p.push(T(at(cylY(8, 16, 10), 0, -36, -44), 'steel'));                                                // oil drain
-  p.push(T(at(cylY(4, 14, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate(-34, 10, -44), 'brass'));      // coolant ports
-  p.push(T(at(cylY(4, 14, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate(-34, -10, -44), 'brass'));
-  p.push(T(rboxAt(72, 72, 12, 6, 0, -14, 34), 'metal'));                                               // outlet flange
-  p.push(...boltCircle(4, 34, 4.5, 6, 42).map((g) => g.translate(0, -14, 0)));
-  p.push(T(at(cylY(12, 20, 12), 0, 0, 0).rotateZ(Math.PI / 2).translate(48, 20, 10), 'mainDark'));    // wastegate arm boss
   return M(p);
 };
 
@@ -780,6 +747,172 @@ function clampsFor(curve, r, tone = 'metal') {
 }
 export { clampsFor };
 
+
+// ---- Sweeps and turbo internals -------------------------------------------------------
+// Tube along points with a radius per point (for volutes whose passage grows), optional end caps.
+function sweep(points, radii, radial = 16, caps = true) {
+  const n = points.length;
+  const tan = points.map((p, i) => points[Math.min(n - 1, i + 1)].clone().sub(points[Math.max(0, i - 1)]).normalize());
+  let nor = Math.abs(tan[0].z) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
+  nor.sub(tan[0].clone().multiplyScalar(nor.dot(tan[0]))).normalize();
+  const pos = [];
+  const idx = [];
+  for (let i = 0; i < n; i++) {
+    if (i > 0) { const q = new THREE.Quaternion().setFromUnitVectors(tan[i - 1], tan[i]); nor.applyQuaternion(q).normalize(); }
+    const bin = new THREE.Vector3().crossVectors(tan[i], nor).normalize();
+    for (let j = 0; j <= radial; j++) {
+      const a = (j / radial) * Math.PI * 2;
+      const v = nor.clone().multiplyScalar(Math.cos(a)).addScaledVector(bin, Math.sin(a));
+      pos.push(points[i].x + v.x * radii[i], points[i].y + v.y * radii[i], points[i].z + v.z * radii[i]);
+    }
+  }
+  const R = radial + 1;
+  for (let i = 0; i < n - 1; i++) for (let j = 0; j < radial; j++) {
+    const a = i * R + j, b = (i + 1) * R + j;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  if (caps) for (const [i, flip] of [[0, true], [n - 1, false]]) {
+    const c = pos.length / 3;
+    pos.push(points[i].x, points[i].y, points[i].z);
+    for (let j = 0; j < radial; j++) {
+      const a = i * R + j;
+      if (flip) idx.push(c, a + 1, a); else idx.push(c, a, a + 1);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+// Spiral volute in the XY plane: centerline radius R0->R1, passage radius r0->r1, from angle a0 (deg)
+// through `arc` degrees (dir 1 = counterclockwise, -1 = clockwise), at height z.
+function volute({ R0, R1, r0, r1, a0, arc, dir = 1, z = 0, steps = 48 }) {
+  const pts = [], rad = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const a = (a0 + dir * arc * t) * D2R;
+    const R = R0 + (R1 - R0) * t;
+    pts.push(new THREE.Vector3(R * Math.cos(a), R * Math.sin(a), z));
+    rad.push(r0 + (r1 - r0) * t);
+  }
+  return { geo: sweep(pts, rad, 18, true), end: pts[pts.length - 1], start: pts[0] };
+}
+
+// Thin blade sheet from a point function P(u, v) (u along the flow, v hub to tip), both faces lit.
+function bladeSheet(P, nu = 12, nv = 5, thick = 0.9) {
+  const pos = [], idx = [];
+  for (const side of [-1, 1]) {
+    const base = pos.length / 3;
+    for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
+      const p = P(i / nu, j / nv, side * thick);
+      pos.push(p.x, p.y, p.z);
+    }
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+      const a = base + i * (nv + 1) + j, b = a + nv + 1;
+      if (side > 0) idx.push(a, b, a + 1, b, b + 1, a + 1); else idx.push(a, a + 1, b, b, a + 1, b + 1);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+const polar = (r, th, z, dt) => new THREE.Vector3(r * Math.cos(th + dt / Math.max(r, 1)), r * Math.sin(th + dt / Math.max(r, 1)), z);
+
+// Compressor wheel (spins): hub plus 6 full blades and 6 splitter blades, air enters at -Z and leaves radially.
+B.compressorWheel = () => {
+  const p = [];
+  p.push(T(latheY([[0, -26], [5, -26], [8, -22], [10, -16], [15, -9], [24, -4], [38, 0], [43, 2], [43, 6], [0, 6]], 28).rotateX(Math.PI / 2), 'metal'));
+  p.push(T(at(hexY(6, 6), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -29), 'steel'));
+  for (let k = 0; k < 12; k++) {
+    const th0 = (k / 12) * Math.PI * 2;
+    const u0 = k % 2 ? 0.38 : 0;
+    p.push(T(bladeSheet((u, v, dt) => {
+      const uu = u0 + (1 - u0) * u;
+      const rh = 8 + 34 * uu * uu, zh = -24 + 26 * uu;
+      const rs = 29 + 15 * uu * uu, zs = -24 + 22 * uu;
+      const th = th0 + 0.9 * (1 - uu) ** 2 * (0.45 + 0.55 * v) - 0.35 * uu ** 3;
+      return polar(rh + (rs - rh) * v, th, zh + (zs - zh) * v, dt);
+    }, 12, 4), 'metal'));
+  }
+  return M(p);
+};
+
+// Turbine wheel (spins) with the shaft and floating bearings: exhaust enters radially, leaves toward +Z.
+B.turbineWheel = (s) => {
+  const p = [];
+  p.push(T(latheY([[0, -8], [33, -8], [36, -5], [31, 2], [17, 10], [10, 19], [7, 24], [0, 24]], 28).rotateX(Math.PI / 2), 'steel'));
+  for (let k = 0; k < 11; k++) {
+    const th0 = (k / 11) * Math.PI * 2;
+    p.push(T(bladeSheet((u, v, dt) => {
+      const rh = 36 - 27 * u ** 0.8, zh = -4 + 24 * u ** 1.4;
+      const rs = 38 - 7 * u * u, zs = 3 + 19 * u;
+      const th = th0 - 0.75 * u * u * (0.4 + 0.6 * v);
+      return polar(rh + (rs - rh) * v, th, zh + (zs - zh) * v, dt);
+    }, 12, 4, 1.1), 'steel'));
+  }
+  const L = s.shaft ?? 112;
+  p.push(T(at(cylY(4, L, 12), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, -L / 2 - 6), 'metal'));
+  for (const z of [-58, -38]) p.push(T(latheY([[4, -5], [9, -5], [9, 5], [4, 5]], 16).rotateX(Math.PI / 2).translate(0, 0, z), 'brass'));
+  p.push(T(latheY([[4, -2], [14, -2], [14, 2], [4, 2]], 16).rotateX(Math.PI / 2).translate(0, 0, -48), 'brass')); // thrust collar
+  return M(p);
+};
+
+// Compressor housing (still): growing scroll, shroud and inlet bore, diffuser walls, back plate, outlet to the charge pipe.
+// The shaft turns counterclockwise seen from the turbine end (+Z), so both scrolls wrap that way.
+B.compressorHousing = () => {
+  const p = [];
+  p.push(T(volute({ R0: 56, R1: 62, r0: 7, r1: 17, a0: 20, arc: 340, dir: 1, z: -2 }).geo, 'main'));
+  // outlet: leaves the scroll end tangentially, then turns forward to the charge pipe joint at (72, 32, -72)
+  const out = [new THREE.Vector3(62, -6, -2), new THREE.Vector3(64, 12, -2), new THREE.Vector3(69, 28, -14), new THREE.Vector3(72, 32, -40), new THREE.Vector3(72, 32, -72)];
+  p.push(T(sweep(out, [17, 18, 20, 22, 22], 18, true), 'main'));
+  p.push(T(new THREE.TorusGeometry(23.5, 2, 6, 20).translate(72, 32, -66), 'metal'));
+  // shroud and inlet bore (hollow): the inner wall follows the wheel blade tips, flared lip at the front
+  p.push(T(latheY([[30, -54], [30, -22], [37, -10], [46, -4], [50, -1], [57, -1], [57, -8], [45, -18], [37, -30], [37, -50], [40, -54], [38, -57], [31, -57], [30, -54]], 36).rotateX(Math.PI / 2), 'mainLight'));
+  // diffuser wall between the wheel tip and the scroll
+  p.push(T(latheY([[45, -4], [56, -4], [56, -2], [45, -2], [45, -4]], 36).rotateX(Math.PI / 2), 'main'));
+  // back plate (seal plate) and V-band clamp to the center housing
+  p.push(T(latheY([[7, 6], [66, 6], [66, 12], [7, 12], [7, 6]], 40).rotateX(Math.PI / 2), 'metal'));
+  p.push(T(new THREE.TorusGeometry(66, 3, 6, 48).translate(0, 0, 12), 'steel'));
+  return M(p);
+};
+
+// Turbine and center housing (still): twin scrolls with a divider, inlet flange facing up to the manifold,
+// shroud and exducer bore to the outlet flange, wastegate port, flapper and arm, center housing with oil and coolant ports.
+B.turbineHousing = () => {
+  const p = [];
+  // two scrolls (cylinders 1+4 and 2+3) side by side, plus a middle fill so the casting reads as one housing
+  for (const z of [-10, 10]) p.push(T(volute({ R0: 62, R1: 56, r0: 13, r1: 4, a0: 165, arc: 330, dir: 1, z }).geo, 'main'));
+  p.push(T(volute({ R0: 62, R1: 56, r0: 12, r1: 4, a0: 165, arc: 330, dir: 1, z: 0 }).geo, 'main'));
+  p.push(T(latheY([[42, -1.2], [70, -1.2], [70, 1.2], [42, 1.2], [42, -1.2]], 40).rotateX(Math.PI / 2), 'mainDark'));   // scroll divider
+  p.push(T(latheY([[20, -16], [58, -16], [58, -13], [20, -13], [20, -16]], 40).rotateX(Math.PI / 2), 'main'));          // back wall
+  // inlet: exhaust comes down from the manifold flange and enters the scrolls tangentially
+  const inl = [new THREE.Vector3(-54, 64, 0), new THREE.Vector3(-56, 48, 0), new THREE.Vector3(-58, 34, 0), new THREE.Vector3(-60, 16, 0)];
+  p.push(T(sweep(inl, [24, 23, 20, 15], 18, true), 'main'));
+  p.push(T(at(cylY(36, 8, 24), -54, 66, 0), 'metal'));                                                     // inlet flange
+  p.push(T(boxAt(48, 4, 2.4, -54, 71, 0), 'dark'));                                                         // twin-scroll divider at the flange
+  // shroud and exducer bore (hollow), outlet flange with a bore
+  p.push(T(latheY([[37.5, 13], [46, 13], [46, 18], [42, 26], [40, 34], [32.5, 34], [32.5, 22], [35, 18], [37.5, 13]], 36).rotateX(Math.PI / 2), 'main'));
+  const fl = B.extrude({ outline: [[-42, -48], [54, -48], [54, 40], [-42, 40]], circles: [[0, 0, 33], [42, 26, 10]], depth: 10, bevel: 2 });
+  p.push(T(fl.translate(0, 0, 37), 'metal'));
+  for (const [x, y] of [[-34, -40], [46, -40], [-34, 32], [24, 34]]) p.push(T(hexY(4.5, 6).rotateX(Math.PI / 2).translate(x, y, 45), 'metal'));
+  // wastegate port boss, flapper (closed), hinge shaft and outer arm (the actuator rod hooks to the arm)
+  p.push(T(at(cylY(13, 18, 16), 0, 0, 0).rotateX(Math.PI / 2).translate(42, 26, 23), 'main'));
+  p.push(T(at(cylY(11, 2.5, 20), 0, 0, 0).rotateX(Math.PI / 2).translate(42, 26, 33.5), 'steel'));
+  p.push(T(at(cylY(3, 28, 8), 0, 0, 0).rotateZ(Math.PI / 2).translate(60, 26, 33), 'steel'));
+  p.push(T(sweep([new THREE.Vector3(74, 26, 33), new THREE.Vector3(75, 42, 26), new THREE.Vector3(76, 58, 18)], [3, 3, 3], 8, true), 'steel'));
+  // heat shield between turbine and center housing, then the center housing
+  p.push(T(latheY([[10, -24], [44, -24], [44, -21], [10, -21], [10, -24]], 32).rotateX(Math.PI / 2), 'steel'));
+  p.push(T(latheY([[10, -66], [30, -66], [32, -60], [32, -32], [26, -26], [10, -26], [10, -66]], 28).rotateX(Math.PI / 2), 'steel'));
+  p.push(T(at(cylY(6, 16, 12), 0, 37, -46), 'brass'));                                                      // oil feed
+  p.push(T(at(cylY(10, 14, 12), 0, -37, -46), 'steel'));                                                    // oil drain
+  p.push(T(at(cylY(4.5, 16, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate(-36, 10, -46), 'brass'));       // coolant ports
+  p.push(T(at(cylY(4.5, 16, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate(-36, -10, -46), 'brass'));
+  return M(p);
+};
 
 // Composite: list of {shape, at, rot}.
 B.group = (s, tone) => mergeGeometries(s.items.map((it) => build(it, it.tone ?? tone)));

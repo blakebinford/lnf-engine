@@ -36,7 +36,8 @@ export function renderSystems(el, app) {
       h('ul', { class: 'bul small' },
         h('li', {}, 'Drag to orbit, right-drag to pan, scroll to zoom.'),
         h('li', {}, 'Point at a part to see its name. Click it to learn about it. Double-click to zoom to it; everything else turns see-through until you click empty space.'),
-        h('li', {}, 'Hide the side panels with the tabs on the edges, or press [ and ].'),
+        h('li', {}, 'Hide a side panel with the Hide button at its top, or press [ and ]. Bring it back with the tab on the edge of the view.'),
+        h('li', {}, 'Turn on X-ray to see inside see-through parts like the block, head and turbo housings.'),
         h('li', {}, 'Explode, X-ray, Section and Run are in the bottom bar.'),
         h('li', {}, 'Front of the car is the timing-chain end. Driver side is the intake side.'))),
   );

@@ -85,7 +85,11 @@ export class Running {
       e.animPos.set(0, 0, 0);
       e.animQuat.identity();
       if (an.type === 'crank') e.animQuat.setFromAxisAngle(Z, a * D2R);
-      else if (an.type === 'spin') e.animQuat.setFromAxisAngle(Z, a * D2R * an.ratio);
+      else if (an.type === 'spin') {
+        // Parts with a separate spinning piece turn only that piece; the housing stays still.
+        if (e.spinner) e.spinner.quaternion.setFromAxisAngle(Z, a * D2R * an.ratio);
+        else e.animQuat.setFromAxisAngle(Z, a * D2R * an.ratio);
+      }
       else if (an.type === 'cam') e.animQuat.setFromAxisAngle(Z, (a / 2) * D2R);
       else if (an.type === 'piston') e.animPos.y = pistonPinY(a, PIN_PHASE[an.cyl]) - this.basePinY[an.cyl];
       else if (an.type === 'rod') {

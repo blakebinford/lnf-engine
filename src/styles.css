@@ -75,9 +75,21 @@ button, input, select { font: inherit; color: inherit; }
 #search-results .sys { color: var(--ink-3); font-size: 12px; }
 
 /* Side panels */
-#left, #right { overflow: auto; padding: 24px; }
-#left { grid-area: left; border-right: 1px solid var(--line); }
-#right { grid-area: right; border-left: 1px solid var(--line); }
+#left-panel { grid-area: left; border-right: 1px solid var(--line); }
+#right-panel { grid-area: right; border-left: 1px solid var(--line); }
+.side { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.side-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 16px 10px 24px; border-bottom: 1px solid var(--line-2); flex: none;
+}
+#right-panel .side-head { padding: 10px 24px 10px 16px; }
+.side-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); font-weight: 600; }
+.side-hide {
+  border: 1px solid var(--line); background: var(--bg); border-radius: var(--radius); padding: 3px 10px;
+  font-size: 12px; font-weight: 500; color: var(--ink-2); cursor: pointer; white-space: nowrap;
+}
+.side-hide:hover { border-color: var(--ink-3); color: var(--ink); }
+.side-body { overflow: auto; padding: 20px 24px 24px; flex: 1; min-height: 0; }
 h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); font-weight: 600; margin: 0 0 12px; }
 h3 { font-size: 20px; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 4px; line-height: 1.25; }
 h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); font-weight: 600; margin: 24px 0 8px; }
@@ -186,11 +198,15 @@ select { border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; ba
 #app.wide-right { --right-w: 470px; }
 #app.left-collapsed { --left-w: 0px; }
 #app.right-collapsed, #app.wide-right.right-collapsed { --right-w: 0px; }
-#app.left-collapsed #left, #app.right-collapsed #right { padding: 0; overflow: hidden; border: 0; }
+#app.left-collapsed #left-panel, #app.right-collapsed #right-panel { border: 0; }
+#app.left-collapsed #left-panel > *, #app.right-collapsed #right-panel > * { display: none; }
+.edge-toggle { display: none; }
+#app.left-collapsed .edge-toggle.left, #app.right-collapsed .edge-toggle.right { display: block; }
 .edge-toggle {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
-  width: 22px; height: 56px; border: 1px solid var(--line); background: rgba(255,255,255,0.92);
-  color: var(--ink-2); font-size: 18px; line-height: 1; cursor: pointer; padding: 0;
+  width: 30px; height: 84px; border: 1px solid var(--line); background: #fff;
+  color: var(--accent); font-size: 22px; line-height: 1; cursor: pointer; padding: 0;
+  box-shadow: 0 2px 10px rgba(15, 23, 32, 0.10);
 }
 .edge-toggle:hover { color: var(--ink); border-color: var(--ink-3); }
 .edge-toggle.left { left: 0; border-left: 0; border-radius: 0 6px 6px 0; }

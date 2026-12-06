@@ -12,7 +12,7 @@ The file is about 8 MB because the LiDAR scan of our car is built into it.
 
 ## What it does
 
-- **Explore**: orbit (left-drag), pan (right-drag), zoom (scroll). Point at anything to see its name. Hide either side panel with the tabs on the viewport edges (or the [ and ] keys); Full view hides both (\\ key). Click a part for what it does, what feeds it and what it feeds (click those to jump), failure symptoms, GM trouble codes, part number and where its position came from. Double-click a part to zoom to it. Preset views: 3D, Top, Front, Rear, Left, Right.
+- **Explore**: orbit (left-drag), pan (right-drag), zoom (scroll). Point at anything to see its name. Hide either side panel with the Hide button at the top of the panel (or the [ and ] keys) and bring it back with the tab on the viewport edge; Hide panels in the view bar hides both (\\ key). Click a part for what it does, what feeds it and what it feeds (click those to jump), failure symptoms, GM trouble codes, part number and where its position came from. Double-click a part to zoom to it. Preset views: 3D, Top, Front, Rear, Left, Right.
 - **Systems panel**: show, hide or isolate each system.
 - **Search**: type any part name, system, part number or trouble code.
 - **Flow**: air, exhaust, fuel, coolant (main, heater and turbo loops) and oil (bottom end, head, turbo, piston jets), with animated arrows and a Next part button.

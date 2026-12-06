@@ -99,6 +99,19 @@ export class PartsView {
       baseOpacity: mat.opacity, ghost,
       explodeOffset: new THREE.Vector3(), animPos: new THREE.Vector3(), animQuat: new THREE.Quaternion(),
     };
+    // Optional spinning piece (pulley, turbo wheel): its own mesh that turns about the part's local Z axis
+    // while the housing stays still. It keeps its own material so x-ray fades only the housing.
+    if (p.spinShape) {
+      setMainColor(p.color ?? sys?.color ?? '#999999');
+      const sg = build(p.spinShape);
+      e.spinMat = mat.clone();
+      e.spinMesh = new THREE.Mesh(sg, e.spinMat);
+      e.spinMesh.userData.partId = p.id;
+      e.spinner = new THREE.Group();
+      e.spinner.add(e.spinMesh);
+      obj.add(e.spinner);
+      if (!ghost && p.selectable !== false) this.pickables.push(e.spinMesh);
+    }
     this.entries.set(p.id, e);
     if (!ghost && p.selectable !== false) this.pickables.push(mesh);
   }
@@ -126,7 +139,7 @@ export class PartsView {
       const id = h.object.userData.partId;
       const e = this.entries.get(id);
       // Skip see-through structure in x-ray mode so inner parts are clickable.
-      if (this.xray && e.part.xray) continue;
+      if (this.xray && e.part.xray && h.object !== e.spinMesh) continue;
       if (this.clipPlanes.length && !this.clipPlanes.every((pl) => pl.distanceToPoint(h.point) >= 0)) continue;
       return { id, point: h.point };
     }
@@ -164,10 +177,12 @@ export class PartsView {
     this.clipPlanes = planes;
     for (const e of this.entries.values()) {
       if (e.ghost) continue;
-      e.mat.clippingPlanes = planes.length ? planes : null;
-      e.mat.clipShadows = false;
-      e.mat.side = planes.length ? THREE.DoubleSide : (e.part.doubleSide ? THREE.DoubleSide : THREE.FrontSide);
-      e.mat.needsUpdate = true;
+      for (const m of [e.mat, e.spinMat].filter(Boolean)) {
+        m.clippingPlanes = planes.length ? planes : null;
+        m.clipShadows = false;
+        m.side = planes.length ? THREE.DoubleSide : (e.part.doubleSide ? THREE.DoubleSide : THREE.FrontSide);
+        m.needsUpdate = true;
+      }
     }
   }
 
@@ -177,10 +192,10 @@ export class PartsView {
   hover(id) {
     if (id === this.hovered) return;
     const prev = this.entries.get(this.hovered);
-    if (prev && this.hovered !== this.selected) { prev.mat.emissive.set(0x000000); prev.mat.emissiveIntensity = 0; }
+    if (prev && this.hovered !== this.selected) for (const m of [prev.mat, prev.spinMat].filter(Boolean)) { m.emissive.set(0x000000); m.emissiveIntensity = 0; }
     this.hovered = id;
     const e = this.entries.get(id);
-    if (e && id !== this.selected) { e.mat.emissive.set(0x2563eb); e.mat.emissiveIntensity = 0.22; }
+    if (e && id !== this.selected) for (const m of [e.mat, e.spinMat].filter(Boolean)) { m.emissive.set(0x2563eb); m.emissiveIntensity = 0.22; }
   }
 
   // Keep only `ids` bright; everything else fades. Pass null to clear.
@@ -188,22 +203,26 @@ export class PartsView {
 
   refreshMaterials() {
     for (const [id, e] of this.entries) {
-      const m = e.mat;
-      let opacity = e.baseOpacity;
-      let transparent = e.ghost || e.baseOpacity < 1;
-      let depthWrite = !e.ghost;
-      if (this.xray && e.part.xray) { opacity = 0.1; transparent = true; depthWrite = false; }
-      if (this.dimmed && !this.dimmed.has(id) && !e.ghost) { opacity = Math.min(opacity, 0.14); transparent = true; depthWrite = false; }
-      // Parts kept bright while others fade are drawn last, so the faded parts in front do not tint them.
-      const keep = this.dimmed && this.dimmed.has(id) && !e.ghost;
-      if (keep && !(this.xray && e.part.xray)) { transparent = true; depthWrite = true; }
-      e.mesh.renderOrder = keep ? 10 : 0;
-      m.opacity = opacity;
-      m.transparent = transparent;
-      m.depthWrite = depthWrite;
-      m.emissive.set(id === this.selected ? HIGHLIGHT : 0x000000);
-      m.emissiveIntensity = id === this.selected ? 0.3 : 0;
-      m.needsUpdate = true;
+      const layers = [[e.mat, e.mesh, true]];
+      if (e.spinMat) layers.push([e.spinMat, e.spinMesh, false]);
+      for (const [m, mesh, xrayable] of layers) {
+        const xr = this.xray && e.part.xray && xrayable;
+        let opacity = e.baseOpacity;
+        let transparent = e.ghost || e.baseOpacity < 1;
+        let depthWrite = !e.ghost;
+        if (xr) { opacity = 0.1; transparent = true; depthWrite = false; }
+        if (this.dimmed && !this.dimmed.has(id) && !e.ghost) { opacity = Math.min(opacity, 0.14); transparent = true; depthWrite = false; }
+        // Parts kept bright while others fade are drawn last, so the faded parts in front do not tint them.
+        const keep = this.dimmed && this.dimmed.has(id) && !e.ghost;
+        if (keep && !xr) { transparent = true; depthWrite = true; }
+        mesh.renderOrder = keep ? 10 : 0;
+        m.opacity = opacity;
+        m.transparent = transparent;
+        m.depthWrite = depthWrite;
+        m.emissive.set(id === this.selected ? HIGHLIGHT : 0x000000);
+        m.emissiveIntensity = id === this.selected ? 0.3 : 0;
+        m.needsUpdate = true;
+      }
     }
   }
 

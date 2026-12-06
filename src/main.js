@@ -74,6 +74,10 @@ const app = {
     document.querySelectorAll('#modes button').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
     this.current().enter?.();
     this.current().entered = true;
+    // Header labels name the mode; the panel bodies carry their own section headings.
+    const titles = { explore: ['Explore', 'Details'], flow: ['Flow', 'Details'], wiring: ['Wiring', 'Schematic'], diagnose: ['Diagnose', 'Details'], quiz: ['Quiz', 'Details'] }[mode] ?? ['', ''];
+    document.getElementById('left-title').textContent = titles[0];
+    document.getElementById('right-title').textContent = titles[1];
     this.refreshLeft();
     this.refreshRight();
   },
@@ -222,11 +226,14 @@ const savePanels = () => { try { localStorage.setItem('lnf-panels', JSON.stringi
 function setPanel(side, collapsed) {
   tip.hidden = true;
   appEl.classList.toggle(`${side}-collapsed`, collapsed);
-  document.getElementById(`toggle-${side}`).innerHTML = (side === 'left') === collapsed ? '&rsaquo;' : '&lsaquo;';
+  const both = appEl.classList.contains('left-collapsed') && appEl.classList.contains('right-collapsed');
+  document.getElementById('toggle-both').textContent = both ? 'Show panels' : 'Hide panels';
   savePanels();
 }
 const togglePanel = (side) => setPanel(side, !appEl.classList.contains(`${side}-collapsed`));
 document.getElementById('toggle-left').addEventListener('click', () => togglePanel('left'));
+document.getElementById('hide-left').addEventListener('click', () => setPanel('left', true));
+document.getElementById('hide-right').addEventListener('click', () => setPanel('right', true));
 document.getElementById('toggle-right').addEventListener('click', () => togglePanel('right'));
 document.getElementById('toggle-both').addEventListener('click', () => {
   const both = appEl.classList.contains('left-collapsed') && appEl.classList.contains('right-collapsed');

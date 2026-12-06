@@ -25,7 +25,10 @@
       </div>
     </header>
 
-    <aside id="left"></aside>
+    <aside id="left-panel" class="side">
+      <div class="side-head"><span class="side-title" id="left-title">Panel</span><button class="side-hide" id="hide-left" title="Hide this panel ( [ )">Hide &lsaquo;</button></div>
+      <div id="left" class="side-body"></div>
+    </aside>
     <main id="viewport">
       <div id="canvas-host"></div>
       <div id="views">
@@ -36,15 +39,18 @@
         <button data-view="left">Left</button>
         <button data-view="right">Right</button>
         <button data-view="reset" title="Reset view">Reset</button>
-        <button id="toggle-both" title="Hide or show both side panels ( \ )">Full view</button>
+        <button id="toggle-both" title="Hide or show both side panels ( \ )">Hide panels</button>
       </div>
       <div id="axis-legend" class="mono"></div>
-      <button id="toggle-left" class="edge-toggle left" title="Hide or show the left panel ( [ )" aria-label="Toggle left panel">&lsaquo;</button>
-      <button id="toggle-right" class="edge-toggle right" title="Hide or show the right panel ( ] )" aria-label="Toggle right panel">&rsaquo;</button>
+      <button id="toggle-left" class="edge-toggle left" title="Show the left panel ( [ )" aria-label="Show left panel">&rsaquo;</button>
+      <button id="toggle-right" class="edge-toggle right" title="Show the right panel ( ] )" aria-label="Show right panel">&lsaquo;</button>
       <div id="hover-tip" hidden></div>
       <div id="toast" hidden></div>
     </main>
-    <aside id="right"></aside>
+    <aside id="right-panel" class="side">
+      <div class="side-head"><button class="side-hide" id="hide-right" title="Hide this panel ( ] )">&rsaquo; Hide</button><span class="side-title" id="right-title">Details</span></div>
+      <div id="right" class="side-body"></div>
+    </aside>
 
     <footer id="bottombar">
       <div class="ctl">

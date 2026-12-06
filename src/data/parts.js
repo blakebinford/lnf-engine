@@ -68,10 +68,11 @@ function camShape(side) {
   };
 }
 // Timing drive layout in the chain plane (XY), estimated from SM exploded view 506397798.
-const TC_Z = -12;   // timing chain plane
+const TC_Z = -12;
+const BAL_WEIGHT = [...Array(13)].map((_, i) => [22 * Math.cos((i / 12) * Math.PI), 22 * Math.sin((i / 12) * Math.PI)]); // half-disc counterweight, flat side on the shaft axis   // timing chain plane
 const BC_Z = -32;   // balance shaft chain plane
 const SPROCKET = { crank: [0, 0, 24], intake: [-CAM_X, CAM_Y, 48], exhaust: [CAM_X, CAM_Y, 48] };
-const BAL = { intake: [-112, 80, 30], exhaust: [112, 80, 30], pump: [98, 8, 22], crank: [0, 0, 26] };
+const BAL = { intake: [-100, 75, 30], exhaust: [100, 75, 30], pump: [98, 8, 22], crank: [0, 0, 26] };
 
 // ---- Fuel, air and exhaust layout (positions from SM location views and SCAN; shapes estimated) ----
 const PORT_Y = 300;                       // port flange height on the head side faces (estimated)
@@ -84,7 +85,7 @@ const CAC = { y: -45, z: -640 };          // low at the very front (SM)
 const intakeRunner = (n) => [[-104, PORT_Y, cz(n)], [-150, 336, cz(n)], [-188, 352, cz(n)], [PLENUM.x + 10, PLENUM.y + 20, cz(n)]];
 const exhaustRunner = (n) => {
   const tgt = n === 1 || n === 4 ? TURBO.turb - 12 : TURBO.turb + 12; // dual-plane: 1+4 and 2+3 scrolls
-  return [[104, PORT_Y - 6, cz(n)], [146, 290, cz(n)], [182, 245, (cz(n) + tgt) / 2], [200, 205, tgt]];
+  return [[104, PORT_Y - 6, cz(n)], [146, 294, cz(n)], [184, 284, (cz(n) + tgt) / 2], [204, 256, tgt]];
 };
 
 // ---- Cooling, lubrication, accessories, electrical layout (SM locations; shapes and exact paths estimated) ----
@@ -115,8 +116,8 @@ export const PARTS = [
     shape: { type: 'group', items: [
       { type: 'extrude', axis: 'y', depth: DECK - 60, outline: [[-104, 0], [104, 0], [104, -440], [-104, -440]], circles: boreCircles(43), at: [0, (DECK + 60) / 2, 0] },
       { type: 'box', w: 272, h: 60, d: 440, at: [0, 30, 220] },
-      { type: 'cyl', r: 26, h: 430, axis: 'z', at: [-112, 70, 215] },
-      { type: 'cyl', r: 26, h: 430, axis: 'z', at: [112, 70, 215] },
+      { type: 'cyl', r: 31, h: 430, axis: 'z', at: [-100, 75, 215] },
+      { type: 'cyl', r: 31, h: 430, axis: 'z', at: [100, 75, 215] },
       ...[60, 156, 252, 348, 420].flatMap((z) => [{ type: 'box', w: 8, h: 140, d: 14, at: [-107, 140, z], tone: 'mainDark' }, { type: 'box', w: 8, h: 140, d: 14, at: [107, 140, z], tone: 'mainDark' }]),
       ...[120, 300].map((z) => ({ type: 'cyl', r: 17, h: 4, axis: 'x', at: [-109, 165, z], tone: 'metal' })),
       { type: 'box', w: 40, h: 50, d: 70, at: [-128, 110, 200], tone: 'mainDark' },
@@ -316,12 +317,13 @@ export const PARTS = [
   {
     id: 'balance_shaft_intake', name: 'Balance shaft, intake side', system: 'rotating',
     shape: { type: 'group', items: [
-      { type: 'cyl', r: 12, h: 440, axis: 'z' },
-      { type: 'cyl', r: 24, h: 70, axis: 'z', at: [0, 10, -150] },
-      { type: 'cyl', r: 24, h: 70, axis: 'z', at: [0, 10, 150] },
-      { type: 'sprocket', r: 30, h: 10, teeth: 22, axis: 'z', at: [0, 0, -228] },
+      { type: 'cyl', r: 10, h: 440, axis: 'z', tone: 'metal' },
+      { type: 'extrude', outline: BAL_WEIGHT, depth: 70, at: [0, 0, -150] },
+      { type: 'extrude', outline: BAL_WEIGHT, depth: 70, at: [0, 0, 150] },
+      ...[-185, -60, 60, 185].map((z) => ({ type: 'cyl', r: 14, h: 18, axis: 'z', at: [0, 0, z], tone: 'metal' })),
+      { type: 'sprocket', r: 30, h: 10, teeth: 22, axis: 'z', at: [0, 0, -242] },
     ] },
-    pos: [-112, 70, 210],
+    pos: [-100, 75, 210],
     explode: [E(4, [-1, 0, 0], 220)],
     anim: { type: 'spin', axis: 'z', ratio: -ENGINE.balanceShaftRatio },
     feeds: { from: ['balance_chain'], to: [] },
@@ -334,12 +336,13 @@ export const PARTS = [
   {
     id: 'balance_shaft_exhaust', name: 'Balance shaft, exhaust side', system: 'rotating',
     shape: { type: 'group', items: [
-      { type: 'cyl', r: 12, h: 440, axis: 'z' },
-      { type: 'cyl', r: 24, h: 70, axis: 'z', at: [0, 10, -150] },
-      { type: 'cyl', r: 24, h: 70, axis: 'z', at: [0, 10, 150] },
-      { type: 'sprocket', r: 30, h: 10, teeth: 22, axis: 'z', at: [0, 0, -228] },
+      { type: 'cyl', r: 10, h: 440, axis: 'z', tone: 'metal' },
+      { type: 'extrude', outline: BAL_WEIGHT, depth: 70, at: [0, 0, -150] },
+      { type: 'extrude', outline: BAL_WEIGHT, depth: 70, at: [0, 0, 150] },
+      ...[-185, -60, 60, 185].map((z) => ({ type: 'cyl', r: 14, h: 18, axis: 'z', at: [0, 0, z], tone: 'metal' })),
+      { type: 'sprocket', r: 30, h: 10, teeth: 22, axis: 'z', at: [0, 0, -242] },
     ] },
-    pos: [112, 70, 210],
+    pos: [100, 75, 210],
     explode: [E(4, [1, 0, 0], 220)],
     anim: { type: 'spin', axis: 'z', ratio: ENGINE.balanceShaftRatio },
     feeds: { from: ['balance_chain'], to: [] },
@@ -816,7 +819,7 @@ export const PARTS = [
   },
   {
     id: 'intake_duct', name: 'Intake duct (air cleaner to turbo)', system: 'air',
-    shape: { type: 'tube', r: 36, clamps: true, pts: [[175, 345, -80], [222, 352, 0], [244, 342, 110], [TURBO.x - 10, 300, 180], [TURBO.x, 222, TURBO.comp - 40], [TURBO.x, TURBO.y, TURBO.comp - 36]] },
+    shape: { type: 'tube', r: 36, clamps: true, pts: [[175, 345, -80], [222, 352, 0], [244, 342, 110], [TURBO.x, 290, 134], [TURBO.x, 222, 162], [TURBO.x, TURBO.y + 6, TURBO.comp - 64], [TURBO.x, TURBO.y, TURBO.comp - 56]] },
     pos: [0, 0, 0],
     explode: [E(1, [1, 0.6, -0.4], 220)],
     feeds: { from: ['maf_sensor'], to: ['turbo_compressor'] },
@@ -828,12 +831,14 @@ export const PARTS = [
   },
   {
     id: 'turbo_compressor', name: 'Turbocharger, compressor side', system: 'air',
-    shape: { type: 'turboCompressor' },
+    shape: { type: 'compressorHousing' },
+    spinShape: { type: 'compressorWheel' },
+    xray: true, doubleSide: true,
     pos: [TURBO.x, TURBO.y, TURBO.comp],
     explode: [E(1, [1, 0, 0], 260)],
     anim: { type: 'spin', axis: 'z', ratio: 30 },
     feeds: { from: ['intake_duct'], to: ['cac_inlet_pipe'] },
-    desc: 'The cold side of the BorgWarner twin-scroll turbo. Exhaust spins the turbine, which spins this compressor wheel on the same shaft, so it packs extra air into the engine, up to about 20 psi of boost. The turbo is sold as one unit; it is drawn as two parts here only so you can follow air and exhaust through it.',
+    desc: 'The cold side of the BorgWarner twin-scroll turbo. Exhaust spins the turbine, which spins this compressor wheel on the same shaft, so it packs extra air into the engine, up to about 20 psi of boost. The turbo is sold as one unit; it is drawn as two parts here only so you can follow air and exhaust through it. Turn on X-ray to see the compressor wheel, the shaft and its bearings, and the turbine wheel; press Run to watch them spin.',
     symptoms: ['Low boost and low power', 'Whistle or siren noise', 'Blue smoke if the shaft seals leak oil', 'Oil in the charge pipes'],
     codes: ['P0299', 'P0234', 'P0236', 'P0237', 'P0238'],
     pn: '12629924 (CHARM P&L, no price); current GM 28289992',
@@ -1006,7 +1011,7 @@ export const PARTS = [
     shape: { type: 'group', items: [
       ...[1, 2, 3, 4].map((n) => ({ type: 'tube', r: 17, pts: exhaustRunner(n) })),
       { type: 'box', w: 14, h: 70, d: 440, at: [104, PORT_Y - 6, 220] },
-      { type: 'cyl', r: 40, h: 22, axis: 'x', at: [204, 205, TURBO.turb] },
+      { type: 'cyl', r: 38, h: 10, axis: 'y', at: [TURBO.x - 54, TURBO.y + 75, TURBO.turb] },
     ] },
     pos: [0, 0, 0],
     explode: [E(1, [1, 0.2, 0], 230)],
@@ -1019,12 +1024,14 @@ export const PARTS = [
   },
   {
     id: 'turbo_turbine', name: 'Turbocharger, turbine side', system: 'exhaust',
-    shape: { type: 'turboTurbine' },
+    shape: { type: 'turbineHousing' },
+    spinShape: { type: 'turbineWheel' },
+    xray: true, doubleSide: true,
     pos: [TURBO.x, TURBO.y, TURBO.turb],
     explode: [E(1, [1, 0, 0], 260)],
     anim: { type: 'spin', axis: 'z', ratio: 30 },
     feeds: { from: ['exhaust_manifold'], to: ['catalytic_converter'], also: ['turbo_compressor'] },
-    desc: 'The hot side of the turbo. Exhaust gas from the twin-scroll manifold spins the turbine wheel, which drives the compressor wheel on the same shaft. The center housing between them gets oil and coolant. The wastegate inside lets some exhaust bypass the turbine to limit boost.',
+    desc: 'The hot side of the turbo. Exhaust gas from the twin-scroll manifold spins the turbine wheel, which drives the compressor wheel on the same shaft. It is a twin-scroll housing: cylinders 1 and 4 feed one scroll and 2 and 3 feed the other. The center housing between the wheels holds the shaft on oil-fed bearings and has coolant passages. The wastegate is a flap in the turbine outlet; when the actuator rod pushes its arm, the flap opens and some exhaust skips the turbine wheel, which limits boost.',
     symptoms: ['Low boost', 'Rattle from the wastegate', 'Smoke if the shaft seals leak'],
     codes: ['P0299', 'P0234', 'P0243', 'P0245', 'P0246'],
     pn: 'Part of turbocharger 12629924 / 28289992',
@@ -1033,12 +1040,13 @@ export const PARTS = [
   {
     id: 'wastegate_actuator', name: 'Wastegate actuator', system: 'exhaust',
     shape: { type: 'group', items: [
-      { type: 'lathe', axis: 'x', seg: 28, pts: [[0, -16], [26, -16], [31, -10], [31, -2], [33, 0], [31, 2], [31, 10], [26, 16], [0, 16]], tone: 'metal' },
-      { type: 'cyl', r: 6, h: 16, axis: 'y', at: [0, 30, 0], tone: 'dark' },
-      { type: 'pipe', r: 3, pts: [[18, -10, 10], [12, -20, 60], [4, -30, 92]], tone: 'steel' },
-      { type: 'box', w: 6, h: 50, d: 40, at: [-20, -20, 0], tone: 'steel' },
+      { type: 'lathe', axis: 'z', seg: 28, pts: [[0, -16], [26, -16], [31, -10], [31, -2], [33, 0], [31, 2], [31, 10], [26, 16], [0, 16]], tone: 'metal' },
+      { type: 'cyl', r: 6, h: 16, axis: 'y', at: [0, 36, -4], tone: 'dark' },
+      { type: 'cyl', r: 3, h: 60, axis: 'z', at: [0, 0, 46], tone: 'steel' },
+      { type: 'cyl', r: 5, h: 8, axis: 'z', at: [0, 0, 74], tone: 'steel' },
+      { type: 'box', w: 38, h: 6, d: 44, at: [-10, -32, -14], tone: 'steel' },
     ] },
-    pos: [TURBO.x + 76, TURBO.y + 18, TURBO.comp + 10],
+    pos: [TURBO.x + 76, TURBO.y + 58, TURBO.comp + 30],
     explode: [E(1, [1, 0.3, 0], 330)],
     feeds: { from: ['wastegate_solenoid'], to: ['turbo_turbine'] },
     desc: 'A spring-loaded diaphragm canister on a bracket on the turbo. Boost pressure, trimmed by the wastegate solenoid, pushes its rod to open the wastegate flap in the turbine housing. GM says the rod length is factory-set and not adjustable.',
@@ -1062,11 +1070,11 @@ export const PARTS = [
   {
     id: 'catalytic_converter', name: 'Catalytic converter', system: 'exhaust',
     shape: { type: 'group', items: [
-      { type: 'pipe', r: 34, pts: [[TURBO.x, TURBO.y - 14, TURBO.turb + 46], [TURBO.x - 2, 150, 395], [244, 90, 420]] },
+      { type: 'pipe', r: 34, pts: [[TURBO.x, TURBO.y, TURBO.turb + 46], [TURBO.x - 2, 160, 398], [244, 90, 420]] },
       { type: 'cyl', r: 62, h: 200, axis: 'y', at: [236, -10, 450], rot: [-28, 0, 0] },
       ...[-45, 45].map((dy) => ({ type: 'cyl', r: 65, h: 5, axis: 'y', at: [236 + 0, -10 + dy * Math.cos(28 * Math.PI / 180), 450 - dy * Math.sin(28 * Math.PI / 180)], rot: [-28, 0, 0], tone: 'metal' })),
       { type: 'pipe', r: 32, pts: [[232, -100, 496], [228, -140, 530]] },
-      { type: 'cyl', r: 46, h: 8, axis: 'z', at: [TURBO.x, TURBO.y - 14, TURBO.turb + 50], tone: 'steel' },
+      { type: 'cyl', r: 46, h: 8, axis: 'z', at: [TURBO.x, TURBO.y, TURBO.turb + 48], tone: 'steel' },
     ] },
     pos: [0, 0, 0],
     explode: [E(1, [1, -0.6, 0.4], 260)],
@@ -1121,8 +1129,9 @@ export const PARTS = [
     id: 'water_pump', name: 'Water pump', system: 'cooling',
     shape: { type: 'group', items: [
       { type: 'cyl', r: 40, h: 30, axis: 'z', at: [0, 0, -8] },
-      { type: 'sprocket', r: BAL.pump[2], h: 8, teeth: 16, axis: 'z', at: [0, 0, BC_Z] },
+      { type: 'cyl', r: 12, h: 14, axis: 'z', at: [0, 0, -26], tone: 'metal' },
     ] },
+    spinShape: { type: 'sprocket', r: BAL.pump[2], h: 8, teeth: 16, axis: 'z', at: [0, 0, BC_Z] },
     pos: [WP.x, WP.y, 0],
     explode: [E(1, [1, -0.3, -1], 220)],
     anim: { type: 'spin', axis: 'z', ratio: 1.2 },
@@ -1467,7 +1476,8 @@ export const PARTS = [
   // ---------------------------------------------------------------- Accessories
   {
     id: 'generator', name: 'Generator (alternator)', system: 'accessories',
-    shape: { type: 'alternator', r: 64, pulley: PUL.gen[2], pulleyZ: BELT_Z },
+    shape: { type: 'alternator', r: 64, pulley: false },
+    spinShape: { type: 'pulley', r: PUL.gen[2], w: 24, at: [0, 0, BELT_Z] },
     pos: [PUL.gen[0], PUL.gen[1], 0],
     explode: [E(1, [-1, 0.4, -0.4], 260)],
     anim: { type: 'spin', axis: 'z', ratio: PUL.crank[2] / PUL.gen[2] },
@@ -1480,9 +1490,14 @@ export const PARTS = [
   },
   {
     id: 'ac_compressor', name: 'A/C compressor', system: 'accessories',
-    shape: { type: 'acCompressor', pulley: PUL.ac[2], pulleyZ: BELT_Z },
+    shape: { type: 'acCompressor', pulley: false },
+    spinShape: { type: 'group', items: [
+      { type: 'pulley', r: PUL.ac[2], w: 26, at: [0, 0, BELT_Z] },
+      { type: 'cyl', r: 46, h: 4, axis: 'z', at: [0, 0, BELT_Z - 15], tone: 'metal' },
+    ] },
     pos: [PUL.ac[0], PUL.ac[1], 0],
     explode: [E(1, [-1, -0.4, -0.4], 260)],
+    anim: { type: 'spin', axis: 'z', ratio: PUL.crank[2] / PUL.ac[2] },
     feeds: { from: ['serpentine_belt'], to: [] },
     desc: 'Pumps refrigerant for the air conditioning. It sits low on the driver-side front, below the generator, on the same belt. An electric clutch engages it only when A/C is on.',
     symptoms: ['No cold air', 'Noise when A/C is on', 'Belt squeal'],
@@ -1492,9 +1507,11 @@ export const PARTS = [
   },
   {
     id: 'ps_pump', name: 'Power steering pump', system: 'accessories',
-    shape: { type: 'psPump', pulley: PUL.ps[2], pulleyZ: PS_Z },
+    shape: { type: 'psPump', pulley: false },
+    spinShape: { type: 'pulley', r: PUL.ps[2], w: 18, ribs: 4, at: [0, 0, PS_Z] },
     pos: [PUL.ps[0], PUL.ps[1], 0],
     explode: [E(1, [1, -0.4, -0.4], 260)],
+    anim: { type: 'spin', axis: 'z', ratio: PUL.crank[2] / PUL.ps[2] },
     feeds: { from: ['ps_belt'], to: [] },
     desc: 'Hydraulic pump for the power steering, low on the passenger-side front. It has its own short belt from the crank pulley.',
     symptoms: ['Whine when turning', 'Heavy steering', 'Fluid leaks'],
@@ -1517,13 +1534,17 @@ export const PARTS = [
   {
     id: 'belt_tensioner', name: 'Belt tensioner', system: 'accessories',
     shape: { type: 'group', items: [
-      { type: 'lathe', axis: 'z', seg: 28, pts: [[8, BELT_Z - 12], [PUL.tens[2], BELT_Z - 12], [PUL.tens[2] + 2, BELT_Z - 10], [PUL.tens[2] + 2, BELT_Z + 10], [PUL.tens[2], BELT_Z + 12], [8, BELT_Z + 12]], tone: 'metal' },
       { type: 'cyl', r: 10, h: 30, axis: 'z', at: [0, 0, BELT_Z], tone: 'steel' },
       { type: 'box', w: 80, h: 22, d: 16, at: [30, -20, BELT_Z + 22], rot: [0, 0, -25] },
       { type: 'cyl', r: 30, h: 30, axis: 'z', at: [62, -34, BELT_Z + 36] },
     ] },
+    spinShape: { type: 'group', items: [
+      { type: 'lathe', axis: 'z', seg: 28, pts: [[8, BELT_Z - 12], [PUL.tens[2], BELT_Z - 12], [PUL.tens[2] + 2, BELT_Z - 10], [PUL.tens[2] + 2, BELT_Z + 10], [PUL.tens[2], BELT_Z + 12], [8, BELT_Z + 12]], tone: 'metal' },
+      ...[0, 1, 2, 3, 4].map((i) => ({ type: 'box', w: 3, h: PUL.tens[2] - 14, d: 4, at: [(PUL.tens[2] / 2 + 3) * Math.cos(i * 1.2566), (PUL.tens[2] / 2 + 3) * Math.sin(i * 1.2566), BELT_Z - 13], rot: [0, 0, i * 72 - 90], tone: 'steel' })),
+    ] },
     pos: [PUL.tens[0], PUL.tens[1], 0],
     explode: [E(1, [0, 0.4, -1], 300)],
+    anim: { type: 'spin', axis: 'z', ratio: PUL.crank[2] / PUL.tens[2] },
     feeds: { from: ['serpentine_belt'], to: [] },
     desc: 'A spring-loaded arm and pulley on the front cover that keeps the serpentine belt tight.',
     symptoms: ['Belt squeal', 'Bouncing arm', 'Bearing noise'],

@@ -92,7 +92,7 @@ Units are millimeters. Origin is the crankshaft centerline at the front face of 
 | Pistons with rings (4) | in bores | SM | sourced |
 | Flexplate (automatic) | rear of crank | SM | sourced |
 | Harmonic balancer / crank pulley (two grooves: main belt, PS belt) | front of crank | SM | sourced |
-| Balance shafts (2) | block, left and right of crankcase below bores | SM | sourced |
+| Balance shafts (2) | block, left and right of crankcase below bores | SM | sourced (exact bore centers estimated; drawn inboard so the counterweights stay inside the block) |
 | Rear main seal | rear of block | SM | sourced |
 | Head gasket | block deck | SM | sourced |
 | Cylinder head | on block | SM | sourced |
@@ -161,6 +161,7 @@ Units are millimeters. Origin is the crankshaft centerline at the front face of 
 | Exhaust ports | head, right | SM | sourced |
 | Exhaust manifold (dual-plane, separate from turbo) | right side of head | SM | sourced |
 | Turbocharger (turbine side), closed unit | right side | SM | sourced |
+| Turbo internals (compressor wheel, shaft, bearings, turbine wheel, twin-scroll divider, wastegate flap) | inside the housings | SM (twin-scroll, wastegate in turbine housing); generic turbo layout | estimated (shapes and sizes are illustrative, not measured from a BorgWarner drawing) |
 | Wastegate actuator | on the turbo | SM (shown as part of turbo) | estimated (mounting face) |
 | Wastegate solenoid | right side, just ahead of the turbo at turbo height | SM | sourced |
 | Downpipe / exhaust pipe | from converter rearward under the car | SM | sourced (path estimated) |
