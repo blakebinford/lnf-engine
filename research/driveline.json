@@ -1,0 +1,1149 @@
+{
+  "vehicle": "2008 Saturn Sky Red Line, LNF 2.0L turbo, 5L40-E (RPO M82) automatic, RWD, Kappa",
+  "compiled": "2026-12-06",
+  "status_legend": {
+    "factory": "GM service manual text/table on charm.li",
+    "factory-illustration": "read from a GM drawing, not text",
+    "secondary": "GM press/marketing or press review, not the service manual",
+    "inferred": "deduction, reasoning in note",
+    "unverified": "not confirmed"
+  },
+  "layout_note": {
+    "value": "Automatic cars have no driveline support beam: propshaft runs free from the 5L40-E drive flange to the RDM pinion flange; the RDM is mounted at three points (front bracket bushing + left/right rear bushings). The driveline support beam is used on Aisin AR5 manual cars without RPO Z0K.",
+    "status": "factory",
+    "sources": [
+      "REAR-XMBR",
+      "PINION-SEAL",
+      "DIFF-FTS",
+      "MT-Z0K",
+      "MT-NOZ0K"
+    ],
+    "quote": "Differential Replacement ... for the 5L40-E/5L50-E automatic transmission; Propeller Shaft, Differential, and Driveline Support Replacement ... for the Aisin AR5 manual transmission"
+  },
+  "propshaft": {
+    "pieces": {
+      "value": 1,
+      "status": "factory",
+      "sources": [
+        "PS-DESC",
+        "PL-PS"
+      ],
+      "quote": "A one piece propeller shaft uses a constant velocity joint in place of a slip yoke to connect the driveline to the transmission."
+    },
+    "description": {
+      "value": "tube with a rubber coupling at one end and a CV joint at the other",
+      "status": "factory",
+      "sources": [
+        "PS-DESC"
+      ],
+      "quote": "The propeller shaft is a tube with a rubber coupling at one end and a constant velocity joint on the other which do not require periodic maintenance, that transmit power from the transmission output shaft to the rear differential."
+    },
+    "front_joint": {
+      "value": {
+        "type": "constant velocity joint (internal type not stated)",
+        "attaches_to": "5L40-E drive flange on the transmission output shaft",
+        "bolts": 6,
+        "bolt_torque_Nm": 40,
+        "bolt_torque_lbft": 30,
+        "sequence": "star pattern 1-6",
+        "spacer": "CV Joint Mounting Bolt Spacer",
+        "threadlocker": "12345493 (US) / 10953488 (Canada)"
+      },
+      "status": "factory",
+      "sources": [
+        "PS-Z0K",
+        "PS-AUTO",
+        "PS-FTS",
+        "PS-SAL"
+      ],
+      "quote": "CV Joint Mounting Bolt (Qty: 6) ... The CV joint mounting bolts MUST be tightened in a star pattern sequence. ... 40 N.m (30 lb ft)",
+      "note": "Images 894628124, 894643946, 894604359. Plunging vs fixed and ball vs tripod unverified."
+    },
+    "rear_joint": {
+      "value": {
+        "type": "rubber coupling (flex disc), bolted to the 3-arm differential pinion flange",
+        "bolts_to_pinion_flange": 3,
+        "bolts_to_propshaft_flange": 3,
+        "torque_Nm": 85,
+        "torque_lbft": 63,
+        "centering": "pilot shaft on pinion flange engages centering bushing / pilot hole in coupling; lubricant 1051344 (US) / 993037 (Canada)"
+      },
+      "status": "factory",
+      "sources": [
+        "PS-Z0K",
+        "PS-AUTO",
+        "PS-DLS",
+        "PS-FTS",
+        "PS-SAL",
+        "DIFF-FTS"
+      ],
+      "quote": "DO NOT remove the bolts from the coupler to the propeller shaft. Remove only the bolts from the coupler to the drive axle pinion flange.",
+      "note": "6-hole disc inferred from qty 3 + qty 3 callouts and 6 bosses in imgs 894598721, 894634882."
+    },
+    "slip_yoke": {
+      "value": false,
+      "status": "factory",
+      "sources": [
+        "PS-DESC"
+      ]
+    },
+    "universal_joints": {
+      "value": false,
+      "status": "inferred",
+      "sources": [
+        "PS-DESC",
+        "PS-AUTO",
+        "PS-Z0K"
+      ],
+      "note": "No U-joint in the description or drawings; P&L labour guide's 'To R&R Universal Joints Add' line is generic and conflicts."
+    },
+    "center_bearing": {
+      "value": null,
+      "status": "inferred",
+      "sources": [
+        "PS-DESC",
+        "PS-AUTO",
+        "PS-Z0K"
+      ],
+      "note": "One-piece shaft; no centre bearing in any automatic/Z0K procedure or drawing."
+    },
+    "tube_material": {
+      "value": null,
+      "status": "unverified",
+      "sources": [],
+      "note": "Not stated in any Sky factory page."
+    },
+    "length_mm": {
+      "value": null,
+      "status": "unverified",
+      "sources": [],
+      "note": "Not stated; drawings not to scale."
+    },
+    "diameter_mm": {
+      "value": null,
+      "status": "unverified",
+      "sources": [],
+      "note": "Not stated."
+    },
+    "part_numbers": {
+      "value": {
+        "auto_trans": "25999283",
+        "manual_trans": "25999284"
+      },
+      "status": "factory (Parts and Labor)",
+      "sources": [
+        "PL-PS"
+      ]
+    },
+    "transmission_flange": {
+      "value": {
+        "description": "removable drive flange on splined 5L40-E output shaft with O-ring, thrust washer, nut; case extension seal behind",
+        "nut_torque_Nm": 60,
+        "nut_torque_lbft": 44,
+        "nut_threadlocker": "LOCTITE 272 (GM 89021297)"
+      },
+      "status": "factory",
+      "sources": [
+        "AT-FLANGE"
+      ],
+      "quote": "Install the drive flange (2) to the transmission output shaft."
+    },
+    "assembly_notes": {
+      "value": [
+        "Do not tighten either propshaft end until the differential support bolts are torqued.",
+        "Lower the RDM to remove/fit the shaft; raise it while aligning the pilot shaft and pilot hole.",
+        "No index-mark instruction appears in the automatic or Z0K procedures."
+      ],
+      "status": "factory",
+      "sources": [
+        "PS-AUTO"
+      ],
+      "quote": "DO NOT tighten the propeller shaft front or rear fasteners until the front and rear differential support bolts are tighten to specifications."
+    }
+  },
+  "differential": {
+    "supplier": {
+      "value": "Getrag",
+      "status": "factory",
+      "sources": [
+        "AXLE-USAGE"
+      ],
+      "note": "Label drawing img 889913927; its 'i = 3.42' is an example label."
+    },
+    "construction": {
+      "value": {
+        "housing": "cast aluminum differential housing, side cover and pinion housing",
+        "gears": "hypoid ring and pinion",
+        "pinion_bearings": "tapered roller, in a separate pinion housing",
+        "setup": "shims for pinion position, ring gear position and carrier bearing preload"
+      },
+      "status": "factory",
+      "sources": [
+        "DIFF-DESC",
+        "AXLE-EXPL"
+      ],
+      "quote": "The differential housing, side cover and pinion housing are constructed of cast aluminum. The internal components incorporate a hypoid gear set, ring and pinion, carrier assembly and pinion housing assembly. The pinion is supported in a pinion housing by tapered roller bearings. The pinion is positioned forward of the ring gear centerline."
+    },
+    "ring_gear": {
+      "value": {
+        "in": 7.625,
+        "mm_converted": 193.7
+      },
+      "status": "factory",
+      "sources": [
+        "DIFF-DESC"
+      ],
+      "quote": "All models have a 7 5/8 inch ring gear."
+    },
+    "side_cover": {
+      "value": {
+        "side": "left",
+        "bolts": 9,
+        "torque_Nm": 25,
+        "seal": "O-ring",
+        "carries_rear_mount_arm": "yes per illustrations (factory-illustration)"
+      },
+      "status": "factory",
+      "sources": [
+        "COVER",
+        "AXLE-EXPL",
+        "DIFF-DESC"
+      ]
+    },
+    "pinion_flange": {
+      "value": {
+        "form": "3-arm flange with centre pilot stud",
+        "nut_torque_Nm": 245,
+        "nut_torque_lbft": 181,
+        "nut_threadlocker": "12345382 (US) / 10953489 (Canada)",
+        "flange_size_mm_3.91_axle": 105,
+        "flange_size_mm_3.73_axle": null
+      },
+      "status": "factory",
+      "sources": [
+        "DIFF-FTS",
+        "PINION-SEAL",
+        "DIFF-SAL",
+        "AXLE-USAGE",
+        "AXLE-SPEC"
+      ],
+      "note": "Flange size for 3.73 axle unverified."
+    },
+    "mounting_automatic": {
+      "value": {
+        "points": 3,
+        "front": {
+          "description": "differential carrier bracket (rubber bushing) bolted to differential with 4 new bolts; bushing bolted to frame bracket (bracket reinforcement) which is bolted to frame with 2 bolts",
+          "bracket_to_diff_Nm": 90,
+          "bushing_bolt_Nm": 175,
+          "frame_bracket_to_frame": "110 N.m + 20 degrees"
+        },
+        "rear": {
+          "description": "left and right rear mounting bushings on RDM arms bolted to the 'rear support' / rear crossmember",
+          "bolt_Nm": 175,
+          "bolt_lbft": 129
+        }
+      },
+      "status": "factory",
+      "sources": [
+        "CARRIER-BRKT",
+        "DIFF-REPL",
+        "DIFF-FTS",
+        "PS-AUTO"
+      ],
+      "quote": "Hand install the differential carrier bracket-to-frame bolt (1) in order to locate the differential to the rear support.",
+      "note": "Bushing axis directions, exact rear attachment structure and vehicle side of the front bracket unverified (front bracket probably vehicle right, inferred from img 884473149)."
+    },
+    "mounting_manual_without_Z0K_for_comparison": {
+      "value": {
+        "description": "driveline support beam bolted under the transmission (2 bolts + washer plate, 240 N.m) and to a driveline support bracket on the differential (bracket-to-diff 4 bolts 90 N.m); plus left/right rear mounts 175 N.m"
+      },
+      "status": "factory",
+      "sources": [
+        "PS-DLS",
+        "PS-FTS",
+        "DIFF-FTS"
+      ],
+      "note": "Conflict: driveline support nuts at differential 240 N.m (PS-DLS text) vs 200 N.m (PS-FTS)."
+    },
+    "final_drive_ratio": {
+      "red_line_automatic": {
+        "value": 3.73,
+        "status": "secondary",
+        "sources": [
+          "W-GXP06",
+          "RPO",
+          "W-MW"
+        ],
+        "quote": "Final drive ratio: 3.73:1 [MM5] 3.73:1 [MXO]",
+        "note": "From GM Pontiac Solstice GXP release (same LNF/Kappa/transmissions). Sky manual RPO list has GT4 = 3.73. Not confirmed by a Sky Red Line factory document."
+      },
+      "red_line_manual": {
+        "value": 3.73,
+        "status": "secondary",
+        "sources": [
+          "W-GXP06",
+          "RPO",
+          "W-MW"
+        ],
+        "note": "Same caveat as automatic."
+      },
+      "base_2.4L": {
+        "value": 3.91,
+        "status": "factory",
+        "sources": [
+          "AXLE-USAGE",
+          "RPO"
+        ],
+        "quote": "3:91 | RWD/2.4L L4 | 105 mm"
+      },
+      "rpo_codes": {
+        "value": {
+          "GT4": "Axle Rear - 3.73 Ratio",
+          "GW1": "Axle Rear - 3.91 Ratio",
+          "G80": "Axle Positraction - Limited Slip"
+        },
+        "status": "factory",
+        "sources": [
+          "RPO"
+        ]
+      }
+    },
+    "limited_slip": {
+      "value": {
+        "fitted_on_red_line": true,
+        "type": "clutch-pack (two clutch packs, one per side gear), bolted two-piece case",
+        "rpo": "G80",
+        "clutch_disc_set_pn": "19132906"
+      },
+      "status": "secondary for fitment; factory for type",
+      "sources": [
+        "W-SAT08",
+        "RPO",
+        "LSD-DESC",
+        "LSD-EXPL",
+        "PL-CLUTCH"
+      ],
+      "quote": "Limited slip differential | $195 | STD (Saturn.com 2008, SKY vs SKY Red Line)"
+    },
+    "setup_specs": {
+      "value": {
+        "A1_nominal_all_axles_mm": 111.0,
+        "A2_nominal_3.91_mm": 63.5,
+        "torsional_backlash_3.91_mm": "0.25-0.41",
+        "pinion_rotating_torque_with_seals_Nm": "2.5-4",
+        "diff_case_shims_mm": "3.5-4.4",
+        "pinion_housing_shims_mm": "1.2-1.9"
+      },
+      "status": "factory",
+      "sources": [
+        "AXLE-SPEC"
+      ]
+    },
+    "fluid": {
+      "value": {
+        "spec": "SAE 75W-90 synthetic axle lubricant, GM 9986115 (GL-5 per capacities table)",
+        "part_number": "89021677 (US) / 89021678 (Canada)",
+        "capacity_cover_removed_with_LSD_L": 1.2,
+        "capacity_cover_removed_without_LSD_L": 1.3,
+        "capacity_drain_plug_L": 1.1,
+        "LSD_additive": "1052358 (US) / 992694 (Canada): 100 ml cover removed, 70 ml drain plug",
+        "fill_level": "even with bottom of fill hole to no lower than 6 mm below",
+        "plug_torque_Nm": 35
+      },
+      "status": "factory",
+      "sources": [
+        "DIFF-FLUID",
+        "DIFF-CAP",
+        "DIFF-LUB",
+        "LUBE-CHG"
+      ],
+      "note": "Conflicts: additive '4 ounces (118 ml)' in DIFF-FLUID; LUBE-CHG gives lubricant P/N 12378261."
+    },
+    "carrier_part_numbers": {
+      "value": {
+        "1st_design_without_LSD": "25968532",
+        "1st_design_with_LSD": "25968531",
+        "2nd_design_without_LSD": "25968534",
+        "2nd_design_with_LSD": "25968533"
+      },
+      "status": "factory (Parts and Labor)",
+      "sources": [
+        "PL-CARRIER",
+        "PL-RING",
+        "PL-FLANGE"
+      ]
+    }
+  },
+  "halfshafts": {
+    "general": {
+      "value": "inner and outer CV joints connected by an axle shaft; inner plunges, outer fixed",
+      "status": "factory",
+      "sources": [
+        "WDS-DESC"
+      ],
+      "quote": "The inner joint is completely flexible and can move in and out. The outer joint is also flexible, but cannot move in and out."
+    },
+    "inner_joint": {
+      "value": {
+        "type": "cross-groove (ball, plunging)",
+        "boot_adapter": "yes"
+      },
+      "status": "factory",
+      "sources": [
+        "WDS-DESC",
+        "INNER-JT"
+      ],
+      "quote": "The inner joints use the cross-groove joint design with an adapter for the inboard seal."
+    },
+    "inner_attachment": {
+      "value": {
+        "method": "male splined stub directly into differential side gear, retained by barrel-type snap ring; passes through differential output (axle) oil seal",
+        "flange": false
+      },
+      "status": "factory",
+      "sources": [
+        "WDS-DESC",
+        "WDS-REPL"
+      ],
+      "quote": "The wheel drive shafts incorporate a male spline and interlock with the differential gears using barrel type snap rings."
+    },
+    "outer_joint": {
+      "value": {
+        "type": "fixed ball-and-cage CV (manual lists inner race, cage, balls; 'Rzeppa' not used)"
+      },
+      "status": "factory",
+      "sources": [
+        "WDS-DESC",
+        "OUTER-JT"
+      ],
+      "quote": "The outer joints use the constant velocity (CV) joint design."
+    },
+    "outer_attachment": {
+      "value": {
+        "method": "threaded stub with helical spline, press-type fit in hub bearing, no end play; retained by spindle nut",
+        "nut_torque_Nm": 215,
+        "nut_torque_lbft": 159,
+        "nut_reuse": false
+      },
+      "status": "factory",
+      "sources": [
+        "WDS-DESC",
+        "WDS-REPL",
+        "WDS-FTS",
+        "OUTER-JT"
+      ],
+      "quote": "The shaft end mating with the knuckle/hub, incorporates a helical spline to assure a tight, press type fit. The design provides a no end play condition between the hub bearing and the wheel drive shaft."
+    },
+    "boots": {
+      "value": {
+        "material": "thermoplastic",
+        "clamps": "stainless steel, crimped (omega/ear) to 1 mm gap",
+        "inner_boot_installed_length_mm": 88.6,
+        "part_numbers": {
+          "outer_boot": "88957228",
+          "inner_boot": "19149073"
+        }
+      },
+      "status": "factory",
+      "sources": [
+        "WDS-DESC",
+        "INNER-JT",
+        "PL-BOOT"
+      ],
+      "quote": "Measure the distance (1) between the seal edges. 88.6 mm (3.50 in)"
+    },
+    "shaft_bar": {
+      "value": "solid bar (drawing), 'Bar, Wheel Drive Shaft'",
+      "status": "factory-illustration",
+      "sources": [
+        "WDS-EXPL"
+      ]
+    },
+    "exploded_view_conflict": {
+      "value": null,
+      "status": "unverified",
+      "sources": [
+        "WDS-EXPL",
+        "WDS-DESC"
+      ],
+      "note": "Legend puts 'Can, Joint' and 'Boot Insert' with the outer joint; description puts the seal adapter on the inner cross-groove joint."
+    },
+    "part_numbers": {
+      "value": {
+        "right": "15919079",
+        "left": "15919080",
+        "joints": "serviced in axle assembly"
+      },
+      "status": "factory (Parts and Labor)",
+      "sources": [
+        "PL-AXLE",
+        "PL-CV"
+      ]
+    },
+    "length_mm": {
+      "value": null,
+      "status": "unverified",
+      "sources": [],
+      "note": "Not stated; left/right P/Ns differ."
+    }
+  },
+  "hubs": {
+    "type": {
+      "value": "bolt-on wheel bearing/hub assembly, serviced as one part; same P/N front and rear (10345966)",
+      "status": "factory",
+      "sources": [
+        "HUB",
+        "PL-HUB"
+      ],
+      "quote": "Wheel Bearing/Hub Assembly"
+    },
+    "mounting": {
+      "value": {
+        "bolts": 3,
+        "torque_Nm": 115,
+        "torque_lbft": 85,
+        "bolt_direction": "from inboard side of knuckle (illustration)"
+      },
+      "status": "factory",
+      "sources": [
+        "HUB",
+        "RSUSP-FTS"
+      ],
+      "quote": "Wheel Bearing/Hub Assembly Mounting Bolts (Qty: 3) ... 115 N.m (85 lb ft)"
+    },
+    "halfshaft_interface": {
+      "value": "helical-spline outer CV stub through hub centre, drawn in and retained by a new spindle nut at 215 N.m; removed with hub puller J 42129",
+      "status": "factory",
+      "sources": [
+        "WDS-DESC",
+        "WDS-REPL",
+        "HUB"
+      ]
+    },
+    "wheel_speed_sensor": {
+      "value": "pigtail on hub assembly 'if equipped' (integration inferred)",
+      "status": "inferred",
+      "sources": [
+        "HUB"
+      ],
+      "quote": "Note the orientation of wheel speed sensor pigtail, if equipped, during removal to aid in installation."
+    },
+    "bearing_internal_type": {
+      "value": null,
+      "status": "unverified",
+      "sources": [],
+      "note": "Not described; 'sealed' not stated."
+    },
+    "stud_count": {
+      "value": 5,
+      "status": "factory-illustration",
+      "sources": [
+        "WDS-REPL"
+      ],
+      "note": "Appears as five studs in img 892967279; not stated in text."
+    },
+    "backing_plate": {
+      "value": true,
+      "status": "factory",
+      "sources": [
+        "HUB"
+      ],
+      "quote": "Ensure the backing plate is positioned correctly during installation."
+    }
+  },
+  "geometry": {
+    "wheelbase": {
+      "value": {
+        "in": 95.1,
+        "mm_converted": 2415.5
+      },
+      "status": "secondary",
+      "sources": [
+        "W-SAT08",
+        "W-GXP06"
+      ],
+      "note": "W-GXP06 gives 2415 mm."
+    },
+    "front_track": {
+      "value": {
+        "in": 60.7,
+        "mm_converted": 1541.8
+      },
+      "status": "secondary",
+      "sources": [
+        "W-SAT08",
+        "W-GXP06"
+      ],
+      "note": "W-GXP06 (Solstice GXP) gives 1543 mm."
+    },
+    "rear_track": {
+      "value": {
+        "in": 61.4,
+        "mm_converted": 1559.6
+      },
+      "status": "secondary",
+      "sources": [
+        "W-SAT08",
+        "W-GXP06"
+      ],
+      "note": "W-GXP06 (Solstice GXP) gives 61.5 in / 1561 mm."
+    },
+    "weight_distribution_FR": {
+      "value": "53/47",
+      "status": "secondary",
+      "sources": [
+        "W-SAT08"
+      ]
+    },
+    "propshaft_front_location": {
+      "value": "CV bolts to 5L40-E drive flange; transmission rear carried by a body-bolted Transmission Support (4 bolts 58 N.m; mount nuts 2 x 55 N.m)",
+      "status": "factory",
+      "sources": [
+        "AT-FLANGE",
+        "PS-AUTO",
+        "AT-SUPPORT"
+      ]
+    },
+    "pinion_location": {
+      "value": "pinion flange faces forward; pinion positioned forward of the ring gear centerline",
+      "status": "factory",
+      "sources": [
+        "DIFF-DESC"
+      ],
+      "quote": "The pinion is positioned forward of the ring gear centerline."
+    },
+    "transmission_height_setting_manual_DLS_cars": {
+      "value": {
+        "dimension_mm": 80,
+        "dimension_in": 3.15,
+        "from": "straight edge across floor pan where driveline tunnel closeout mounts to body",
+        "to": "transmission output shaft oil seal slinger"
+      },
+      "status": "factory",
+      "sources": [
+        "PS-DLS"
+      ],
+      "quote": "Using the jack stand, raise or lower the transmission until a measurement of 80 mm (3.150 inch) is obtained.",
+      "note": "Only in the manual driveline-support procedure; applicability to 5L40-E cars unverified."
+    },
+    "runout_limits_generic": {
+      "value": {
+        "pinion_flange_pilot_mm": 0.05,
+        "transmission_output_flange_mm": 0.2
+      },
+      "status": "factory (generic GM table)",
+      "sources": [
+        "RUNOUT"
+      ]
+    },
+    "transmission_ratios_5L40E": {
+      "value": {
+        "1": 3.42,
+        "2": 2.21,
+        "3": 1.6,
+        "4": 1.0,
+        "5": 0.75,
+        "R": 3.03
+      },
+      "status": "factory (generic 5L40 table)",
+      "sources": [
+        "AT-GEN",
+        "W-GXP06"
+      ],
+      "note": "W-GXP06 gives reverse 3.02."
+    },
+    "propshaft_length_flange_to_flange_mm": {
+      "value": null,
+      "status": "unverified",
+      "sources": []
+    },
+    "pinion_height_angle": {
+      "value": null,
+      "status": "unverified",
+      "sources": []
+    },
+    "rdm_position_vs_axle_line": {
+      "value": null,
+      "status": "unverified",
+      "sources": []
+    }
+  },
+  "unverified": [
+    "Propshaft tube material, diameter, length",
+    "Front propshaft CV joint internal type (plunge inferred only)",
+    "Final drive 3.73:1 for Sky Red Line (secondary: Solstice GXP GM release + RPO GT4 + MotorWeek); no Sky Red Line factory document",
+    "Pinion flange size on 3.73 axle",
+    "Whether every Red Line has RPO Z0K",
+    "RDM bushing axis orientations, rear bushing attachment structure, vehicle side of the front bracket",
+    "Half-shaft lengths and left/right difference",
+    "Which half-shaft end carries the joint can and boot insert",
+    "Hub bearing internal type and 'sealed' status",
+    "Wheel speed sensor integral to hub (implied only)",
+    "Wheel stud count and bolt circle (drawing only)",
+    "Applicability of 80 mm transmission-height setting to 5L40-E cars",
+    "Any positional data: propshaft length, flange-to-flange distance, pinion height/angle, RDM position"
+  ],
+  "conflicts": [
+    "Driveline support at differential (manual cars): 240 N.m (PS-DLS text) vs 200 N.m (PS-FTS)",
+    "Front carrier bracket bolt: '175 N.m (122 lb ft)' in CARRIER-BRKT; 175 N.m = 129 lb ft (DIFF-FTS)",
+    "LSD additive: 100 ml / 70 ml (DIFF-CAP, DIFF-LUB) vs '4 ounces (118 ml)' (DIFF-FLUID)",
+    "Axle lubricant P/N 89021677 (DIFF-FLUID, DIFF-LUB) vs 12378261 (LUBE-CHG)",
+    "P&L labour guide lists U-joint R&R; factory description has none",
+    "P&L generic parts image 1560643494 shows a tripod inner joint; not used",
+    "5L40 reverse 3.03 (AT-GEN) vs 3.02 (W-GXP06)"
+  ],
+  "sources": [
+    {
+      "key": "PS-DESC",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%2FPropeller%20Shafts%2C%20Bearings%20and%20Joints/Drive%2FPropeller%20Shaft/Description%20and%20Operation/",
+      "title": "Propeller Shaft Description and Operation",
+      "images": [],
+      "kind": "factory"
+    },
+    {
+      "key": "PS-AUTO",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%2FPropeller%20Shafts%2C%20Bearings%20and%20Joints/Drive%2FPropeller%20Shaft/Service%20and%20Repair/Propeller%20Shaft%20Replacement%20%28Automatic%29/",
+      "title": "Propeller Shaft Replacement (Automatic)",
+      "images": [
+        "888199112",
+        "888189025",
+        "894628124",
+        "894634882",
+        "894604359"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "PS-Z0K",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%2FPropeller%20Shafts%2C%20Bearings%20and%20Joints/Drive%2FPropeller%20Shaft/Service%20and%20Repair/Propeller%20Shaft%20Replacement%20%28RPO%20ZOK%29/",
+      "title": "Propeller Shaft Replacement (RPO ZOK)",
+      "images": [
+        "894395675",
+        "894643946"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "PS-DLS",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%2FPropeller%20Shafts%2C%20Bearings%20and%20Joints/Drive%2FPropeller%20Shaft/Service%20and%20Repair/Propeller%20Shaft%2C%20Differential%2C%20and%20Driveline%20Support%20Replacement/",
+      "title": "Propeller Shaft, Differential, and Driveline Support Replacement (manual AR5 cars)",
+      "images": [
+        "894531821",
+        "894539675",
+        "894547335",
+        "885188223",
+        "888199112",
+        "894556241",
+        "894563873",
+        "894569204",
+        "894573722",
+        "894581422",
+        "894587913",
+        "894590098",
+        "894598721",
+        "894604359",
+        "894612405"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "PS-FTS",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Drive%2FPropeller%20Shaft/",
+      "title": "Propeller shaft fastener tightening specifications",
+      "images": [
+        "894872744"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "PS-SAL",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Drive%2FPropeller%20Shaft/",
+      "title": "Propeller shaft sealers, adhesives, lubricants",
+      "images": [
+        "894937407"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "DIFF-DESC",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Description%20and%20Operation/Rear%20Drive%20Axle/",
+      "title": "Rear Drive Axle Description and Operation",
+      "images": [
+        "887088385"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "LSD-DESC",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Description%20and%20Operation/Drive%20Axle%20-%20Locking%2FLimited%20Slip/",
+      "title": "Limited Slip Differential Description and Operation",
+      "images": [],
+      "kind": "factory"
+    },
+    {
+      "key": "AXLE-SPEC",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Differential%20Assembly/Rear%20Axle%20Specifications/",
+      "title": "Rear Axle Specifications",
+      "images": [
+        "889941142"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "AXLE-USAGE",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Differential%20Assembly/Rear%20Axle%20Usage/",
+      "title": "Rear Axle Usage",
+      "images": [
+        "889913927",
+        "890023213"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "DIFF-FTS",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Differential%20Assembly/Fastener%20Tightening%20Specifications/",
+      "title": "Differential fastener tightening specifications",
+      "images": [
+        "890191066"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "DIFF-CAP",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Differential%20Assembly/Fluid%20-%20Differential/",
+      "title": "Differential fluid capacity",
+      "images": [],
+      "kind": "factory"
+    },
+    {
+      "key": "DIFF-LUB",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Differential%20Assembly/System%20Specifications/Lubrication%20Specifications/",
+      "title": "Differential lubrication specifications (capacities table)",
+      "images": [
+        "890402951"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "DIFF-FLUID",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Differential%20Assembly/Fluid%20-%20Differential/",
+      "title": "Differential fluid type",
+      "images": [],
+      "kind": "factory"
+    },
+    {
+      "key": "DIFF-SAL",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Differential%20Assembly/System%20Specifications/Sealers%2C%20Adhesives%2C%20and%20Lubricants/",
+      "title": "Differential sealers (pinion nut threadlocker)",
+      "images": [
+        "890429522"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "CARRIER-BRKT",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Service%20and%20Repair/Removal%20and%20Replacement/Differential%20Carrier%20Bracket%20Replacement/",
+      "title": "Differential Carrier Bracket Replacement",
+      "images": [
+        "889572837",
+        "889582002",
+        "889589444"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "DIFF-REPL",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Service%20and%20Repair/Removal%20and%20Replacement/Differential%20Replacement/",
+      "title": "Differential Replacement",
+      "images": [
+        "885188223",
+        "888189025",
+        "888199112"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "LUBE-CHG",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Service%20and%20Repair/Removal%20and%20Replacement/Lubricant%20Change/",
+      "title": "Lubricant Change",
+      "images": [],
+      "kind": "factory"
+    },
+    {
+      "key": "AXLE-EXPL",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Diagrams/Rear%20Axle%20Disassembled%20Views/",
+      "title": "Rear Axle Disassembled Views",
+      "images": [
+        "889766150"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "LSD-EXPL",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Diagrams/Limited%20Slip%20Differential%20Disassembled%20Views/",
+      "title": "Limited Slip Differential Disassembled Views",
+      "images": [
+        "889723417"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "COVER",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Seals%20and%20Gaskets/Service%20and%20Repair/Differential%20Carrier%20Cover%20and%20Seal%20Replacement%20-%20Left%20Side/",
+      "title": "Differential Carrier Cover and Seal Replacement - Left Side",
+      "images": [
+        "884473149"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "PINION-SEAL",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Differential%20Assembly/Seals%20and%20Gaskets/Service%20and%20Repair/Drive%20Pinion%20Flange%2FYoke%20and%2For%20Oil%20Seal%20Replacement/",
+      "title": "Drive Pinion Flange/Yoke and/or Oil Seal Replacement",
+      "images": [],
+      "kind": "factory"
+    },
+    {
+      "key": "RPO",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Application%20and%20ID/RPO%20Code%20List/",
+      "title": "RPO Code List",
+      "images": [
+        "1454671314",
+        "1454687406"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "WDS-DESC",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Description%20and%20Operation/",
+      "title": "Wheel Drive Shafts Description and Operation",
+      "images": [],
+      "kind": "factory"
+    },
+    {
+      "key": "WDS-REPL",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Service%20and%20Repair/",
+      "title": "Wheel Drive Shaft Replacement",
+      "images": [
+        "892967279"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "WDS-EXPL",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Diagrams/",
+      "title": "Rear Wheel Drive Shaft Disassembled Views",
+      "images": [
+        "893272941"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "WDS-FTS",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Specifications/",
+      "title": "Wheel drive shaft fastener spec",
+      "images": [
+        "893359319"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "INNER-JT",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Constant%20Velocity%20Joint/Service%20and%20Repair/Wheel%20Drive%20Shaft%20Inner%20Joint%20and%20Boot%20Replacement/",
+      "title": "Wheel Drive Shaft Inner Joint and Boot Replacement",
+      "images": [
+        "891237113",
+        "891253283"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "OUTER-JT",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Constant%20Velocity%20Joint/Service%20and%20Repair/Wheel%20Drive%20Shaft%20Outer%20Joint%20and%20Boot%20Replacement/",
+      "title": "Wheel Drive Shaft Outer Joint and Boot Replacement",
+      "images": [
+        "891356148"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "HUB",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Wheel%20Hub/Service%20and%20Repair/Rear%20Suspension/",
+      "title": "Rear Wheel Bearing and Hub Replacement",
+      "images": [
+        "375553962",
+        "375589023"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "RSUSP-FTS",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Suspension/Rear%20Suspension/",
+      "title": "Rear suspension fastener specs",
+      "images": [
+        "1075375003"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "RSUSP-DESC",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Description%20and%20Operation/Rear%20Suspension%20Description%20and%20Operation/",
+      "title": "Rear Suspension Description and Operation",
+      "images": [],
+      "kind": "factory"
+    },
+    {
+      "key": "AT-FLANGE",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Seals%20and%20Gaskets/Service%20and%20Repair/Drive%20Flange%20and%20Seal%20Replacement/",
+      "title": "5L40-E Drive Flange and Seal Replacement",
+      "images": [
+        "692847424"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "AT-SUPPORT",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Cross-Member/Service%20and%20Repair/Transmission%20Support%20Replacement%20%28Automatic%20Transmission%29/",
+      "title": "Transmission Support Replacement (Automatic Transmission)",
+      "images": [
+        "1060131103",
+        "1060152269"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "REAR-XMBR",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Cross-Member/Service%20and%20Repair/Rear%20Suspension%20Support%20Crossmember%20Replacement/",
+      "title": "Rear Suspension Support Crossmember Replacement",
+      "images": [
+        "1060038645"
+      ],
+      "kind": "factory"
+    },
+    {
+      "key": "MT-Z0K",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/Removal%20and%20Replacement/Transmission%20Replacement%20%28With%20Z0K%29/",
+      "title": "Manual Transmission Replacement (With Z0K)",
+      "images": [],
+      "kind": "factory"
+    },
+    {
+      "key": "MT-NOZ0K",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/Removal%20and%20Replacement/Transmission%20Replacement%20%28Without%20Z0K%29/",
+      "title": "Manual Transmission Replacement (Without Z0K)",
+      "images": [],
+      "kind": "factory"
+    },
+    {
+      "key": "RUNOUT",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Body%20and%20Frame/Testing%20and%20Inspection/Vibration%20Diagnosis%20and%20Correction/Specifications/Driveline%20Runout%20Specifications/",
+      "title": "Driveline Runout Specifications (GM generic)",
+      "images": [
+        "1347199829"
+      ],
+      "kind": "factory (generic GM table)"
+    },
+    {
+      "key": "AT-GEN",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Specifications/Mechanical%20Specifications/Transmission%20General%20Specifications/",
+      "title": "5L40 Transmission General Specifications",
+      "images": [
+        "873482020"
+      ],
+      "kind": "factory (generic 5L40 table)"
+    },
+    {
+      "key": "PL-PS",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Transmission%20and%20Drivetrain/Drive%2FPropeller%20Shafts%2C%20Bearings%20and%20Joints/Drive%2FPropeller%20Shaft/Parts%20Information/",
+      "title": "P&L propeller shaft parts",
+      "images": [],
+      "kind": "factory (Parts and Labor)"
+    },
+    {
+      "key": "PL-PS-LAB",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Transmission%20and%20Drivetrain/Drive%2FPropeller%20Shafts%2C%20Bearings%20and%20Joints/Drive%2FPropeller%20Shaft/Labor%20Times/",
+      "title": "P&L propeller shaft labor times",
+      "images": [],
+      "kind": "labor guide (generic)"
+    },
+    {
+      "key": "PL-CARRIER",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Transmission%20and%20Drivetrain/Differential%20Assembly/Differential%20Carrier/Parts%20Information/",
+      "title": "P&L differential carrier",
+      "images": [],
+      "kind": "factory (Parts and Labor)"
+    },
+    {
+      "key": "PL-CLUTCH",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Transmission%20and%20Drivetrain/Differential%20Assembly/Differential%20Clutch/Parts%20Information/",
+      "title": "P&L LSD clutch disc set",
+      "images": [],
+      "kind": "factory (Parts and Labor)"
+    },
+    {
+      "key": "PL-RING",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Transmission%20and%20Drivetrain/Differential%20Assembly/Ring%20Gear/Parts%20Information/",
+      "title": "P&L ring gear",
+      "images": [],
+      "kind": "factory (Parts and Labor)"
+    },
+    {
+      "key": "PL-FLANGE",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Transmission%20and%20Drivetrain/Differential%20Assembly/Pinion%20Flange/Parts%20Information/",
+      "title": "P&L pinion flange",
+      "images": [],
+      "kind": "factory (Parts and Labor)"
+    },
+    {
+      "key": "PL-AXLE",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Axle%20Shaft/Parts%20Information/",
+      "title": "P&L axle shaft",
+      "images": [],
+      "kind": "factory (Parts and Labor)"
+    },
+    {
+      "key": "PL-CV",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Constant%20Velocity%20Joint/Parts%20Information/",
+      "title": "P&L CV joint",
+      "images": [],
+      "kind": "factory (Parts and Labor)"
+    },
+    {
+      "key": "PL-BOOT",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Constant%20Velocity%20Joint%20Boot/Parts%20Information/",
+      "title": "P&L CV boots",
+      "images": [],
+      "kind": "factory (Parts and Labor)"
+    },
+    {
+      "key": "PL-HUB",
+      "url": "https://charm.li/Saturn/2008/Sky%20L4-2.0L%20Turbo/Parts%20and%20Labor/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Wheel%20Hub/Parts%20Information/",
+      "title": "P&L hub and bearing",
+      "images": [],
+      "kind": "factory (Parts and Labor)"
+    },
+    {
+      "key": "W-SAT08",
+      "url": "https://allcarcentral.com/Saturn_pdf/saturn_Sky_2008_specs.pdf",
+      "title": "Saturn.com SKY print-pricing/spec pages, printed 2008-04-20 (original http://www.saturn.com/saturn/vehicles/print_pricing.html?sky)",
+      "images": [],
+      "kind": "secondary"
+    },
+    {
+      "key": "W-GXP06",
+      "url": "http://www.autoinfo.jp/release/060101_Solstice_GXP.pdf",
+      "title": "GM/Pontiac release 'Pontiac reveals Solstice GXP performance variant', 2006-01-01 (sister car, same LNF and transmissions)",
+      "images": [],
+      "kind": "secondary"
+    },
+    {
+      "key": "W-MW",
+      "url": "https://www.motorweek.org/reviews/road_tests/2007_saturn_sky_redline",
+      "title": "MotorWeek road test 2007 Saturn Sky Redline (undated page)",
+      "images": [],
+      "kind": "secondary"
+    }
+  ],
+  "images_dir": "research/raw/driveline/"
+}

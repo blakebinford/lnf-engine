@@ -19,6 +19,8 @@
 
 import { ENGINE, CYL_Z, PIN_PHASE, pistonPinY } from './engine.js';
 import { anchorsOf } from '../render/shapes.js';
+import { drivelineParts, FRONT_AXLE, TIRE_R } from './driveline.js';
+import { FINAL_DRIVE } from './drivetrain.js';
 
 const cz = (n) => CYL_Z[n - 1];
 const E = (stage, dir, dist) => ({ stage, dir, dist });
@@ -727,11 +729,15 @@ export const PARTS = [
   // ---------------------------------------------------------------- Fuel
   {
     id: 'fuel_tank', name: 'Fuel tank (ghost)', system: 'context', ghost: true,
-    shape: { type: 'rbox', w: 760, h: 260, d: 380, r: 30 },
+    shape: { type: 'group', items: [
+      { type: 'rbox', w: 300, h: 260, d: 380, r: 30, at: [-230, 0, 0] },
+      { type: 'rbox', w: 300, h: 260, d: 380, r: 30, at: [230, 0, 0] },
+      { type: 'rbox', w: 180, h: 90, d: 380, r: 20, at: [0, 85, 0] },
+    ] },
     pos: [0, 40, 1450],
     explode: [],
     feeds: { from: [], to: ['fuel_pump_module'] },
-    desc: 'The fuel tank sits behind the seats. Shown only so the fuel line has somewhere to come from.',
+    desc: 'The fuel tank sits behind the seats and straddles the propeller shaft tunnel. Shown only so the fuel line has somewhere to come from; its shape is estimated.',
     symptoms: [], codes: [], pn: '', source: 'SM (canister at the tank behind the seats)', confidence: 'estimated',
   },
   {
@@ -2060,16 +2066,21 @@ export const PARTS = [
   },
   {
     id: 'front_tires', name: 'Front tires (ghost)', system: 'context', ghost: true,
-    shape: { type: 'group', items: [{ type: 'cyl', r: 330, h: 240, axis: 'x', at: [-790, 70, -140] }, { type: 'cyl', r: 330, h: 240, axis: 'x', at: [790, 70, -140] }] },
-    pos: [0, 0, 0], opacity: 0.08,
+    shape: { type: 'group', items: [-1, 1].map((s) => ({ type: 'cyl', r: TIRE_R, h: 245, axis: 'z', at: [0, 0, s * 771] })) },
+    pos: [0, FRONT_AXLE.y, FRONT_AXLE.z], rot: [0, 90, 0], opacity: 0.08,
+    anim: { type: 'drive', member: 'output', k: -1 / FINAL_DRIVE },
     explode: [],
     feeds: { from: [], to: [] },
-    desc: 'Front tires for scale.', symptoms: [], codes: [], pn: '', source: 'SCAN (wheel well position); estimated', confidence: 'estimated',
+    desc: 'Front wheels and P245/45R18 tires for scale. They roll at the same speed as the rear wheels when the car is driving.', symptoms: [], codes: [], pn: '', source: 'SCAN (wheel well position); front track 1542 mm (Saturn 2008 spec); estimated', confidence: 'estimated',
   },
 ];
 
 // Layout constants shared with the flow and wiring data.
 export const LAYOUT = { TURBO, RAIL, PLENUM, AIRBOX, CAC, TSTAT, WP, RAD, SURGE, CAM_X, CAM_Y, HEAD_TOP, TB_Z, DECK };
+
+// ---- Transmission and driveline
+const TRANS_FLANGE_Z = 1180;   // 5L40-E drive flange (placeholder until the transmission is placed)
+PARTS.push(...drivelineParts(TRANS_FLANGE_Z));
 
 // ---- Connectors and harness branches ---------------------------------------------------------------------------
 // Every connector in the model reports where its wires leave (the taped tail of its pigtail), which way they leave,
