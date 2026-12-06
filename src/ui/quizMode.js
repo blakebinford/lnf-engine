@@ -5,10 +5,11 @@ import { renderInfo } from './explore.js';
 
 const SKIP = new Set(['cylinders', 'oil_gallery', 'engine_harness', 'top_cover', 'crank_sprockets', 'G102', 'G105', 'G106']);
 const KEY = 'lnf-quiz-best';
+const readBest = () => { try { return Number(localStorage.getItem(KEY) ?? 0) || 0; } catch { return 0; } };
 
 export function createQuizMode(app) {
   const pool = (sys) => app.parts.filter((p) => !p.ghost && p.selectable !== false && !SKIP.has(p.id) && (!sys || p.system === sys));
-  const st = { sys: null, target: null, score: 0, tries: 0, wrong: 0, streak: 0, feedback: null, revealed: false, best: Number(localStorage.getItem(KEY) ?? 0) };
+  const st = { sys: null, target: null, score: 0, tries: 0, wrong: 0, streak: 0, feedback: null, revealed: false, best: readBest() };
   let timer = null;
 
   function next() {
@@ -78,7 +79,7 @@ export function createQuizMode(app) {
       if (id === st.target.id) {
         st.score++;
         st.streak++;
-        if (st.streak > st.best) { st.best = st.streak; localStorage.setItem(KEY, String(st.best)); }
+        if (st.streak > st.best) { st.best = st.streak; try { localStorage.setItem(KEY, String(st.best)); } catch { /* storage unavailable */ } }
         st.feedback = { ok: true, text: `Yes! That is the ${st.target.name.toLowerCase()}.` };
         app.view.select(id);
         render();
