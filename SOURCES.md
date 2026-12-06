@@ -284,6 +284,10 @@ Corrections made from the scan and owner photos: cam cover and coils were 55 to 
 
 Every hose, pipe and line in the model ends at a named connection point on the part it joins (a spigot, neck, nipple or fitting with a position, an outward direction and an outside radius). Rubber hoses slide about 16 mm over their spigot and get a clamp; metal lines end in a fitting nut; exhaust joints are flanged. The points are defined once in `src/data/parts.js` (`PORT`) and `scripts/check-joints.mjs` reports any end that does not meet its part. The connections themselves (what joins what) come from SM, SCAN and OWNER photos as listed above; the exact spigot positions and angles on each part are estimated.
 
+## 6d. Harness branches and connector ends
+
+Every modeled connector reports where its wires leave it: a short pigtail of loose wires out of the back of the plug, a tape wrap, then the harness branch. Each branch runs from that tape wrap to the nearest point on a harness run, and the same branches are the paths the circuit wires follow in Wiring mode, so each circuit now ends at the back of its connector instead of the middle of the part. Injectors and the fuel rail pressure sensor hang off the injector jumper harness, which joins the engine harness at X162 (SM: "Engine Harness to the Fuel Injector Jumper Harness"). X100 sits in the run below the fuse block (SM location). The small runs added to carry branches (over the outboard top of the intake manifold, low on the intake side, along the fuel rail, down the rear of the head, down the passenger side of the firewall, to the fan) and every branch path are estimated; the scan shows wiring over the intake manifold but cannot resolve individual branches.
+
 ## 7. Part numbers
 
 From PL where listed (45 parts), from GMPC otherwise (13 parts). Six PL entries are wrong for this engine (purge solenoid, catalytic converter, ECT sensor, knock sensor year range, "boost solenoid" naming, turbo oil return) and use the GMPC number. Details and alternates in `research/partnumbers.md`.

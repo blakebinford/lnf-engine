@@ -18,6 +18,7 @@
 // Coordinates: +X passenger side, +Y up, +Z rearward; origin = crank centerline at block front face.
 
 import { ENGINE, CYL_Z, PIN_PHASE, pistonPinY } from './engine.js';
+import { anchorsOf } from '../render/shapes.js';
 
 const cz = (n) => CYL_Z[n - 1];
 const E = (stage, dir, dist) => ({ stage, dir, dist });
@@ -99,14 +100,26 @@ const ECM_POS = [-800, 290, 525];                  // left rear corner of the ba
 const FUSE_POS = [552, 453, 412];                  // right rear corner, high on the apron (SM, OM, OWNER); position, height and 25.6 deg twist from SCAN
 const BATT_POS = [548, 150, 500];                  // under the fuse block, outboard of the right rail (SM, OWNER)
 // Engine harness trunks (SM routing views 675762739 and 675792396; exact paths estimated).
+// Fuse block harness exit and the junction just below it where the cowl, fender and firewall runs split (SCAN, OWNER photos).
+const HJ = [471, 360, 373];
+const X100_AT = { pos: [405, 386, 425], rot: [0, 124.5, 0] };     // below the fuse block, in the run toward the cowl (SM)
 export const HARNESS = {
-  cowl: [[-772, 320, 520], [-600, 345, 505], [-430, 360, 505], [-250, 420, 505], [-62, 476, 470], [150, 424, 492], [330, 400, 470], [470, 400, 395]],
+  cowl: [[-640, 430, 515], [-600, 345, 505], [-430, 360, 505], [-250, 420, 505], [-62, 476, 470], [150, 424, 492], [330, 400, 470], [364, 386, 452], [446, 386, 397], HJ],
   // Foil-wrapped section along the exhaust side of the cam cover (SCAN, OWNER photos).
   top: [[-62, 476, 470], [-10, 470, 470], [60, 445, 450], [88, 425, 400], [88, 425, 300], [88, 428, 200], [86, 432, 100], [80, 440, 20], [108, 336, -30], [112, 262, -30]],
   left: [[-430, 360, 505], [-300, 300, 445], [-252, 228, 360], [-246, 198, 250], [-246, 198, 130], [-254, 210, 0], [-276, 232, -120], [-360, 160, -420], [-430, 82, -752]],
   // Corrugated harness from the fuse block along the passenger inner fender, around the spring tower, to the front (SCAN, OWNER photos).
-  pass: [[470, 400, 395], [405, 368, 310], [400, 372, 280], [437, 392, 227], [477, 390, 153], [495, 335, 66], [470, 312, 0], [452, 250, -200], [440, 150, -450], [432, 90, -660], [430, 82, -712]],
-}
+  pass: [HJ, [405, 368, 310], [400, 372, 280], [437, 392, 227], [477, 390, 153], [495, 335, 66], [470, 312, 0], [452, 250, -200], [440, 150, -450], [432, 90, -660], [430, 82, -712]],
+  // Smaller runs that carry the branches out to groups of connectors (paths estimated; SCAN shows wiring over the outboard top of the intake manifold).
+  leftTop: [[-250, 420, 505], [-285, 414, 420], [-302, 408, 300], [-304, 404, 180], [-300, 398, 60], [-310, 380, -40], [-325, 355, -105]],
+  leftLow: [[-246, 198, 250], [-236, 110, 300], [-222, 52, 350], [-212, 40, 420]],
+  injJumper: [[-170, 132, 174], [-170, 150, 212], [-166, 230, 222], [-164, 286, 215]],      // from X162 up between runners 2 and 3
+  injRail: [[-150, 282, -75], [-164, 286, -20], [-164, 286, 215], [-164, 286, 400]],         // along the fuel rail under the runners
+  rearR: [[88, 425, 400], [110, 385, 440], [150, 300, 455], [176, 242, 462]],
+  firewallR: [HJ, [505, 300, 450], [470, 150, 560], [430, -40, 620], [410, -95, 655]],
+  fan: [[452, 250, -200], [300, 230, -380], [130, 205, -425], [70, 185, -430]],
+};
+const HARNESS_R = { injJumper: 5.5, injRail: 5.5, leftLow: 7, rearR: 7, fan: 6, firewallR: 7, leftTop: 8 };
 
 // ---- Connection points ----------------------------------------------------------------------------------------
 // Every hose, pipe and line ends at a port: p = center of the mouth (world mm), d = unit direction pointing out of the
@@ -155,11 +168,11 @@ const PORT = {
   tbIn: { p: step(TB.pos, TB_DIR, 28), d: TB_DIR, r: 39.5 },
   radIn: port([0, RAD.y, RAD.z], [-22, 0, 0], [280, 130, 50], [0, 0, 1], 18),
   radOut: port([0, RAD.y, RAD.z], [-22, 0, 0], [280, -120, 50], [0, 0, 1], 18),
-  headOut: { p: [112, 352, 0], d: unit([0.45, -0.15, -0.88]), r: 18 },
+  headOut: { p: [118, 352, 10], d: unit([0.75, -0.1, -0.65]), r: 18 },
   headOil: { p: [107, 318, 30], d: [1, 0, 0], r: 5 },
-  headCoolant: { p: [107, 345, 22], d: [1, 0, 0], r: 5 },
-  blockOilReturn: { p: [136, 30, 250], d: [1, 0, 0], r: 9 },
-  tstatIn: { p: [TSTAT.x + 60, TSTAT.y - 14, TSTAT.z], d: [1, 0, 0], r: 17 },
+  headCoolant: { p: [107, 345, 62], d: [1, 0, 0], r: 5 },
+  blockOilReturn: { p: [132, 80, 262], d: [1, 0, 0], r: 9 },
+  tstatIn: { p: [TSTAT.x + 28, TSTAT.y - 20, TSTAT.z - 62], d: [0, 0, -1], r: 17 },
   tstatHeaterA: { p: [TSTAT.x + 10, TSTAT.y + 26, TSTAT.z + 51], d: [0, 0, 1], r: 9 },
   tstatHeaterB: { p: [TSTAT.x - 10, TSTAT.y + 26, TSTAT.z + 51], d: [0, 0, 1], r: 9 },
   tstatSurge: { p: [TSTAT.x - 18, TSTAT.y + 54, TSTAT.z + 16], d: [0, 1, 0], r: 6 },
@@ -169,7 +182,7 @@ const PORT = {
   surgeOut: { p: [SURGE.x + 60, SURGE.y - 80, SURGE.z + 70], d: [0, -1, 0], r: 7 },
   chraOilIn: { p: [TURBO.x, TURBO.y + 45, TURBO.turb - 46], d: [0, 1, 0], r: 6 },
   chraOilOut: { p: [TURBO.x, TURBO.y - 44, TURBO.turb - 46], d: [0, -1, 0], r: 10 },
-  chraCoolIn: { p: [TURBO.x - 44, TURBO.y + 10, TURBO.turb - 46], d: [-1, 0, 0], r: 4.5 },
+  chraCoolIn: { p: [TURBO.x - 28.8, TURBO.y + 30.4, TURBO.turb - 46], d: unit([-0.6, 0.8, 0]), r: 4.5 },
   chraCoolOut: { p: [TURBO.x - 44, TURBO.y - 10, TURBO.turb - 46], d: [-1, 0, 0], r: 4.5 },
   turbOut: { p: [TURBO.x, TURBO.y, TURBO.turb + 44], d: [0, 0, 1], r: 34 },
   catIn: { p: step(CAT.at, CAT_AXIS, 128), d: CAT_AXIS, r: 36 },
@@ -825,11 +838,7 @@ export const PARTS = [
   },
   ...[1, 2, 3, 4].map((n) => ({
     id: `injector_${n}`, name: `Fuel injector ${n}`, system: 'fuel', shapeKey: 'injector', group: 'injectors',
-    shape: { type: 'group', items: [
-      { type: 'cyl', r: 8, h: 70, axis: 'x' },
-      { type: 'cyl', r: 4, h: 22, axis: 'x', at: [46, 0, 0] },
-      { type: 'box', w: 18, h: 18, d: 22, at: [-36, 6, 0] },
-    ] },
+    shape: { type: 'injector' },
     pos: [-78, 248, cz(n)], rot: [0, 0, 19],
     explode: [HEAD_LIFT, E(3, [-1, 0.2, 0], 160)],
     anim: { type: 'injector', cyl: n },
@@ -1179,7 +1188,7 @@ export const PARTS = [
   {
     id: 'wastegate_solenoid', name: 'Wastegate (boost control) solenoid', system: 'exhaust',
     shape: { type: 'solenoid', len: 34, nipples: 3, wireDir: 'y' },
-    pos: [TURBO.x + 6, TURBO.y - 6, TURBO.comp - 92],
+    pos: [TURBO.x + 66, TURBO.y - 46, TURBO.comp - 76],
     explode: [E(1, [1, 0, -1], 220)],
     feeds: { from: ['ecm'], to: ['wastegate_actuator'] },
     desc: 'A pulse-width-modulated valve that bleeds pressure from the wastegate actuator line. More duty cycle means more boost: about 100% at low rpm full throttle, 65-80% higher up. If it is off, boost tops out near 140 kPa manifold pressure.',
@@ -1274,8 +1283,8 @@ export const PARTS = [
     id: 'thermostat_housing', name: 'Thermostat and housing', system: 'cooling',
     shape: { type: 'group', items: [
       { type: 'rbox', w: 56, h: 76, d: 64, r: 8 },
-      { type: 'cyl', r: 17, h: 40, axis: 'x', at: [40, -14, 0] },
-      { type: 'torus', R: 17, r: 2, axis: 'x', at: [52, -14, 0], tone: 'mainDark' },
+      { type: 'cyl', r: 17, h: 36, axis: 'z', at: [28, -20, -44] },
+      { type: 'torus', R: 17, r: 2, axis: 'z', at: [28, -20, -56], tone: 'mainDark' },
       { type: 'cyl', r: 9, h: 34, axis: 'z', at: [10, 26, 34] },
       { type: 'cyl', r: 9, h: 34, axis: 'z', at: [-10, 26, 34] },
       ...[[-22, 30], [22, 30], [-22, -30], [22, -30]].map(([x, z]) => ({ type: 'cyl', r: 5, h: 6, seg: 6, at: [x, 40, z], tone: 'metal' })),
@@ -1305,7 +1314,7 @@ export const PARTS = [
   },
   {
     id: 'water_transfer_pipe', name: 'Water feed tube (thermostat to pump)', system: 'cooling',
-    shape: { type: 'pipe', r: 14, bend: 50, pts: [[TSTAT.x, TSTAT.y - 30, TSTAT.z - 20], [130, 40, 330], [130, 30, 60], [WP.x + 10, WP.y + 10, 10]] },
+    shape: { type: 'pipe', r: 14, bend: 50, pts: [[TSTAT.x, TSTAT.y - 30, TSTAT.z - 20], [TSTAT.x, TSTAT.y - 40, TSTAT.z - 10], [160, 40, 420], [160, 20, 330], [160, 20, 40], [164, 10, -8], [136, 8, -8]] },
     pos: [0, 0, 0],
     explode: [E(1, [1, -0.3, 0], 200)],
     feeds: { from: ['thermostat_housing'], to: ['water_pump'] },
@@ -1340,6 +1349,7 @@ export const PARTS = [
       { type: 'cyl', r: 46, h: 20, axis: 'z' },
       { type: 'cyl', r: 48, h: 70, axis: 'z', at: [0, 0, 40], tone: 'dark' },
       ...[0, 1, 2, 3].map((i) => ({ type: 'box', w: 12, h: 180, d: 8, at: [0, 0, 30], rot: [0, 0, 45 + i * 90], tone: 'black' })),
+      { type: 'plug', w: 22, h: 14, d: 20, wires: 3, wireDir: 'z', at: [24, 24, 82] },
     ] },
     pos: [0, RAD.y + 10, RAD.z + 60], rot: [-22, 0, 0],
     explode: [E(1, [0, 0, -1], 300)],
@@ -1353,7 +1363,7 @@ export const PARTS = [
   {
     id: 'radiator_hose_upper', name: 'Upper radiator hose (inlet)', system: 'cooling',
     shape: { type: 'group', items: [
-      { type: 'tube', r: 20.5, pts: route(PORT.headOut, [[175, 325, -110], [262, 290, -380]], PORT.radIn) },
+      { type: 'tube', r: 20.5, pts: route(PORT.headOut, [[180, 300, -100], [206, 272, -200], [214, 262, -300], [222, 256, -420], [250, 256, -505]], PORT.radIn) },
       clampAt(PORT.headOut, 20.5), clampAt(PORT.radIn, 20.5),
     ] },
     pos: [0, 0, 0],
@@ -1368,7 +1378,7 @@ export const PARTS = [
   {
     id: 'radiator_hose_lower', name: 'Lower radiator hose (outlet)', system: 'cooling',
     shape: { type: 'group', items: [
-      { type: 'tube', r: 20.5, pts: route(PORT.radOut, [[330, -40, -300], [300, -20, 60], [240, 40, 330]], PORT.tstatIn) },
+      { type: 'tube', r: 20.5, pts: route(PORT.radOut, [[330, -40, -300], [266, -20, 40], [212, 10, 250], [188, 64, 300]], PORT.tstatIn, { leadB: 30 }) },
       clampAt(PORT.radOut, 20.5), clampAt(PORT.tstatIn, 20.5),
     ] },
     pos: [0, 0, 0],
@@ -1437,7 +1447,7 @@ export const PARTS = [
   {
     id: 'turbo_coolant_feed', name: 'Turbo coolant feed line', system: 'cooling',
     shape: { type: 'group', items: [
-      { type: 'pipe', r: 5, bend: 30, pts: route(PORT.headCoolant, [[124, 392, 60], [118, 396, 190], [170, 340, 245]], PORT.chraCoolIn, { lead: 18, leadB: 30, ins: 6 }) },
+      { type: 'pipe', r: 5, bend: 30, pts: route(PORT.headCoolant, [[124, 392, 96], [118, 396, 190], [150, 388, 305], [212, 346, 308]], PORT.chraCoolIn, { lead: 18, leadB: 30, ins: 6 }) },
       fittingAt(PORT.headCoolant, 5), fittingAt(PORT.chraCoolIn, 4.5),
     ] },
     pos: [0, 0, 0],
@@ -1557,7 +1567,7 @@ export const PARTS = [
   {
     id: 'turbo_oil_feed', name: 'Turbo oil feed line', system: 'lubrication',
     shape: { type: 'group', items: [
-      { type: 'pipe', r: 5, bend: 30, tone: 'metal', pts: route(PORT.headOil, [[126, 318, 90], [124, 316, 200], [160, 334, 250], [235, 360, 262]], PORT.chraOilIn, { lead: 20, leadB: 30, ins: 6 }) },
+      { type: 'pipe', r: 5, bend: 30, tone: 'metal', pts: route(PORT.headOil, [[126, 318, 90], [124, 316, 200], [150, 322, 272], [200, 330, 268], [245, 345, 270]], PORT.chraOilIn, { lead: 20, leadB: 30, ins: 6 }) },
       fittingAt(PORT.headOil, 5), fittingAt(PORT.chraOilIn, 5),
     ] },
     pos: [0, 0, 0],
@@ -1572,7 +1582,7 @@ export const PARTS = [
   {
     id: 'turbo_oil_return', name: 'Turbo oil return (drain)', system: 'lubrication',
     shape: { type: 'group', items: [
-      { type: 'pipe', r: 9, bend: 30, pts: route(PORT.chraOilOut, [[250, 120, 258]], PORT.blockOilReturn, { lead: 40, ins: 8 }) },
+      { type: 'pipe', r: 9, bend: 30, pts: route(PORT.chraOilOut, [[235, 112, 262]], PORT.blockOilReturn, { lead: 40, ins: 8 }) },
       fittingAt(PORT.chraOilOut, 9), { type: 'disc', r: 15, h: 6, dir: [1, 0, 0], at: step(PORT.blockOilReturn.p, [1, 0, 0], 3), tone: 'metal' },
     ] },
     pos: [0, 0, 0],
@@ -1837,7 +1847,7 @@ export const PARTS = [
   },
   {
     id: 'engine_harness', name: 'Engine wiring harness', system: 'electrical', color: '#3a3f46', texture: 'loom', texRepeat: [140, 1],
-    shape: { type: 'group', items: Object.values(HARNESS).map((pts) => ({ type: 'tube', r: 9, pts, tension: 0.3 })) },
+    shape: { type: 'group', items: Object.entries(HARNESS).map(([k, pts]) => ({ type: 'tube', r: HARNESS_R[k] ?? 9, pts, tension: 0.3 })) },
     pos: [0, 0, 0],
     explode: [E(1, [0, 1, 0], 120)],
     feeds: { from: ['ecm', 'fuse_block'], to: ECM_INPUTS },
@@ -1912,7 +1922,7 @@ export const PARTS = [
   {
     id: 'X100', name: 'Inline connector X100 (engine to body)', system: 'electrical',
     shape: { type: 'inline', w: 74, h: 42, d: 30, bolt: true, bundle: 15 },
-    pos: [470, 205, 470],
+    pos: X100_AT.pos, rot: X100_AT.rot,
     explode: [],
     feeds: { from: ['engine_harness'], to: ['accelerator_pedal', 'ebcm', 'ftp_sensor'] },
     desc: 'The 36-way connector that joins the engine harness to the instrument panel and body harness, below the underhood fuse block. The pedal sensor circuits, serial data to the ABS module and the fuel tank sensor circuits pass through it.',
@@ -2060,3 +2070,72 @@ export const PARTS = [
 
 // Layout constants shared with the flow and wiring data.
 export const LAYOUT = { TURBO, RAIL, PLENUM, AIRBOX, CAC, TSTAT, WP, RAD, SURGE, CAM_X, CAM_Y, HEAD_TOP, TB_Z, DECK };
+
+// ---- Connectors and harness branches ---------------------------------------------------------------------------
+// Every connector in the model reports where its wires leave (the taped tail of its pigtail), which way they leave,
+// and where the back of the connector is. A harness branch runs from that tail to the nearest point on a trunk.
+// The same branches are the paths the circuit wires follow in Wiring mode.
+const CONN_TYPES = /"type":"(plug|coil|injector|sensorCyl|knockSensor|mapSensor|threadSensor|o2sensor|solenoid|alternator|starter|throttleBody|ecm|fuseBlock|inline|ground)"/;
+export const CONNECTORS = {};
+{
+  const cache = new Map();
+  for (const p of PARTS) {
+    if (p.ghost || !CONN_TYPES.test(JSON.stringify(p.shape))) continue;
+    const key = p.shapeKey ?? p.id;
+    if (!cache.has(key)) cache.set(key, anchorsOf(p.shape));
+    const o = p.pos ?? [0, 0, 0];
+    CONNECTORS[p.id] = cache.get(key).map((a) => ({ name: a.name, tail: step(o, rotate(a.tail, p.rot), 1), dir: rotate(a.dir, p.rot), back: step(o, rotate(a.back, p.rot), 1) }));
+  }
+}
+// Trunk points exactly as the wiring graph densifies them (every 60 mm or less), so branches join the graph.
+const TRUNK_PTS = [];
+for (const [k, poly] of Object.entries(HARNESS)) {
+  for (let i = 0; i < poly.length; i++) {
+    if (i > 0) {
+      const a = poly[i], b = poly[i - 1];
+      const n = Math.floor(Math.hypot(...a.map((v, j) => v - b[j])) / 60);
+      for (let s = 1; s < n; s++) TRUNK_PTS.push({ k, p: b.map((v, j) => v + (a[j] - v) * (s / n)) });
+    }
+    TRUNK_PTS.push({ k, p: poly[i] });
+  }
+}
+const dist3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const BRANCH_R = { ecm: 11, fuse_block: 12, starter: 2.6, G102: 3.5, G103: 3.5, G104: 3.5, G105: 3.5 };
+const NO_BRANCH = new Set(['G106']);   // G106 is the battery negative cable's own ground
+export const BRANCH_ROUTES = {};
+const branchItems = [];
+for (const [id, list] of Object.entries(CONNECTORS)) {
+  if (NO_BRANCH.has(id)) continue;
+  for (const c of list) {
+    if (TRUNK_PTS.some((q) => dist3(q.p, c.tail) < 14)) continue;
+    // Injectors and the rail pressure sensor hang off the injector jumper; everything else off the engine harness.
+    const jumper = /^injector_|^frp_sensor$/.test(id);
+    let best = null;
+    for (const q of TRUNK_PTS) {
+      if (/^inj/.test(q.k) !== jumper) continue;
+      const d = dist3(q.p, c.tail); if (!best || d < best.d) best = { d, p: q.p };
+    }
+    if (!best || best.d < 14) continue;                       // already sits on a trunk (inline connectors)
+    const lead = Math.max(10, Math.min(45, best.d * 0.35));
+    const L = step(c.tail, c.dir, lead);
+    const toL = unit(L.map((v, i) => v - best.p[i]));
+    const mid = step(best.p, toL, Math.min(40, dist3(L, best.p) / 2));
+    const pts = [step(c.tail, c.dir, -8), c.tail, L, mid, best.p];
+    BRANCH_ROUTES[`br:${id}:${c.name ?? 0}`] = [c.tail, L, mid, best.p];
+    branchItems.push({ type: 'tube', r: BRANCH_R[id] ?? (c.name === 'X2' && id === 'generator' ? 4.5 : 3.8), pts, tension: 0.4 });
+  }
+}
+// X162 joins the engine harness (side A) to the injector jumper (side B): wires pass straight through it.
+BRANCH_ROUTES.x162 = CONNECTORS.X162.map((c) => c.tail);
+PARTS.push({
+  id: 'harness_branches', name: 'Engine harness branches', system: 'electrical', color: '#3a3f46', texture: 'loom', texRepeat: [24, 1],
+  shape: { type: 'group', items: branchItems },
+  pos: [0, 0, 0],
+  explode: [E(1, [0, 1, 0], 120)],
+  feeds: { from: ['engine_harness'], to: ECM_INPUTS },
+  desc: 'The short branches of the engine harness. Each one leaves a main bundle and runs to one connector: a coil, an injector, a sensor or a solenoid. At the connector the loose wires come out of the loom under a wrap of tape and go into the back of the plug. A chafed branch is a common cause of an intermittent code for just one sensor.',
+  symptoms: ['A code for one sensor that comes and goes', 'Codes that change when you wiggle the harness'],
+  codes: [],
+  pn: 'Part of the engine harness (not sold separately)',
+  source: 'Branch paths estimated from the connector positions; connectors from SM location views', confidence: 'estimated',
+});

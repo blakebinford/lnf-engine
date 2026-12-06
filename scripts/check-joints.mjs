@@ -6,7 +6,10 @@ import { PARTS } from '../src/data/parts.js';
 import { build } from '../src/render/shapes.js';
 const D2R = Math.PI / 180;
 const q = (rot) => new THREE.Quaternion().setFromEuler(new THREE.Euler((rot?.[0] ?? 0) * D2R, (rot?.[1] ?? 0) * D2R, (rot?.[2] ?? 0) * D2R, 'XYZ'));
-const only = process.argv[2] ? process.argv[2].split(',') : null;
+const args = process.argv.slice(2);
+const clash = args.includes('--clash');
+const onlyArg = args.find((a) => !a.startsWith('--'));
+const only = onlyArg ? onlyArg.split(',') : null;
 // world triangles per part
 const parts = [];
 for (const p of PARTS) {
@@ -60,6 +63,30 @@ const walk = (s, m, id, path) => {
   }
 };
 for (const P of parts) if (!only || only.includes(P.p.id)) walk(P.p.shape, P.m, P.p.id, 'shape');
+if (clash) {
+  // --clash: walk each hose or pipe centerline and report where it passes through another part.
+  const IGNORE = new Set(['engine_harness', 'harness_branches', 'cylinders', 'oil_gallery']);
+  const seen = new Set();
+  for (const e of ends) {
+    const key = e.id + e.path; if (seen.has(key)) continue; seen.add(key);
+    const P = parts.find((q) => q.p.id === e.id);
+    const items = []; const walk2 = (s, path) => { if (s.type === 'group') s.items.forEach((it, i) => walk2(it, `${path}.${i}`)); else if (path === e.path) items.push(s); };
+    walk2(P.p.shape, 'shape');
+    const s = items[0]; if (!s) continue;
+    const pts = s.pts.map((q) => new THREE.Vector3(...q).applyMatrix4(P.m));
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', s.tension ?? 0.5);
+    const len = curve.getLength(); let worst = { c: Infinity };
+    for (let u = 0.08; u <= 0.92; u += 8 / len) {
+      const q = curve.getPointAt(u);
+      for (const O of parts) {
+        if (O.p.id === e.id || IGNORE.has(O.p.id) || O.p.ghost || O.box.distanceToPoint(q) > s.r) continue;
+        for (const tr of O.tris) { tr.closestPointToPoint(q, tmp); const c = tmp.distanceTo(q) - s.r; if (c < worst.c) worst = { c, id: O.p.id, at: q.toArray().map(Math.round) }; }
+      }
+    }
+    if (worst.c < -3) console.log(`CLASH ${e.id}${e.path.replace('shape', '')} passes ${(-worst.c).toFixed(0)} mm into ${worst.id} near (${worst.at})`);
+  }
+  process.exit(0);
+}
 const rows = [];
 for (const e of ends) {
   // ring at the very end plus a point just beyond the end along the axis

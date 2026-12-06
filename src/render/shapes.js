@@ -33,6 +33,53 @@ export function T(g, tone) {
   g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
   return g;
 }
+// ---- Connector anchors -----------------------------------------------------------------------------------------
+// Where the wires leave each connector. In anchor mode (anchorsOf) every connector also emits three tiny marker pieces
+// in reserved colors: the tail (end of the wire stub, where the harness branch takes over), a point 10 mm further out
+// along the wire direction, and the back of the connector. They go through every transform the connector does, so
+// anchorsOf() can read the world-ready positions back out of the finished geometry. Normal builds emit nothing.
+let ANCHOR = null;
+const anchorHex = (code) => `#fe${code.toString(16).padStart(2, '0')}fd`;
+const ANCHOR_RB = new THREE.Color(anchorHex(0));
+const ANCHOR_G = Array.from({ length: 256 }, (_, i) => new THREE.Color(anchorHex(i)).g);
+function anchorPieces(tail, dir, back, name) {
+  if (!ANCHOR) return [];
+  const k = ANCHOR.names.length;
+  ANCHOR.names.push(name ?? null);
+  const d = dir.clone().normalize();
+  return [tail, tail.clone().addScaledVector(d, 10), back].map((q, j) => T(new THREE.TetrahedronGeometry(0.4).translate(q.x, q.y, q.z), anchorHex(k * 3 + j)));
+}
+export function anchorsOf(shape) {
+  ANCHOR = { names: [] };
+  let g, names;
+  try { g = build(shape); } finally { names = ANCHOR.names; ANCHOR = null; }
+  const col = g.attributes.color, pos = g.attributes.position;
+  const acc = new Map();
+  for (let i = 0; i < col.count; i++) {
+    if (Math.abs(col.getX(i) - ANCHOR_RB.r) > 1e-4 || Math.abs(col.getZ(i) - ANCHOR_RB.b) > 1e-4) continue;
+    let code = 0, best = Infinity;
+    ANCHOR_G.forEach((v, c) => { const e = Math.abs(v - col.getY(i)); if (e < best) { best = e; code = c; } });
+    const a = acc.get(code) ?? [0, 0, 0, 0];
+    a[0] += pos.getX(i); a[1] += pos.getY(i); a[2] += pos.getZ(i); a[3]++;
+    acc.set(code, a);
+  }
+  const pt = (code) => { const a = acc.get(code); return a ? [a[0] / a[3], a[1] / a[3], a[2] / a[3]] : null; };
+  return names.map((name, k) => {
+    const tail = pt(k * 3), far = pt(k * 3 + 1), back = pt(k * 3 + 2);
+    if (!tail || !far) return null;
+    const d = far.map((v, i) => v - tail[i]); const l = Math.hypot(...d);
+    return { name, tail, dir: d.map((v) => v / l), back };
+  }).filter(Boolean);
+}
+// A wire (or cable) leaving a terminal or bundle: short lead, tape at the end, anchor at the tail.
+function wireLead(from, dir, len, r, name, tone = 'black') {
+  const d = V(dir).normalize(), a = V(from), tail = a.clone().addScaledVector(d, len);
+  const g = new THREE.TubeGeometry(new THREE.LineCurve3(a, tail), 4, r, 8, false);
+  const tape = new THREE.CylinderGeometry(r + 1.2, r + 1.2, 8, 12).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d));
+  const tc = tail.clone().addScaledVector(d, -4); tape.translate(tc.x, tc.y, tc.z);
+  return [T(g, tone), T(tape, 'black'), ...anchorPieces(tail, d, a, name)];
+}
+
 // Merge pieces; unpainted pieces get the main tone.
 function M(...pieces) {
   return mergeGeometries(pieces.flat().filter(Boolean).map((g) => clean(g.attributes.color ? g : T(g, 'main'))));
@@ -368,6 +415,7 @@ function threadPts(r, y0, y1, pitch = 1.3, depth = 0.6) {
 
 // Electrical connector housing with latch and wires leaving the back.
 // Built with the mating face toward -Y and wires leaving toward +Y, then turned to `wireDir`.
+export const plugTapeR = (n) => 2.6 + 0.45 * n;
 B.plug = (s) => {
   const w = s.w ?? 20, h = s.h ?? 16, d = s.d ?? 24;
   const parts = [
@@ -377,16 +425,18 @@ B.plug = (s) => {
     T(boxAt(w * 0.3, 2, 5, 0, h * 0.32, d / 2 + 3), 'dark'),               // latch tab
   ];
   const n = s.wires ?? 3;
-  const len = s.wireLen ?? 34;
+  const len = Math.min(s.wireLen ?? 34, 22);           // short pigtail of loose wires, then tape and the harness branch
+  const tapeR = plugTapeR(n);
   for (let i = 0; i < n; i++) {
     const x = (i - (n - 1) / 2) * Math.min(4.2, (w - 6) / Math.max(1, n - 1));
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(x, h / 2 - 1, 0), new THREE.Vector3(x * 0.8, h / 2 + len * 0.45, 0), new THREE.Vector3(x * 0.4, h / 2 + len * 0.8, len * 0.25),
-      new THREE.Vector3(0, h / 2 + len, len * 0.55),
+      new THREE.Vector3(x, h / 2 - 1, 0), new THREE.Vector3(x * 0.85, h / 2 + len * 0.4, 0), new THREE.Vector3(x * 0.35, h / 2 + len * 0.8, 0),
+      new THREE.Vector3(x * 0.15, h / 2 + len + 2, 0),
     ]);
     parts.push(T(new THREE.TubeGeometry(curve, 10, s.wireR ?? 1.3, 5, false), i % 3 === 1 ? 'dark' : 'black'));
   }
-  parts.push(T(at(cylY(3.4, 6, 10), 0, h / 2 + 2, 0), 'rubber')); // wire seal boot
+  parts.push(T(at(cylY(tapeR, 10, 12), 0, h / 2 + len + 1, 0), 'black'));                   // tape wrap
+  parts.push(...anchorPieces(new THREE.Vector3(0, h / 2 + len + 6, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, h / 2, 0), s.name));
   return orientY(M(parts), s.wireDir ?? 'y');
 };
 
@@ -402,6 +452,7 @@ B.coil = () => {
   p.push(T(boxAt(2, 14, 20, -39.5, 32, 0), 'rubber'));                    // dark opening
   p.push(T(boxAt(10, 3, 10, -30, 43.5, 0), 'dark'));                      // latch ramp
   for (let i = 0; i < 4; i++) p.push(T(boxAt(1, 2, 1.2, -39.8, 30, -6 + i * 4), 'brass')); // pins
+  p.push(B.plug({ w: 18, h: 14, d: 24, wires: 4, wireDir: '-x', wireLen: 18 }).translate(-47, 32, 0));   // harness plug, latched
   // Body tube with ribs, then rubber boot
   p.push(T(at(cylY(12.5, 60, 20), 0, -20, 0), 'mainDark'));
   for (const y of [-6, -22, -38]) p.push(T(at(cylY(13.6, 2, 20), 0, y, 0), 'main'));
@@ -476,7 +527,7 @@ B.mapSensor = (s) => {
   p.push(T(at(hexY(4.5, 5), 24, 7, 0), 'metal'));
   p.push(T(at(cylY(5, 10, 12), 0, -2, 0), 'dark'));
   p.push(T(new THREE.TorusGeometry(5.2, 1.2, 6, 14).rotateX(Math.PI / 2).translate(0, -3, 0), 'rubber'));
-  p.push(B.plug({ w: 18, h: 12, d: 16, wires: s?.wires ?? 3, wireDir: 'x', wireLen: 24 }).translate(-24, 10, 0));
+  p.push(B.plug({ w: 18, h: 12, d: 16, wires: s?.wires ?? 3, wireDir: '-x', wireLen: 24 }).translate(-24, 10, 0));
   return M(p);
 };
 
@@ -552,7 +603,9 @@ B.alternator = (s) => {
   p.push(T(boxAt(22, 30, 30, 0, -r - 6, -20), 'mainDark'));
   p.push(T(at(cylY(4, 16, 10), 0, 0, 0).rotateX(Math.PI / 2).translate(r * 0.45, r * 0.2, 66), 'brass')); // B+ stud
   p.push(T(at(cylY(8, 14, 12), 0, 0, 0).rotateX(Math.PI / 2).translate(r * 0.45, r * 0.2, 66), 'red'));   // red boot
-  p.push(B.plug({ w: 20, h: 14, d: 16, wires: 2, wireDir: 'z', wireLen: 24 }).translate(-r * 0.4, r * 0.25, 62));
+  p.push(B.plug({ w: 20, h: 14, d: 16, wires: 2, wireDir: 'z', wireLen: 24, name: 'X1' }).translate(-r * 0.4, r * 0.25, 62));
+  p.push(T(at(cylY(5, 12, 8), 0, 0, 0).rotateX(Math.PI / 2).translate(r * 0.35, r * 0.3, 60), 'brass'));       // B+ stud
+  p.push(...wireLead([r * 0.35, r * 0.3, 66], [0.2, 0.3, 0.93], 30, 4.5, 'X2', 'red'));
   return M(p);
 };
 
@@ -566,6 +619,8 @@ B.starter = () => {
   p.push(T(at(cylY(24, 100, 20), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 50, 10), 'mainLight'));   // solenoid
   p.push(T(at(cylY(5, 14, 10), 0, 0, 0).rotateX(Math.PI / 2).translate(10, 54, -45), 'brass'));       // B+ terminal
   p.push(T(at(cylY(3, 10, 8), 0, 0, 0).rotateX(Math.PI / 2).translate(-8, 60, -44), 'brass'));        // S terminal
+  p.push(T(new THREE.TorusGeometry(5, 1.4, 6, 12).translate(-8, 60, -50), 'copper'));                  // ring terminal
+  p.push(...wireLead([-8, 60, -50], [-0.3, 0.5, -0.8], 34, 2.2, 'S'));
   p.push(T(rboxAt(90, 70, 10, 4, 0, 10, 44), 'metal'));                                               // mounting flange
   p.push(...boltCircle(2, 38, 6, 8, 50).map((g) => g.translate(0, 10, 0)));
   return M(p);
@@ -626,6 +681,7 @@ B.ecm = () => {
   for (const z of [-55, 12]) {                                                                         // wire bundles out the top
     const c = new THREE.CatmullRomCurve3([new THREE.Vector3(36, 50, z), new THREE.Vector3(60, 90, z), new THREE.Vector3(90, 110, z + 10)]);
     p.push(T(new THREE.TubeGeometry(c, 12, 12, 10, false), 'black'));
+    p.push(...anchorPieces(new THREE.Vector3(90, 110, z + 10), c.getTangentAt(1), new THREE.Vector3(30, 50, z), z < 0 ? 'X1' : 'X2'));
   }
   p.push(T(boxAt(8, 40, 160, -24, -96, 0), 'steel'));                                                 // bracket
   return M(p);
@@ -641,6 +697,7 @@ B.fuseBlock = () => {
   p.push(T(boxAt(10, 26, 30, 122, 28, 0), 'black'));
   p.push(T(rboxAt(56, 22, 40, 6, 70, 54, -50), 'red'));
   p.push(T(boxAt(120, 6, 20, -30, 50, 60), 'main'));                                                  // label band
+  p.push(...wireLead([-90, -44, 0], [0, -1, 0], 22, 13, 'X1'));                                       // engine harness out the bottom
   return M(p);
 };
 
@@ -731,6 +788,7 @@ B.ground = () => {
   p.push(T(at(hexY(6, 6), 0, 4, 0), 'metal'));
   const c = new THREE.CatmullRomCurve3([new THREE.Vector3(22, 0, 0), new THREE.Vector3(40, 6, 10), new THREE.Vector3(56, 18, 16)]);
   p.push(T(new THREE.TubeGeometry(c, 10, 3.5, 6, false), 'black'));
+  p.push(...anchorPieces(new THREE.Vector3(56, 18, 16), c.getTangentAt(1), new THREE.Vector3(0, 0, 0), 'G'));
   return M(p);
 };
 
@@ -743,8 +801,9 @@ B.inline = (s) => {
   p.push(T(boxAt(w * 0.4, 6, d * 0.8, 0, h / 2 + 4, 0), 'dark'));
   if (s.bolt) p.push(T(at(hexY(6, 8), 0, 0, 0).rotateX(Math.PI / 2).translate(0, 0, d + 6), 'metal'));
   for (const sgn of [-1, 1]) {
-    const c = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, sgn * d), new THREE.Vector3(0, -4, sgn * (d + 30)), new THREE.Vector3(sgn * 10, -10, sgn * (d + 60))]);
-    p.push(T(new THREE.TubeGeometry(c, 12, s.bundle ?? 10, 10, false), 'black'));
+    const c = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, sgn * d), new THREE.Vector3(0, 0, sgn * (d + 20))]);
+    p.push(T(new THREE.TubeGeometry(c, 4, s.bundle ?? 10, 10, false), 'black'));
+    p.push(...anchorPieces(new THREE.Vector3(0, 0, sgn * (d + 20)), new THREE.Vector3(0, 0, sgn), new THREE.Vector3(0, 0, sgn * d), sgn < 0 ? 'A' : 'B'));
   }
   return M(p);
 };
@@ -928,7 +987,7 @@ B.turbineHousing = () => {
   p.push(T(latheY([[10, -66], [30, -66], [32, -60], [32, -32], [26, -26], [10, -26], [10, -66]], 28).rotateX(Math.PI / 2), 'steel'));
   p.push(T(at(cylY(6, 16, 12), 0, 37, -46), 'brass'));                                                      // oil feed
   p.push(T(at(cylY(10, 14, 12), 0, -37, -46), 'steel'));                                                    // oil drain
-  p.push(T(at(cylY(4.5, 16, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate(-36, 10, -46), 'brass'));       // coolant ports
+  p.push(T(B.disc({ r: 4.5, h: 16, seg: 10, dir: [-0.6, 0.8, 0] }).translate(-24, 24, -46), 'brass'));  // coolant in (from the head)
   p.push(T(at(cylY(4.5, 16, 10), 0, 0, 0).rotateZ(Math.PI / 2).translate(-36, -10, -46), 'brass'));
   return M(p);
 };

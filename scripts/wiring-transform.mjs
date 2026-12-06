@@ -3,7 +3,7 @@
 // and flags conflicts recorded there as "unverified".
 import fs from 'node:fs';
 import path from 'node:path';
-import { PARTS, HARNESS } from '../src/data/parts.js';
+import { PARTS, HARNESS, CONNECTORS, BRANCH_ROUTES } from '../src/data/parts.js';
 
 const PART = Object.fromEntries(PARTS.map((p) => [p.id, p]));
 
@@ -53,10 +53,10 @@ const FIXED = {
   // Not in the location views (estimated): body-side and fuse block splices.
   J101: loc(-420, 200, 120), J105: loc(420, 150, -650), J109: loc(-430, 120, -620), J201: loc(480, 410, 405), J401: loc(0, 120, 1380),
   J405: loc(60, 160, 1400), S206: loc(150, 380, 760), S219: loc(-100, 300, 820), S220: loc(-80, 300, 820),
-  X100: loc(470, 400, 395), X162: loc(-170, 132, 130), X406: loc(200, 150, 1150), C120: loc(-330, 200, -40),
+  X100: PART.X100.pos, X162: loc(-170, 132, 130), X406: loc(200, 150, 1150), C120: loc(-330, 200, -40),
   G102: loc(430, 70, -720), G103: loc(120, 210, 444), G104: loc(112, 256, -36), G105: loc(-430, 70, -760), G106: loc(440, 110, 440), G402: loc(0, 80, 1450),
   BCM: loc(200, 320, 820), TCM: loc(-800, 140, 525), VCIM: loc(300, 300, 900), IPC: loc(-200, 450, 820), DLC: loc(-250, 220, 860),
-  TERM: loc(-120, 300, 840), FUSE: loc(540, 440, 410), BATT: loc(548, 150, 500), FLINK: loc(520, 420, 380),
+  TERM: loc(-120, 300, 840), FUSE: CONNECTORS.fuse_block[0].back.map(Math.round), BATT: loc(548, 150, 500), FLINK: loc(520, 420, 380),
 };
 
 function nodeInfo(text) {
@@ -87,15 +87,17 @@ function nodeInfo(text) {
   return { id: text.replace(/\s+/g, '_'), kind: 'other', label: text };
 }
 
+// Component wires end at the back of the component's connector (from the model's connector anchors).
 function nodePos(n) {
   if (n.at && FIXED[n.at]) return FIXED[n.at];
-  const p = PART[n.partId];
-  if (p) {
-    const pos = p.pos ?? [0, 0, 0];
-    if (n.partId === 'ecm') return [pos[0] + 30, pos[1] + (n.connectorId === 'ECM-X1' ? -40 : -60), pos[2] + (n.connectorId === 'ECM-X1' ? -60 : 10)];
-    return pos;
+  const list = CONNECTORS[n.partId];
+  if (list?.length) {
+    const want = n.connectorId?.match(/X\d$/)?.[0] ?? (n.partId === 'generator' ? 'X2' : null);
+    const c = list.find((a) => a.name === want) ?? list[0];
+    return c.back.map((v) => Math.round(v * 10) / 10);
   }
-  return null;
+  const p = PART[n.partId];
+  return p ? (p.pos ?? [0, 0, 0]) : null;
 }
 
 const UNVERIFIED_NOTE = /conflict| but |\bsay\b|\(schematic and/i;
@@ -204,11 +206,12 @@ export function buildWiring(root) {
   // Harness graph for 3D routing: engine trunks from parts.js plus approximate body routes (estimated).
   const routes = {
     ...HARNESS,
-    front: [[-276, 232, -120], [-360, 160, -420], [-300, 110, -640], [0, 110, -680], [300, 110, -640], [430, 110, -650]],
+    ...BRANCH_ROUTES,
+    front: [[-276, 232, -120], [-360, 160, -420], [-300, 110, -640], [0, 110, -680], [300, 110, -640], [432, 90, -660]],
     leftRail: [[-360, 160, -420], [-470, 150, -150], [-530, 200, 100], [-530, 220, 300], [-600, 345, 505]],
-    body: [[470, 400, 395], [300, 330, 700], [100, 330, 800], [-150, 300, 840], [-330, 180, 900]],
+    body: [HARNESS.pass[0], [300, 330, 700], [100, 330, 800], [-150, 300, 840], [-330, 180, 900]],
     rear: [[100, 330, 800], [100, 120, 1100], [60, 120, 1350]],
-    bodyEcm: [[-772, 320, 520], [-560, 300, 650], [-330, 180, 900]],
+    bodyEcm: [HARNESS.cowl[0], [-560, 300, 650], [-330, 180, 900]],
   };
   return {
     meta: { source: 'Operation CHARM 2008 Saturn Sky L4-2.0L Turbo (GM service information), transcribed in research/', note: 'Harness paths are approximate; pins, colors and circuit numbers come only from the factory tables and schematics.' },
